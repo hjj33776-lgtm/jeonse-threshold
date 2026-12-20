@@ -163,11 +163,13 @@ def static_checks(html: str, rep: Report):
         "seller.pickteller.com", "homeshop.pickteller.com", "care.pickteller.com", "stay.pickteller.com",
         "pension.pickteller.com", "chairstack.pickteller.com", "benefit.pickteller.com", "saju.pickteller.com",
         "vitals.pickteller.com", "imo.pickteller.com", "exit.pickteller.com", "lighthouse.pickteller.com",
+        "customs.pickteller.com",
     }
     rep.check(hosts <= allowed, "정적: 링크 호스트가 허용 목록 안", str(sorted(hosts - allowed)))
-    rep.check(html.count("pf-tool") >= 18, "정적: 패밀리 바 18칩(17개 도구 + 허브)")
+    rep.check(html.count("pf-tool") >= 19, "정적: 패밀리 바 19칩(18개 도구 + 허브)")
     rep.check('is-here" aria-current="page" href="./" title="전세문턱' in html, "정적: 패밀리 바 현재 칩 = 전세문턱")
     rep.check("https://lighthouse.pickteller.com/" in html, "정적: 패밀리 바에 간병등대 링크")
+    rep.check("https://customs.pickteller.com/" in html, "정적: 패밀리 바에 직구통관체크 링크")
     rep.check("https://exit.pickteller.com/" in html, "정적: 패밀리 바에 퇴사나침반 링크")
     # 인쇄물 고정 면책
     rep.check("금융 자문이 아닌 참고용" in html or "금융 자문 아님" in html, "정적: 면책 고지")
@@ -391,7 +393,7 @@ def browser_checks(base: str, rep: Report, live: bool):
         pg.wait_for_timeout(900)
 
         rep.check(not errs, "브라우저: 콘솔·페이지 오류 0", str(errs[:3]))
-        ext = hosts - {"127.0.0.1", "cdn.jsdelivr.net", "jeonse.pickteller.com", "hjj33776-lgtm.github.io"}
+        ext = hosts - {"127.0.0.1", "cdn.jsdelivr.net", "jeonse.pickteller.com", "customs.pickteller.com", "hjj33776-lgtm.github.io"}
         rep.check(not ext, "브라우저: 외부 요청은 웹폰트뿐", str(sorted(ext)))
 
         eng = pg.evaluate(ENGINE_JS)

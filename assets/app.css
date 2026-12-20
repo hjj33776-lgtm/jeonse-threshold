@@ -464,6 +464,8 @@ select:focus,input[type=number]:focus,input[type=date]:focus{outline:0;border-co
 @media (min-width:1240px){.pf-family{grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
   .pf-tool{padding:8px 5px;gap:6px}
   .pf-txt b{font-size:11px}.pf-txt i{font-size:7.4px;letter-spacing:0}}
+/* 19칩: 18개 도구는 2·3·6·9열에 꽉 차고, 마지막 허브 칩은 한 줄 전체를 채운다 */
+.pf-family>.pf-tool:last-child:nth-child(odd){grid-column:1/-1!important;justify-content:center!important}
 @media (max-width:380px){.pf-family{grid-template-columns:1fr 1fr;gap:6px}.pf-tool{padding:8px 7px;gap:6px}
   .pf-mark svg{width:24px;height:24px}.pf-txt b{font-size:11.4px}.pf-txt i{font-size:8.4px}}
 

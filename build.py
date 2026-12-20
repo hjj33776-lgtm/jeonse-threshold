@@ -36,6 +36,7 @@ TOOLS = [
     ("exit", "퇴사나침반", "exit", "EXIT COMPASS"),
     ("lighthouse", "간병등대", "lighthouse", "CARE LIGHTHOUSE"),
     ("jeonse", "전세문턱", "jeonse", "JEONSE THRESHOLD"),
+    ("customs", "직구통관체크", "customs", "CUSTOMS PASS"),
     ("hub", "딸깍공방", "pickteller.com", "PICKTELLER LAB"),
 ]
 
