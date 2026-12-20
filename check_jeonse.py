@@ -18,6 +18,7 @@ import re
 import socketserver
 import sys
 import threading
+import time
 import urllib.request
 
 os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", "/workspace/.pw-browsers")
@@ -339,6 +340,19 @@ def engine_checks(eng: dict, rep: Report):
     print("  · 엔진 대조: 보증비율 12 · 제한 판정 8 · 예외 18 · 한도 10 · DSR 15 · 묵시적 11 · D-day 4")
 
 
+
+def goto_retry(pg, url, **kw):
+    """GitHub Pages 새 인증서 전파 중 간헐적 TLS 오류 대비 재시도."""
+    last = None
+    for _ in range(4):
+        try:
+            return pg.goto(url, **kw)
+        except Exception as e:  # noqa: BLE001
+            last = e
+            pg.wait_for_timeout(1500)
+    raise last
+
+
 # ── 브라우저 검사 ─────────────────────────────────────────────────────────
 class Server(socketserver.TCPServer):
     allow_reuse_address = True
@@ -373,7 +387,7 @@ def browser_checks(base: str, rep: Report, live: bool):
         pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("request", on_req)
-        pg.goto(base, wait_until="load")
+        goto_retry(pg, base, wait_until="load")
         pg.wait_for_timeout(900)
 
         rep.check(not errs, "브라우저: 콘솔·페이지 오류 0", str(errs[:3]))
@@ -523,13 +537,13 @@ def browser_checks(base: str, rep: Report, live: bool):
 
         # ── 해시 딥링크 복원 ──
         deep = "#v=1&h=one&r=other&p=extend&ht=apt&hr=metro&rn=other&lv=never&ex=move&dp=20000&ln=10000&us=500&i2=4000&i1=4500&i0=6500&cr=50&rt=5&as=15000&db=200&mt=2027-02-27"
-        pg.goto(base + deep, wait_until="load"); pg.wait_for_timeout(600)
+        goto_retry(pg, base + deep, wait_until="load"); pg.wait_for_timeout(600)
         st = pg.evaluate("window.JeonseThreshold.state()")
         rep.check(st["region"] == "other" and st["purpose"] == "extend" and st["exception"] == "move" and st["deposit"] == 20000 and st["loan"] == 10000 and st["used"] == 500 and st["dsrcap"] == 50 and st["maturity"] == "2027-02-27", "해시: 딥링크 복원", str(st))
         rep.check("2026-12-28" in pg.inner_text("#mat-out"), "해시: 딥링크 만기 2027-02-27 → 2026-12-28", pg.inner_text("#mat-out")[:80])
 
         # ── 인쇄 미리보기 ──
-        pg.goto(base, wait_until="load"); pg.wait_for_timeout(600)
+        goto_retry(pg, base, wait_until="load"); pg.wait_for_timeout(600)
         pg.emulate_media(media="print"); pg.wait_for_timeout(200)
         disp = pg.evaluate("""() => {
           const g = s => getComputedStyle(document.querySelector(s)).display;
@@ -542,7 +556,7 @@ def browser_checks(base: str, rep: Report, live: bool):
         rep.check(disp["verdict"] != "none" and disp["cards"] != "none" and disp["mat"] != "none" and disp["head"] != "none" and disp["prep"] != "none" and disp["deadline"] != "none" and disp["changed"] != "none",
                   "인쇄: 결과·한도·경과조치·변경표·체크리스트·머리말 표시", str(disp))
         pdf = b.new_context(viewport={"width": 1280, "height": 900}).new_page()
-        pdf.goto(base, wait_until="load"); pdf.wait_for_timeout(600)
+        goto_retry(pdf, base, wait_until="load"); pdf.wait_for_timeout(600)
         pdf.emulate_media(media="print"); pdf.wait_for_timeout(200)
         pdf_path = ROOT / "screenshots" / ("print_live.pdf" if live else "print_local.pdf")
         pdf_path.parent.mkdir(exist_ok=True)
@@ -561,7 +575,7 @@ def browser_checks(base: str, rep: Report, live: bool):
             e2 = []
             q.on("console", lambda m: e2.append(m.text) if m.type == "error" else None)
             q.on("pageerror", lambda e: e2.append(str(e)))
-            q.goto(base, wait_until="load")
+            goto_retry(q, base, wait_until="load")
             q.wait_for_timeout(700)
             sw = q.evaluate("document.documentElement.scrollWidth")
             iw = q.evaluate("window.innerWidth")
@@ -630,9 +644,20 @@ def main() -> int:
             base += "/"
     rep = Report()
     if live:
-        with urllib.request.urlopen(base, timeout=30) as r:
-            html = r.read().decode("utf-8", "replace")
-            rep.check(r.status == 200, "라이브: HTTP 200", str(r.status))
+        last = None
+        for _ in range(5):
+            try:
+                with urllib.request.urlopen(base, timeout=30) as r:
+                    html = r.read().decode("utf-8", "replace")
+                    rep.check(r.status == 200, "라이브: HTTP 200", str(r.status))
+                last = None
+                break
+            except Exception as e:  # noqa: BLE001
+                last = e
+                time.sleep(2)
+        if last is not None:
+            rep.check(False, "라이브: HTML 가져오기", repr(last))
+            html = ""
     else:
         html = (ROOT / "index.html").read_text(encoding="utf-8")
     static_checks(html, rep)
