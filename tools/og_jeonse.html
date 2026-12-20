@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+  *{box-sizing:border-box;margin:0}
+  body{width:1200px;height:630px;font-family:"Pretendard Variable",Pretendard,sans-serif;background:#0A1828;overflow:hidden}
+  .frame{position:relative;width:1200px;height:630px;padding:50px 54px;display:flex;gap:34px;align-items:center;
+    background:
+      radial-gradient(88% 80% at 90% 2%,rgba(63,211,164,.30),transparent 56%),
+      radial-gradient(80% 70% at 4% 104%,rgba(217,87,59,.18),transparent 62%),
+      linear-gradient(158deg,#153A55 0%,#0E2438 56%,#06121E 100%);
+    -webkit-font-smoothing:antialiased}
+  .frame:after{content:"";position:absolute;left:9%;right:9%;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(150,245,215,.95),transparent)}
+  .left{position:relative;z-index:1;width:630px;flex:none;min-width:0}
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+  .brand b{color:#fff;font-size:26px;font-weight:780;letter-spacing:-.02em}
+  .brand i{display:block;font-style:normal;color:#9FB3CE;font-size:13px;font-weight:640;letter-spacing:.14em;margin-top:2px}
+  .badge{display:inline-block;margin-bottom:16px;padding:8px 14px;border-radius:999px;background:rgba(217,87,59,.22);
+    border:1px solid rgba(230,110,86,.6);color:#FFD3C8;font-size:15px;font-weight:700}
+  h1{color:#fff;font-size:48px;line-height:1.18;font-weight:800;letter-spacing:-.035em;white-space:nowrap}
+  h1 em{font-style:normal;color:#9FF3D8}
+  p.lede{margin-top:18px;color:#C4D3E8;font-size:19px;line-height:1.5;font-weight:520;letter-spacing:-.015em}
+  ul{display:flex;gap:9px;margin-top:24px;padding:0;list-style:none;flex-wrap:wrap}
+  li{color:#E4EDF9;font-size:15px;font-weight:640;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+  .right{position:relative;z-index:1;flex:1;min-width:0;background:rgba(6,18,32,.66);border:1px solid rgba(63,211,164,.34);
+    border-radius:26px;padding:22px 22px;box-shadow:0 40px 80px -50px rgba(0,0,0,.9)}
+  .rhead{color:#7DE3C0;font-size:12.5px;font-weight:700;letter-spacing:.14em;margin-bottom:12px}
+  .row{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.05);
+    border:1px solid rgba(125,227,192,.2);margin-top:9px}
+  .row .nm{flex:1;min-width:0;color:#F2F6FC;font-size:15px;font-weight:700;white-space:nowrap}
+  .row .nm small{display:block;color:#8EA2BD;font-size:12px;font-weight:560;margin-top:2px}
+  .row .am{color:#9FF3D8;font-size:16.5px;font-weight:800;white-space:nowrap}
+  .row.w .am{color:#FFB7A6}
+  .bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin-top:8px;background:#22384A;gap:2px}
+  .bar i{display:block;height:100%}
+  .g{background:linear-gradient(90deg,#2BB592,#17957A)}
+  .o{background:linear-gradient(90deg,#7C9C93,#9DB7AE)}
+  .r{background:linear-gradient(90deg,#E68A76,#D9573B)}
+  .dday{display:flex;align-items:baseline;gap:10px;margin-top:12px}
+  .dday b{color:#FFC9BA;font-size:38px;font-weight:820;letter-spacing:-.04em}
+  .dday span{color:#C7D8E8;font-size:12.5px;font-weight:600;line-height:1.4}
+  .foot{margin-top:10px;color:#8EA2BD;font-size:11.5px;font-weight:560;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="left">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">
+        <defs>
+          <linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17405E"/><stop offset="1" stop-color="#07141F"/></linearGradient>
+          <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#D6FBEF"/><stop offset="1" stop-color="#3FD3A4"/></linearGradient>
+        </defs>
+        <rect width="40" height="40" rx="11.5" fill="url(#p)"/>
+        <rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#5FE0B8" stroke-opacity=".5" stroke-width="1.1"/>
+        <path d="M20 8.8l9.2 3.1v6.4c0 5.5-3.6 9.6-9.2 11.4-5.6-1.8-9.2-5.9-9.2-11.4v-6.4z" fill="none" stroke="url(#g)" stroke-width="1.7" stroke-linejoin="round"/>
+        <circle cx="20" cy="16.6" r="2.5" fill="none" stroke="url(#g)" stroke-width="2"/>
+        <path d="M20 19.1v4.3" stroke="#3FD3A4" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M11.2 30.8h17.6" stroke="url(#g)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M14.6 30.8v-1.5h3.2" stroke="url(#g)" stroke-width="1.3" stroke-linecap="round" stroke-opacity=".7"/>
+      </svg>
+      <div><b>전세문턱</b><i>JEONSE THRESHOLD</i></div>
+    </div>
+    <div class="badge">2027-01-01 시행 · 경과조치 2026-12-31 마감</div>
+    <h1>전세대출, <em>2027년 문턱</em></h1>
+    <p class="lede">보증비율 80→70% · 비거주 1주택 제한 · HF 한도 3가지<br>DSR 소득산정 예고안까지 3문항 판정</p>
+    <ul>
+      <li>1주택 70% / 80%</li>
+      <li>무주택 80% / 90% 유지</li>
+      <li>예외 5 · 신규는 ①·⑤만</li>
+      <li>묵시적 갱신 마지막 만기 2027-02-27</li>
+    </ul>
+  </div>
+  <div class="right">
+    <div class="rhead">2026 → 2027 · 보증비율 비교</div>
+    <div class="row">
+      <div class="nm">2026 · 보증기관 80%<small>대출 2억 4,000만</small></div><div class="am">1억 9,200만</div>
+    </div>
+    <div class="bar"><i class="o" style="width:80%"></i><i class="r" style="width:20%"></i></div>
+    <div class="row">
+      <div class="nm">2027 · 보증기관 70%<small>은행 몫 20% → 30%</small></div><div class="am">1억 6,800만</div>
+    </div>
+    <div class="bar"><i class="g" style="width:70%"></i><i class="r" style="width:30%"></i></div>
+    <div class="row w">
+      <div class="nm">비거주 1주택자<small>수도권·규제 아파트 · 타인 임대 · 실거주 이력 없음</small></div><div class="am">원칙 금지</div>
+    </div>
+    <div class="dday"><b>D-11</b><span>경과조치 마감 2026-12-31<br>DSR 소득산정 예고안 2027-01-25</span></div>
+    <div class="foot"><span>금융 자문 아님 · 실제 승인은 은행·보증기관 심사</span><span>jeonse.pickteller.com</span></div>
+  </div>
+</div>
+</body>
+</html>

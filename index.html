@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전세문턱 — 2027 전세대출 보증비율·비거주 제한·경과조치·DSR 판정기</title>
+<meta name="description" content="2027-01-01 시행 전세대출 규제 판정기. 보유 주택 수·임차 지역·대출 목적 3문항으로 2026 vs 2027 보증비율(1주택 70/80%, 무주택 80/90% 유지), 비거주 1주택자 제한·예외 5가지, HF 상품한도 3가지(1.8억/2억·8/9) 중 최소값, DSR 소득산정(금감원 2026-12-11 시행세칙 개정 예고안)까지 한 화면에 계산. 2026-12-31 경과조치 D-day와 묵시적 갱신 마지막 만기 2027-02-27 판정.">
+<link rel="canonical" href="https://jeonse.pickteller.com/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0A1828">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="전세문턱 JEONSE THRESHOLD">
+<meta property="og:title" content="전세문턱 — 2027 전세대출 문턱, 넘을 수 있나">
+<meta property="og:description" content="1주택 보증비율 80→70%·비거주 1주택 제한·HF 한도·DSR 예고안까지 3문항 판정. 2026-12-31 경과조치 D-day와 묵시적 갱신 마지막 만기 2027-02-27(2-28은 탈락)도 계산.">
+<meta property="og:url" content="https://jeonse.pickteller.com/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://jeonse.pickteller.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전세문턱 — 2027 전세대출 보증비율·경과조치·DSR 판정기">
+<meta name="twitter:description" content="2027-01-01 시행 전세대출 규제. 보증비율·비거주 제한·상품한도·DSR 예고안과 12-31 경과조치를 한 화면에 판정.">
+<meta name="twitter:image" content="https://jeonse.pickteller.com/assets/og.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style id="app-css">/* 전세문턱 JEONSE THRESHOLD — 2027 전세대출 보증비율·비거주 제한·상품한도·DSR 소득산정 판정기
+   딸깍공방(Pickteller Labs) 디자인 시스템 · 딥 슬레이트 블루 + 에메랄드 + 코랄 */
+
+:root{
+  --ink:#11202E;
+  --ink-2:#2C4054;
+  --body:#465A6E;
+  --muted:#697D90;
+  --line:rgba(17,32,46,.10);
+  --line-2:rgba(17,32,46,.18);
+  --canvas:#F2F5F4;
+  --card:#FFFFFF;
+  --deep:#0A1828;
+  --deep-2:#122A3F;
+  --slate:#17324B;
+  --emerald:#17957A;
+  --emerald-deep:#0C6E59;
+  --emerald-pale:#E1F5EE;
+  --glow:#7DE3C0;
+  --coral:#D9573B;
+  --coral-deep:#A83A22;
+  --coral-pale:#FDECE7;
+  --radius:22px;
+  --shadow:0 1px 0 rgba(255,255,255,.7) inset,0 2px 6px rgba(17,32,46,.05),0 22px 44px -32px rgba(17,32,46,.42);
+  --ui:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:78px}
+body{
+  margin:0;background:var(--canvas);color:var(--body);
+  font-family:var(--ui);font-size:16px;font-weight:450;line-height:1.62;letter-spacing:-.004em;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+h1,h2,h3,h4{color:var(--ink);margin:0;font-weight:780;letter-spacing:-.022em;line-height:1.3}
+p{margin:0}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+b,strong{font-weight:670;color:var(--ink)}
+i,em{font-style:normal}
+table{border-collapse:collapse}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-999px;top:0;z-index:99;background:var(--deep);color:#fff;padding:10px 16px;border-radius:0 0 12px 0}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid rgba(23,149,122,.55);outline-offset:2px;border-radius:8px}
+
+/* ── 상단 바 ─────────────────────────────── */
+.top{position:sticky;top:0;z-index:40;background:rgba(242,245,244,.88);backdrop-filter:blur(18px) saturate(1.35);
+  border-bottom:1px solid rgba(17,32,46,.07)}
+.top-in{max-width:1160px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.brand .mark{display:block;line-height:0;flex:none;border-radius:10px;box-shadow:0 0 18px rgba(63,211,164,.30)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-txt b{font-size:16.5px;font-weight:780;letter-spacing:-.02em;color:var(--ink)}
+.brand-txt i{font-size:11px;font-weight:640;letter-spacing:.12em;color:#7A8DA0}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:8px 11px;border-radius:10px;font-size:14.2px;font-weight:580;color:var(--ink-2);text-decoration:none;transition:.18s;white-space:nowrap}
+.nav a:hover{background:rgba(17,32,46,.05);color:var(--ink)}
+.top .btn.sm{padding:10px 16px;font-size:14px;white-space:nowrap}
+
+/* ── 버튼 ───────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:14px 22px;
+  font-size:15.5px;font-weight:660;letter-spacing:-.01em;text-decoration:none;border:1px solid transparent;transition:.18s;min-height:44px}
+.btn.primary{background:linear-gradient(180deg,#2BB592,#12856C);color:#F4FFFB;
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 10px 24px -12px rgba(9,90,72,.8),0 0 0 1px rgba(140,240,210,.55)}
+.btn.primary:hover{background:linear-gradient(180deg,#33C3A0,#16947A);
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 14px 28px -12px rgba(9,90,72,.85),0 0 22px rgba(125,227,192,.45)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line-2);box-shadow:0 1px 0 #fff inset,0 2px 8px rgba(17,32,46,.05)}
+.btn.ghost:hover{border-color:rgba(17,32,46,.34)}
+.btn.sm{padding:10px 15px;font-size:13.8px;border-radius:11px}
+
+/* ── 히어로 ─────────────────────────────── */
+.hero{padding:26px 24px 0}
+.hero-in{max-width:1160px;margin:0 auto;border-radius:28px;padding:clamp(26px,4vw,52px);
+  background:
+    radial-gradient(90% 120% at 96% 0%,rgba(63,211,164,.18),transparent 55%),
+    radial-gradient(70% 100% at 0% 100%,rgba(217,87,59,.12),transparent 60%),
+    linear-gradient(150deg,#143250 0%,#0C2136 55%,#07131F 100%);
+  color:#DCE6F5;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(20px,3vw,44px);align-items:center;
+  border:1px solid rgba(125,227,192,.20);box-shadow:0 40px 80px -54px rgba(4,12,22,.95);position:relative;overflow:hidden}
+.hero-in::before{content:"";position:absolute;left:8%;right:8%;top:0;height:1.6px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,rgba(150,245,215,.9),transparent)}
+.hero-copy{min-width:0;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12.4px;font-weight:740;letter-spacing:.1em;color:#7DE3C0;
+  text-transform:uppercase;margin-bottom:12px}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:#7DE3C0;border-radius:2px}
+.hero h1{color:#fff;font-size:clamp(30px,4.3vw,50px);line-height:1.16;letter-spacing:-.035em;font-weight:800}
+.hero h1 em{background:linear-gradient(100deg,#D6FBEF,#3FD3A4 55%,#FFB7A6);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.h1-tail{display:inline-block;font-size:.62em;color:#B9CCE4;font-weight:640;letter-spacing:-.02em}
+.lede{margin-top:16px;font-size:16.4px;line-height:1.68;color:#C2D0E4;max-width:560px}
+.lede b{color:#fff}
+.statusline{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.2px;font-weight:680;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.st.warn{background:rgba(217,87,59,.18);border:1px solid rgba(230,110,86,.6);color:#FFD3C8}
+.st.info{background:rgba(125,227,192,.10);border:1px solid rgba(125,227,192,.38);color:#B7F3E0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0;padding:0;list-style:none}
+.chips li{font-size:12.6px;font-weight:640;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);color:#D7E3F2;white-space:nowrap}
+.hero-note{margin-top:14px;font-size:12.4px;color:#93A6C0;line-height:1.55}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero-cta .btn.ghost{background:rgba(255,255,255,.06);color:#F2F6FC;border-color:rgba(255,255,255,.22);box-shadow:none}
+.hero-cta .btn.ghost:hover{border-color:rgba(125,227,192,.6);background:rgba(255,255,255,.1)}
+.hero-art{min-width:0}
+.hero-art svg{display:block;width:100%;height:auto}
+
+/* ── 공통 섹션 ──────────────────────────── */
+.sec{max-width:1160px;margin:0 auto;padding:64px 24px 0;min-width:0}
+.sec-head{max-width:780px;margin-bottom:22px}
+.kicker{font-size:12.4px;font-weight:760;letter-spacing:.1em;color:var(--emerald-deep);text-transform:uppercase;margin-bottom:8px}
+.sec-head h2{font-size:clamp(23px,3vw,33px);letter-spacing:-.028em;line-height:1.26}
+.sec-head h2 em{color:var(--emerald-deep);font-style:normal}
+.sec-head .sub{margin-top:10px;font-size:15.6px;color:var(--body);line-height:1.66}
+.sec-head .sub b{color:var(--ink)}
+
+/* ── 작업대(입력 + 결과) ────────────────── */
+.work{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:20px;align-items:start;min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.form-panel{padding:8px 18px 18px;min-width:0}
+.step{padding:16px 0 14px;border-bottom:1px dashed var(--line);min-width:0}
+.step:last-of-type{border-bottom:0}
+.step-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.step-n{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:800;
+  color:#04281F;background:linear-gradient(180deg,#C9F7E6,#5FE0B8);box-shadow:0 0 0 1px rgba(23,149,122,.28) inset}
+.step-head h3{font-size:15.6px;font-weight:760;letter-spacing:-.015em}
+.step-head span{margin-left:auto;font-size:11.8px;color:var(--muted);font-weight:600;white-space:nowrap}
+.opt-grid{display:grid;gap:8px;min-width:0}
+.opt-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;width:100%;min-width:0;
+  border:1.5px solid var(--line-2);background:#fff;border-radius:14px;padding:11px 12px;color:var(--ink-2);transition:.15s;min-height:44px}
+.opt:hover{border-color:rgba(23,149,122,.55);background:#F4FCF9}
+.opt.is-on{border-color:var(--emerald);background:linear-gradient(180deg,#F1FBF7,#DFF5EE);
+  box-shadow:0 0 0 3px rgba(23,149,122,.14)}
+.opt-t{font-size:14px;font-weight:760;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.opt-t i{font-style:normal;font-size:11px;font-weight:720;color:var(--emerald-deep);background:var(--emerald-pale);
+  border:1px solid rgba(23,149,122,.25);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.opt-d{font-size:12.2px;line-height:1.5;color:var(--muted);font-weight:520}
+.opt-d b{color:var(--ink-2)}
+.opt.center{align-items:center;text-align:center}
+.opt.slim{padding:10px 8px}
+.opt.slim .opt-t{font-size:13.4px;justify-content:center;display:block}
+
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:#E7EEEB;border-radius:12px;padding:4px}
+.seg button{border:0;border-radius:9px;padding:9px 8px;font-size:13.6px;font-weight:700;background:transparent;color:var(--ink-2);min-height:40px;transition:.15s}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(17,32,46,.16)}
+.seg button small{display:block;font-size:10.4px;font-weight:600;color:var(--muted);line-height:1.2}
+.seg button[aria-pressed="true"] small{color:var(--emerald-deep)}
+
+select,input[type=number],input[type=date]{font:inherit;color:var(--ink);border:1.5px solid var(--line-2);border-radius:12px;padding:10px 12px;background:#fff;
+  font-size:15px;font-weight:620;min-height:44px;max-width:100%;width:100%;min-width:0}
+select:focus,input[type=number]:focus,input[type=date]:focus{outline:0;border-color:var(--emerald);box-shadow:0 0 0 4px rgba(23,149,122,.14)}
+.field{display:block;margin-top:10px;min-width:0}
+.field>span.lbl{display:block;font-size:12.4px;font-weight:680;color:var(--ink-2);margin-bottom:5px}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.field-grid .field{margin-top:0}
+.field-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hint{margin:7px 0 0;font-size:12.2px;color:var(--muted);line-height:1.5}
+.hint b{color:var(--ink-2)}
+.hint.warn{color:#8A3A25}
+.hint.warn b{color:#7A2E1B}
+.qchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qchip{border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:6px 11px;font-size:12.4px;font-weight:640;color:var(--ink-2);
+  min-height:32px;transition:.15s}
+.qchip:hover{border-color:var(--emerald);color:var(--emerald-deep)}
+.qchip[aria-pressed="true"]{background:var(--emerald-pale);border-color:var(--emerald);color:var(--emerald-deep)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+/* ── 결과 ─────────────────────────────── */
+.result{min-width:0;display:flex;flex-direction:column;gap:14px}
+@media (min-width:1040px){.result{position:sticky;top:70px}}
+.verdict{position:relative;border-radius:24px;padding:22px 24px;color:#E6EEF9;overflow:hidden;
+  background:radial-gradient(110% 120% at 88% 0%,rgba(63,211,164,.30),transparent 56%),linear-gradient(155deg,#153A55 0%,#0C2136 60%,#06121E 100%);
+  border:1px solid rgba(125,227,192,.30);box-shadow:0 30px 60px -46px rgba(3,10,20,.92)}
+.verdict::after{content:"";position:absolute;left:10%;right:10%;top:0;height:1.4px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,rgba(150,245,215,.95),transparent);animation:travel 12s ease-in-out infinite}
+@keyframes travel{0%,100%{opacity:.35;transform:translateX(-12%)}50%{opacity:1;transform:translateX(12%)}}
+.verdict .vk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:720;letter-spacing:.06em;color:#7DE3C0;margin-bottom:6px}
+.verdict .vk i{font-style:normal;font-size:10.4px;font-weight:760;letter-spacing:.02em;padding:2px 7px;border-radius:6px;
+  background:rgba(63,211,164,.18);border:1px solid rgba(125,227,192,.45);color:#D6FBEF}
+.verdict .vmain{font-size:clamp(25px,3.4vw,38px);font-weight:800;color:#fff;letter-spacing:-.035em;line-height:1.18}
+.verdict .vmain em{color:#9FF3D8;text-shadow:0 0 24px rgba(63,211,164,.45)}
+.verdict .vsub{margin:8px 0 0;font-size:13.4px;line-height:1.6;color:#B9C9DE}
+.verdict .vsub b{color:#fff}
+.vchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.vchip{font-size:11.6px;font-weight:680;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(125,227,192,.28);color:#D8EFE8;white-space:nowrap}
+.vchip.warn{background:rgba(217,87,59,.20);border-color:rgba(230,110,86,.6);color:#FFD3C8}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow);min-width:0}
+.kpi .k{font-size:11.6px;font-weight:680;color:var(--muted);letter-spacing:-.005em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{display:block;margin-top:4px;font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .s{display:block;margin-top:3px;font-size:11.4px;color:var(--muted);line-height:1.4}
+.kpi.hi{background:linear-gradient(180deg,#F1FBF7,#DFF5EE);border-color:rgba(23,149,122,.34)}
+.kpi.hi .v{color:var(--emerald-deep)}
+.kpi.warn{background:linear-gradient(180deg,#FFF7F4,#FDECE7);border-color:rgba(217,87,59,.32)}
+.kpi.warn .v{color:var(--coral-deep)}
+
+.panel .pt{font-size:14.2px;font-weight:760;color:var(--ink);letter-spacing:-.012em;margin-bottom:10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.panel .pt .pn{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:12px;font-weight:800;color:#04281F;background:linear-gradient(180deg,#C9F7E6,#5FE0B8)}
+.panel .pt span.sub{font-size:11.8px;font-weight:600;color:var(--muted)}
+.panel .pt .est{font-size:10.8px;font-weight:760;padding:2px 7px;border-radius:6px;background:var(--coral-pale);border:1px solid rgba(217,87,59,.35);color:var(--coral-deep)}
+
+/* 카드 ① 보증비율 */
+.ratio-row{margin-top:10px}
+.ratio-row:first-child{margin-top:0}
+.rr-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rr-y{font-size:12.4px;font-weight:800;color:var(--ink-2);letter-spacing:.01em}
+.rr-r{font-size:20px;font-weight:820;letter-spacing:-.03em;color:var(--ink)}
+.ratio-row.old .rr-r{color:var(--muted)}
+.ratio-row.new .rr-r{color:var(--emerald-deep)}
+.rr-l{margin-left:auto;font-size:11.8px;color:var(--muted);font-weight:600}
+.splitbar{display:flex;height:22px;border-radius:9px;overflow:hidden;background:#E7EEEB;margin-top:6px;gap:2px}
+.sb-g{background:linear-gradient(90deg,#2BB592,#17957A);transition:width .45s cubic-bezier(.22,.72,.28,1)}
+.sb-b{background:linear-gradient(90deg,#E68A76,#D9573B);transition:width .45s cubic-bezier(.22,.72,.28,1)}
+.ratio-row.old .sb-g{background:linear-gradient(90deg,#9DB7AE,#7C9C93)}
+.ratio-row.old .sb-b{background:linear-gradient(90deg,#D8B0A6,#C08578)}
+.rr-legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:5px;font-size:12px;color:var(--body)}
+.rr-legend span{display:inline-flex;align-items:center;gap:5px}
+.rr-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;flex:none}
+.rr-legend .lg-g i{background:#17957A}
+.rr-legend .lg-b i{background:#D9573B}
+.rr-legend b{font-weight:780;color:var(--ink)}
+.ratio-empty{padding:12px;border-radius:12px;background:#F7F9F8;border:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.ratio-diff{margin:11px 0 0;padding:10px 12px;border-radius:12px;background:#F2FBF8;border:1px solid rgba(23,149,122,.22);font-size:12.8px;line-height:1.6;color:var(--ink-2)}
+.ratio-diff b{color:var(--emerald-deep)}
+.ratio-warn{margin:9px 0 0;padding:10px 12px;border-radius:12px;background:var(--coral-pale);border:1px solid rgba(217,87,59,.38);font-size:12.8px;line-height:1.6;color:#6E2717}
+.ratio-warn b{color:var(--coral-deep)}
+.ratio-foot{margin:8px 0 0;font-size:11.6px;color:var(--muted);line-height:1.55}
+
+/* 카드 ② 비거주 제한 */
+.rest-badge{display:inline-block;font-size:12px;font-weight:760;padding:4px 10px;border-radius:999px;margin-bottom:9px}
+.rest-badge.ok{background:var(--emerald-pale);border:1px solid rgba(23,149,122,.35);color:var(--emerald-deep)}
+.rest-badge.no{background:var(--coral-pale);border:1px solid rgba(217,87,59,.4);color:var(--coral-deep)}
+.rest-plain{font-size:13.2px;line-height:1.62;color:var(--ink-2)}
+.req-list{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.req-list li{display:flex;align-items:flex-start;gap:8px;padding:7px 9px;border-radius:11px;border:1px solid var(--line);background:#FAFCFB;font-size:12.8px;line-height:1.45}
+.req-ic{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:#fff;margin-top:1px}
+.req-list li.ok .req-ic{background:var(--emerald)}
+.req-list li.no .req-ic{background:#B7C3CC}
+.req-t{flex:1;min-width:0;color:var(--ink-2);font-weight:600}
+.req-b{flex:none;font-size:11.4px;font-weight:760;white-space:nowrap;margin-top:1px}
+.req-list li.ok .req-b{color:var(--emerald-deep)}
+.req-list li.no .req-b{color:var(--muted)}
+.exc-out{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.eo-head{font-size:12.2px;color:var(--muted);font-weight:600}
+.eo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:7px}
+.eo-item{border-radius:12px;padding:9px 11px;border:1px solid var(--line);background:#FAFCFB;min-width:0}
+.eo-item span{display:block;font-size:11.4px;font-weight:660;color:var(--muted)}
+.eo-item b{display:block;font-size:14.6px;font-weight:800;letter-spacing:-.02em;margin-top:1px}
+.eo-item.ok{background:var(--emerald-pale);border-color:rgba(23,149,122,.32)}
+.eo-item.ok b{color:var(--emerald-deep)}
+.eo-item.cond{background:#FFF7E8;border-color:rgba(196,138,26,.38)}
+.eo-item.cond b{color:#8A5A0B}
+.eo-item.no{background:var(--coral-pale);border-color:rgba(217,87,59,.36)}
+.eo-item.no b{color:var(--coral-deep)}
+.eo-detail{margin:8px 0 0;font-size:12.4px;line-height:1.58;color:var(--body)}
+.eo-live{margin:7px 0 0;font-size:12.8px;line-height:1.55;color:var(--ink-2)}
+.eo-live .good{color:var(--emerald-deep);font-weight:760}
+.eo-live .bad{color:var(--coral-deep);font-weight:760}
+.eo-live .cond{color:#8A5A0B;font-weight:760}
+.tablewrap{overflow-x:auto;margin-top:8px;-webkit-overflow-scrolling:touch}
+.exc-table{width:100%;min-width:360px;font-size:12.2px}
+.exc-table th,.exc-table td{padding:7px 8px;border-top:1px solid var(--line);text-align:center;white-space:nowrap}
+.exc-table thead th{font-size:11.4px;color:var(--muted);font-weight:700;border-top:0;background:#F7FAF9}
+.exc-table th:first-child,.exc-table td:first-child{text-align:left;white-space:normal}
+.exc-table td:first-child i{display:block;font-size:10.8px;color:var(--muted);font-weight:560;margin-top:1px}
+.exc-table td.ok{color:var(--emerald-deep);font-weight:760}
+.exc-table td.cond{color:#8A5A0B;font-weight:760}
+.exc-table td.no{color:var(--coral-deep);font-weight:700}
+.exc-table tr.on td{background:#F1FBF7}
+.exc-table tr.on td:first-child{font-weight:760;color:var(--ink)}
+.exc-note{margin:9px 0 0;font-size:11.8px;color:var(--muted);line-height:1.55}
+.exc-note b{color:var(--ink-2)}
+
+/* 카드 ③ 한도 */
+.lim-list{display:grid;gap:6px}
+.lim-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:#FAFCFB;min-width:0}
+.lim-row.is-min{background:linear-gradient(180deg,#F1FBF7,#DFF5EE);border-color:rgba(23,149,122,.4);box-shadow:0 0 0 2px rgba(23,149,122,.10)}
+.lr-n{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11.8px;font-weight:800;background:#E7EEEB;color:var(--ink-2)}
+.lim-row.is-min .lr-n{background:#2BB592;color:#F4FFFB}
+.lr-t{min-width:0}
+.lr-t b{display:block;font-size:13px;font-weight:760;color:var(--ink);line-height:1.35}
+.lr-min{display:inline-block;font-size:10px;font-weight:800;padding:1px 5px;border-radius:5px;background:var(--emerald);color:#fff;vertical-align:middle;margin-left:2px}
+.lr-t i{display:block;font-size:11.2px;color:var(--muted);font-weight:540;line-height:1.4;margin-top:1px}
+.lr-v{font-size:13.6px;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lim-row.is-min .lr-v{color:var(--emerald-deep)}
+.lim-89{margin:10px 0 0;padding:9px 11px;border-radius:12px;background:#F7FAF9;border:1px solid var(--line);font-size:12.4px;line-height:1.55;color:var(--ink-2)}
+.lim-89 b{color:var(--ink)}
+.lim-loan{margin:7px 0 0;padding:9px 11px;border-radius:12px;background:#F1FBF7;border:1px solid rgba(23,149,122,.26);font-size:12.8px;line-height:1.58;color:var(--ink-2)}
+.lim-loan b{color:var(--emerald-deep)}
+.lim-note{margin:8px 0 0;font-size:11.6px;color:var(--muted);line-height:1.55}
+.lim-note b{color:var(--ink-2)}
+
+/* 카드 ④ DSR */
+.dsr-badge{display:inline-flex;align-items:center;gap:6px;font-size:11.6px;font-weight:740;padding:4px 10px;border-radius:999px;
+  background:var(--coral-pale);border:1px solid rgba(217,87,59,.4);color:var(--coral-deep);margin-bottom:9px}
+.dsr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dsr-box{border:1px solid var(--line);border-radius:13px;padding:10px 11px;background:#FAFCFB;min-width:0}
+.dsr-box span{display:block;font-size:11.4px;font-weight:660;color:var(--muted)}
+.dsr-box b{display:block;font-size:17px;font-weight:820;color:var(--ink);letter-spacing:-.028em;line-height:1.25;margin-top:2px;white-space:nowrap}
+.dsr-box i{display:block;font-size:11px;color:var(--muted);line-height:1.4;margin-top:2px}
+.dsr-box.hi{background:linear-gradient(180deg,#FFF7F4,#FDECE7);border-color:rgba(217,87,59,.32)}
+.dsr-box.hi b{color:var(--coral-deep)}
+.dsr-box.gr{background:linear-gradient(180deg,#F1FBF7,#DFF5EE);border-color:rgba(23,149,122,.30)}
+.dsr-box.gr b{color:var(--emerald-deep)}
+.dsr-box.bad{background:var(--coral-pale);border-color:rgba(217,87,59,.45)}
+.dsr-box.bad b{color:var(--coral-deep)}
+.dsr-track{position:relative;height:14px;border-radius:99px;background:#E7EEEB;margin-top:12px;overflow:visible}
+.dsr-fill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7DE3C0,#17957A);transition:width .45s cubic-bezier(.22,.72,.28,1)}
+.dsr-fill.over{background:linear-gradient(90deg,#F0A28F,#D9573B)}
+.dsr-cap{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--coral);border-radius:2px}
+.dsr-cap i{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.6px;font-weight:760;color:var(--coral-deep);white-space:nowrap}
+.dsr-scale{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:11.4px;color:var(--muted);font-weight:560}
+.dsr-scale span:last-child{text-align:right}
+.dsr-cmp{margin:9px 0 0;padding:9px 11px;border-radius:12px;background:#F7FAF9;border:1px solid var(--line);font-size:12.4px;line-height:1.58;color:var(--ink-2)}
+.dsr-cmp b{color:var(--ink)}
+.dsr-note{margin:8px 0 0;font-size:11.6px;color:var(--muted);line-height:1.55}
+.dsr-note b{color:var(--ink-2)}
+.dsr-note .bad{color:var(--coral-deep)}
+
+.result-note{margin:0;font-size:11.8px;color:var(--muted);line-height:1.55;padding:0 4px}
+.result-note b{color:var(--ink-2)}
+
+/* ── 경과조치 D-day ─────────────────────── */
+.dday-band{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;
+  background:linear-gradient(120deg,#1B1F2B 0%,#2A1E22 55%,#3B1E1C 100%);color:#F6E9E4;border-radius:22px;padding:18px 22px;
+  border:1px solid rgba(230,110,86,.4);box-shadow:0 30px 60px -46px rgba(30,8,4,.9);margin-bottom:18px;position:relative;overflow:hidden}
+.dday-band::before{content:"";position:absolute;left:6%;right:6%;top:0;height:1.5px;background:linear-gradient(90deg,transparent,rgba(255,180,160,.85),transparent)}
+.dday-num{font-size:clamp(34px,5vw,54px);font-weight:820;letter-spacing:-.04em;line-height:1;color:#FFC9BA;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dday-txt b{display:block;font-size:15.6px;font-weight:760;color:#fff;letter-spacing:-.015em}
+.dday-txt span{display:block;font-size:12.6px;color:#D7B8AF;margin-top:2px;line-height:1.5}
+.dday-meta{text-align:right;font-size:11.8px;color:#D7B8AF;line-height:1.55;white-space:nowrap}
+.dday-meta b{display:block;font-size:12.6px;color:#FFD3C8;font-weight:760}
+.mat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mat-box{border:1px solid var(--line);border-radius:15px;padding:12px 13px;background:#FAFCFB;min-width:0}
+.mat-box span{display:block;font-size:11.4px;font-weight:660;color:var(--muted)}
+.mat-box b{display:block;font-size:16.4px;font-weight:820;color:var(--ink);letter-spacing:-.025em;margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mat-box i{display:block;font-style:normal;font-size:11px;color:var(--muted);line-height:1.35;margin-top:1px}
+.mat-box.hi{background:linear-gradient(180deg,#FFF7F4,#FDECE7);border-color:rgba(217,87,59,.32)}
+.mat-box.hi b{color:var(--coral-deep)}
+.mat-box.gr{background:linear-gradient(180deg,#F1FBF7,#DFF5EE);border-color:rgba(23,149,122,.30)}
+.mat-box.gr b{color:var(--emerald-deep)}
+.mat-box.bad{background:var(--coral-pale);border-color:rgba(217,87,59,.42)}
+.mat-box.bad b{color:var(--coral-deep)}
+.mat-verdict{margin-top:12px;padding:11px 13px;border-radius:13px;display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);background:#F7FAF9}
+.mat-verdict b{font-size:14px;font-weight:780;color:var(--ink)}
+.mat-verdict span{font-size:12.4px;line-height:1.6;color:var(--body)}
+.mat-verdict.ok{background:var(--emerald-pale);border-color:rgba(23,149,122,.32)}
+.mat-verdict.ok b{color:var(--emerald-deep)}
+.mat-verdict.no{background:var(--coral-pale);border-color:rgba(217,87,59,.38)}
+.mat-verdict.no b{color:var(--coral-deep)}
+.mat-verdict.warn{background:#FFF7E8;border-color:rgba(196,138,26,.38)}
+.mat-verdict.warn b{color:#8A5A0B}
+.mat-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mat-head h3{font-size:15.4px;font-weight:760}
+.mat-head .mlast{margin-left:auto;font-size:11.8px;font-weight:680;color:var(--coral-deep);background:var(--coral-pale);border:1px solid rgba(217,87,59,.3);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.mat-fields{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px;align-items:end;margin-top:10px}
+.mat-fields .field{margin-top:0}
+.mat-chips{grid-column:1/-1}
+.deadline-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.dl-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 15px 14px;box-shadow:var(--shadow);min-width:0;display:flex;flex-direction:column}
+.dl-n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;font-size:12.6px;font-weight:800;color:#04281F;background:linear-gradient(180deg,#C9F7E6,#5FE0B8);margin-bottom:8px}
+.dl-card h3{font-size:14px;font-weight:760;line-height:1.35;margin-bottom:5px}
+.dl-card p{font-size:12.2px;line-height:1.58;color:var(--body)}
+.dl-card .dlwhen{display:inline-block;margin-top:auto;padding-top:9px;font-size:11px;font-weight:740;color:var(--emerald-deep)}
+.dl-note{margin:12px 0 0;font-size:11.8px;color:var(--muted);line-height:1.55}
+
+/* ── 2026 vs 2027 표 ───────────────────── */
+.cmp-wrap{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cmp-table{width:100%;min-width:640px;font-size:13.2px}
+.cmp-table caption{caption-side:top;text-align:left;padding:14px 16px 8px;font-size:12.4px;color:var(--muted)}
+.cmp-table th,.cmp-table td{padding:11px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55}
+.cmp-table thead th{font-size:11.8px;color:var(--muted);font-weight:700;border-top:0;background:#F7FAF9}
+.cmp-table th:first-child{width:24%;font-weight:720;color:var(--ink)}
+.cmp-table td.old{color:var(--muted)}
+.cmp-table td.new{color:var(--ink-2);font-weight:600}
+.cmp-table td.new b{color:var(--emerald-deep)}
+.cmp-table td.new.warn b{color:var(--coral-deep)}
+.cmp-table .tag{display:inline-block;font-size:10.4px;font-weight:760;padding:1px 6px;border-radius:5px;background:var(--emerald-pale);color:var(--emerald-deep);margin-left:4px;vertical-align:middle}
+.cmp-table .tag.warn{background:var(--coral-pale);color:var(--coral-deep)}
+.cmp-foot{margin:10px 0 0;font-size:11.8px;color:var(--muted);line-height:1.55}
+
+/* ── 준비물 체크리스트 ──────────────────── */
+.prep-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:start}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px;min-width:0}
+.pcard h3{font-size:16.4px;font-weight:770;margin-bottom:4px}
+.pcard .psub{font-size:12.6px;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.checklist{display:grid;gap:4px;margin-top:6px}
+.cl-item{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:12px;border:1px solid transparent;cursor:pointer;transition:.15s}
+.cl-item:hover{background:#F7FAF9}
+.cl-item input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--emerald);cursor:pointer}
+.cl-item span{font-size:13.2px;line-height:1.55;color:var(--ink-2);font-weight:560}
+.cl-item b{font-weight:720;color:var(--ink)}
+.cl-item input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(105,125,144,.45)}
+.cl-item input:checked + span b{color:var(--muted)}
+.cl-top{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.cl-bar{flex:1;min-width:120px;height:8px;border-radius:99px;background:#E7EEEB;overflow:hidden}
+.cl-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7DE3C0,#17957A);width:0%;transition:width .35s ease}
+.cl-count{font-size:12.4px;font-weight:740;color:var(--emerald-deep);white-space:nowrap}
+.cl-reset{border:1px solid var(--line-2);background:#fff;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:650;color:var(--ink-2);min-height:34px}
+.cl-reset:hover{border-color:var(--emerald);color:var(--emerald-deep)}
+.plist{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.plist li{position:relative;padding-left:16px;font-size:12.9px;line-height:1.58;color:var(--body)}
+.plist li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--emerald)}
+.plist li b{color:var(--ink)}
+.pnote{margin:12px 0 0;font-size:11.8px;color:var(--muted);line-height:1.55}
+
+/* ── FAQ · 출처 · 면책 ─────────────────── */
+.faq{display:grid;gap:8px;max-width:880px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.faq summary{cursor:pointer;list-style:none;padding:15px 18px;font-size:14.8px;font-weight:720;color:var(--ink);display:flex;align-items:center;gap:10px;line-height:1.45}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";margin-left:auto;flex:none;font-weight:800;color:var(--emerald);font-size:17px}
+.faq details[open] summary::after{content:"－"}
+.faq .fa{padding:0 18px 16px;font-size:13.6px;line-height:1.72}
+.faq .fa b{color:var(--ink)}
+
+.sources-wrap{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sources{width:100%;min-width:640px;font-size:12.8px}
+.sources th,.sources td{padding:10px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55}
+.sources thead th{font-size:11.8px;color:var(--muted);font-weight:700;border-top:0;background:#F7FAF9}
+.sources td:last-child,.sources th:last-child{white-space:nowrap;color:var(--muted)}
+.sources a{color:var(--emerald-deep);font-weight:620;text-decoration:none;border-bottom:1px solid rgba(23,149,122,.3)}
+.sources a:hover{border-bottom-color:var(--emerald)}
+
+.disclaimer{background:linear-gradient(180deg,#FFF7F4,#FFFAF8);border:1px solid rgba(217,87,59,.30);border-radius:20px;padding:20px 22px;max-width:960px}
+.disclaimer>b{display:block;font-size:14.8px;font-weight:780;color:var(--ink);margin-bottom:8px}
+.disclaimer ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.disclaimer li{font-size:12.9px;line-height:1.65;color:var(--ink-2)}
+.disclaimer li b{color:var(--ink)}
+
+/* ── 푸터 ───────────────────────────────── */
+.foot{margin-top:70px;background:linear-gradient(180deg,#0A1828,#07121D);color:#A9BBD3;padding:34px 24px 40px}
+.foot-in{max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.foot-brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.foot-brand b{font-size:16px;color:#fff;font-weight:760;letter-spacing:-.01em}
+.foot-brand span{font-size:12px;color:#8EA2BD}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.8px}
+.foot-links a{color:#C8D6E8;text-decoration:none;border-bottom:1px solid transparent}
+.foot-links a:hover{border-bottom-color:#7DE3C0;color:#fff}
+.foot-fine{font-size:11.6px;line-height:1.6;color:#7F93AE}
+.pf-family{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:2px 0 4px}
+.pf-tool{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:13px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);text-decoration:none;color:#C8D6E8;transition:.16s;min-width:0}
+.pf-tool:hover{border-color:rgba(125,227,192,.42);background:rgba(255,255,255,.10);transform:translateY(-2px)}
+.pf-mark{flex:none;display:grid;place-items:center;line-height:0;border-radius:9px;overflow:hidden}
+.pf-mark svg{width:26px;height:26px}
+.pf-txt{display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%;line-height:1.32}
+.pf-txt b{font-size:12.2px;font-weight:800;color:#F2F6FC;letter-spacing:-.01em;display:block;
+  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-txt i{font-style:normal;font-size:9px;color:#8EA2BD;letter-spacing:.045em;
+  text-transform:uppercase;display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-tool.is-here{border-color:rgba(63,211,164,.65);background:rgba(63,211,164,.14);box-shadow:inset 0 0 0 1px rgba(63,211,164,.2)}
+.pf-tool.is-here .pf-txt i{color:#B7F3E0}
+@media (min-width:600px){.pf-family{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){.pf-family{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+  .pf-tool{padding:8px 8px;gap:7px}
+  .pf-txt b{font-size:11.8px}.pf-txt i{font-size:8.4px;letter-spacing:.02em}}
+@media (min-width:1240px){.pf-family{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .pf-tool{padding:8px 6px;gap:6px}
+  .pf-txt b{font-size:11px}.pf-txt i{font-size:7.6px;letter-spacing:0}}
+@media (max-width:380px){.pf-family{grid-template-columns:1fr 1fr;gap:6px}.pf-tool{padding:8px 7px;gap:6px}
+  .pf-mark svg{width:24px;height:24px}.pf-txt b{font-size:11.4px}.pf-txt i{font-size:8.4px}}
+
+/* ── 토스트 ─────────────────────────────── */
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:10px;
+  max-width:min(560px,calc(100vw - 24px));padding:12px 14px;border-radius:16px;background:rgba(10,24,40,.96);color:#EAF1FB;
+  box-shadow:0 20px 40px -18px rgba(0,0,0,.7);backdrop-filter:blur(8px);transform:translate(-50%,14px);opacity:0;
+  transition:transform .26s ease,opacity .26s;font-size:13.4px;font-weight:600;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* ── 인쇄 전용 머리말(화면에는 숨김) ─────── */
+.print-only{display:none}
+
+/* ── 반응형 ─────────────────────────────── */
+@media (max-width:1040px){
+  .work{grid-template-columns:minmax(0,1fr)}
+  .result{position:static}
+  .nav{display:none}
+  .top .btn.sm{margin-left:auto}
+  .prep-grid{grid-template-columns:minmax(0,1fr)}
+  .deadline-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dday-band{grid-template-columns:auto minmax(0,1fr)}
+  .dday-meta{grid-column:1/-1;text-align:left;white-space:normal}
+}
+@media (max-width:860px){
+  .hero-in{grid-template-columns:1fr}
+  .hero-art{max-width:520px;margin:0 auto;width:100%}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .deadline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .top-in{padding:10px 16px;gap:12px}
+  .hero{padding:14px 14px 0}
+  .hero-in{padding:22px 18px;border-radius:22px}
+  .lede{font-size:15.2px}
+  .sec{padding:44px 16px 0}
+  .panel{padding:16px}
+  .form-panel{padding:6px 14px 14px}
+  .verdict{padding:18px 18px}
+  .foot{padding:26px 16px 34px}
+  .step-head > span:not(.step-n){display:none}
+  .faq summary{padding:13px 14px;font-size:14px}
+  .faq .fa{padding:0 14px 14px}
+  .disclaimer{padding:16px 16px}
+  .st{white-space:normal;line-height:1.35}
+  .chips li{white-space:normal}
+  .mat-fields{grid-template-columns:minmax(0,1fr)}
+  .dday-band{padding:16px 16px}
+  .kpi .v{font-size:16.5px}
+}
+@media (max-width:380px){
+  .hero h1{font-size:27px}
+  .chips li{font-size:11.6px;padding:6px 10px}
+  .kpi{padding:11px 11px}
+  .kpi .v{font-size:15.5px}
+  .opt-grid.two,.opt-grid.three{grid-template-columns:1fr}
+  .field-grid,.field-grid.three{grid-template-columns:1fr}
+  .dsr-grid{grid-template-columns:1fr}
+  .eo-grid{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr;gap:8px}
+  .deadline-grid{grid-template-columns:1fr}
+  .mat-grid{grid-template-columns:1fr 1fr}
+  .mat-box b{font-size:15px}
+  .dday-band{grid-template-columns:1fr;gap:8px}
+  .dday-num{font-size:38px}
+  .lim-row{grid-template-columns:22px minmax(0,1fr) auto;gap:6px;padding:8px 8px}
+  .lr-v{font-size:12.6px}
+  .exc-table{min-width:330px}
+}
+
+/* ── 모션 ───────────────────────────────── */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes drawline{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .hero-art{animation:heroFloat 7s ease-in-out infinite}
+  @keyframes heroFloat{0%,100%{transform:translateY(2px)}50%{transform:translateY(-5px)}}
+  .verdict .vmain{animation:vpop .45s ease-out both}
+  @keyframes vpop{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
+  .hero-sweep{animation:sweep 6.5s ease-in-out infinite}
+  @keyframes sweep{0%,100%{opacity:.45}50%{opacity:.95}}
+  .hero-key{animation:keyFloat 5.2s ease-in-out infinite}
+  @keyframes keyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ── 인쇄 (A4 요약) ─────────────────────── */
+@media print{
+  @page{size:A4;margin:12mm}
+  html{scroll-padding-top:0}
+  body{background:#fff;font-size:11.4px;color:#222}
+  .top,.hero,.pf-mate-wrap,.toast,.skip,.form-panel,.nav,.no-print,.kicker,.sec-head,.disclaimer,.foot,
+  #faq,#sources,.actions,.cl-reset,.qchips,.hint,.ratio-foot,.dsr-note,.lim-note,.exc-note,.result-note b,.dtail,
+  .chips,.hero-cta,.statusline,.lede{display:none!important}
+  .sec{padding:0;max-width:none;margin:0}
+  #scan{padding:0}
+  .print-only{display:block!important}
+  .print-head{border-bottom:2px solid #11202E;padding-bottom:6px;margin-bottom:10px}
+  .print-head b{font-size:17px;color:#11202E;letter-spacing:-.02em}
+  .print-head>span{display:block;font-size:10px;color:#555;margin-top:2px}
+  .print-head #print-date{display:inline}
+  .work{display:block}
+  .result{position:static;gap:7px}
+  .verdict{color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;border-radius:10px;padding:12px 14px}
+  .verdict .vmain{font-size:21px}
+  .panel,.kpi,.dl-card,.mat-card,.pcard,.dday-band{box-shadow:none;break-inside:avoid;padding:10px 12px}
+  .kpis{gap:6px}
+  .kpi{padding:8px 9px}
+  .kpi .v{font-size:14px}
+  .dday-band{-webkit-print-color-adjust:exact;print-color-adjust:exact;margin:8px 0 10px}
+  #deadline,#changed,#prepare{break-before:auto;margin-top:12px}
+  #deadline .sec-head,#changed .sec-head,#prepare .sec-head{display:block!important;margin-bottom:6px}
+  #deadline .sec-head .kicker,#changed .sec-head .kicker,#prepare .sec-head .kicker{display:none}
+  #deadline .sec-head h2,#changed .sec-head h2,#prepare .sec-head h2{font-size:14px}
+  #deadline .sec-head .sub,#changed .sec-head .sub,#prepare .sec-head .sub{font-size:10px;margin-top:2px}
+  .deadline-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .dl-card{padding:7px 8px}
+  .dl-card p{font-size:9.2px}
+  .mat-fields{display:none!important}
+  .mat-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .mat-box{padding:7px 8px}
+  .mat-box b{font-size:12px}
+  .mat-verdict{padding:7px 9px}
+  .prep-grid{grid-template-columns:minmax(0,1fr)}
+  .pcard{padding:8px 10px}
+  .plist li,.cl-item span{font-size:9.6px}
+  .cl-item{padding:3px 4px}
+  .cl-bar,.cl-count,#prepare .pnote{display:none}
+  .cmp-table{min-width:0;font-size:9.8px}
+  .cmp-table th,.cmp-table td{padding:5px 6px}
+  a{text-decoration:none;color:inherit}
+  .print-warn{display:block!important;border:1px solid #D9573B;border-radius:8px;padding:6px 8px;font-size:9.8px;color:#6E2717;background:#FDECE7;-webkit-print-color-adjust:exact;print-color-adjust:exact;margin-top:8px}
+  .hero-art{display:none}
+}
+</style>
+<style id="pf-mate">
+/* ══════════════════════════════════════════════════════════════════
+   딸깍이 — 공통 안내 캐릭터 · 쉬운 말 사전 (2026-12-16)
+   추가 전용 레이어. 기존 레이아웃·인쇄 규칙을 바꾸지 않는다.
+   ══════════════════════════════════════════════════════════════════ */
+.pf-mate-guide{
+  --pf-mate-1:#B98A3C; --pf-mate-2:#E8C877; --pf-mate-ink:#101A22;
+  position:relative; display:flex; align-items:center; gap:15px;
+  max-width:760px; margin:22px auto 0; padding:14px 20px 15px 14px;
+  border-radius:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.76));
+  border:1px solid rgba(16,26,34,.085);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 20px 44px -34px rgba(9,20,36,.55);
+  overflow:hidden;
+}
+.pf-mate-guide::before{
+  content:""; position:absolute; left:16%; right:16%; top:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(185,138,60,.55),transparent);
+  opacity:.9;
+}
+.pf-mate-guide::after{
+  content:""; position:absolute; left:-30px; top:-30px; width:150px; height:150px;
+  background:radial-gradient(circle,rgba(232,200,119,.20),rgba(232,200,119,0) 68%);
+  pointer-events:none;
+}
+.pf-mate-art{flex:0 0 auto; line-height:0; position:relative; z-index:1;
+  filter:drop-shadow(0 10px 16px rgba(11,26,46,.16))}
+.pf-mate-say{min-width:0; position:relative; z-index:1}
+.pf-mate-name{display:flex; align-items:center; gap:7px; margin:0 0 3px}
+.pf-mate-name b{font-size:12px; font-weight:800; letter-spacing:-.01em; color:#8A6420;
+  color:color-mix(in srgb,var(--pf-mate-1) 72%,#0B1118)}
+.pf-mate-name span{font-size:9.5px; font-weight:750; letter-spacing:.13em; text-transform:uppercase;
+  color:rgba(16,26,34,.42)}
+.pf-mate-line{margin:0; font-size:15px; font-weight:600; line-height:1.55; color:#16232E;
+  letter-spacing:-.012em; text-wrap:pretty}
+.pf-mate-line b{font-weight:800; color:#0E1A24}
+.pf-mate-line em{font-style:normal; font-weight:800; color:#8A6420;
+  color:color-mix(in srgb,var(--pf-mate-1) 72%,#0B1118)}
+.pf-mate-note{margin:5px 0 0; font-size:12.5px; line-height:1.55; color:rgba(16,26,34,.56);
+  letter-spacing:-.005em}
+/* 앱형 페이지(서식자판기)용 — 입력을 가리지 않게 한 단계 작게 */
+.pf-mate-guide--slim{margin-top:14px; padding:10px 16px 10px 10px; gap:12px; max-width:100%}
+.pf-mate-guide--slim .pf-mate-art svg{width:46px; height:46px}
+.pf-mate-guide--slim .pf-mate-name{margin-bottom:2px}
+.pf-mate-guide--slim .pf-mate-name span{display:none}
+.pf-mate-guide--slim .pf-mate-line{font-size:13.4px; line-height:1.5}
+.pf-mate-guide--slim .pf-mate-note{display:none}
+.pf-mate-guide--dark{
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.045));
+  border-color:rgba(255,255,255,.14);
+  box-shadow:0 1px 0 rgba(255,255,255,.10) inset,0 24px 50px -34px rgba(0,0,0,.7);
+}
+.pf-mate-guide--dark .pf-mate-line{color:#F2F6FA}
+.pf-mate-guide--dark .pf-mate-line b{color:#fff}
+.pf-mate-guide--dark .pf-mate-note{color:rgba(242,246,250,.62)}
+.pf-mate-guide--dark .pf-mate-name b{color:var(--pf-mate-2)}
+.pf-mate-guide--dark .pf-mate-name span{color:rgba(242,246,250,.45)}
+
+/* 딸깍이 모션 — 아주 천천히 숨쉬고, 가끔 눈을 깜빡인다 */
+.pf-mate-body{transform-box:fill-box; transform-origin:50% 60%}
+.pf-mate-eyes{transform-box:fill-box; transform-origin:50% 50%}
+.pf-mate-spark{transform-box:fill-box; transform-origin:50% 50%}
+@keyframes pfMateFloat{0%,100%{transform:translateY(1.5px)}50%{transform:translateY(-2.5px)}}
+@keyframes pfMateBlink{0%,92.5%,100%{transform:scaleY(1)}95%,97%{transform:scaleY(.08)}}
+@keyframes pfMateSpark{0%,100%{opacity:.20;transform:scale(.92)}50%{opacity:.42;transform:scale(1.06)}}
+@media (prefers-reduced-motion:no-preference){
+  .pf-mate-body{animation:pfMateFloat 5.6s ease-in-out infinite}
+  .pf-mate-eyes{animation:pfMateBlink 6.8s ease-in-out infinite}
+  .pf-mate-spark{animation:pfMateSpark 4.4s ease-in-out infinite}
+}
+
+/* 쉬운 말 사전 */
+.pf-words{
+  --pf-words-c:#B98A3C;
+  max-width:760px; margin:14px auto 0; border-radius:18px;
+  background:rgba(255,255,255,.72); border:1px solid rgba(16,26,34,.08);
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 14px 30px -28px rgba(9,20,36,.5);
+  overflow:hidden;
+}
+.pf-words>summary{
+  display:flex; align-items:center; gap:10px; padding:12px 16px; cursor:pointer;
+  list-style:none; -webkit-tap-highlight-color:transparent;
+}
+.pf-words>summary::-webkit-details-marker{display:none}
+.pf-words>summary:hover{background:rgba(16,26,34,.026)}
+.pf-words-ico{display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+  width:26px; height:26px; border-radius:9px; color:var(--pf-words-c);
+  background:color-mix(in srgb,var(--pf-words-c) 13%,transparent)}
+.pf-words-t{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
+.pf-words-t b{font-size:13.5px; font-weight:800; color:#16232E; letter-spacing:-.01em}
+.pf-words-t i{font-style:normal; font-size:11.8px; font-weight:550; color:rgba(16,26,34,.5)}
+.pf-words-chev{flex:0 0 auto; color:rgba(16,26,34,.35); transition:transform .2s ease}
+.pf-words[open] .pf-words-chev{transform:rotate(180deg)}
+.pf-words-list{margin:0; padding:2px 16px 14px; display:grid; gap:2px}
+.pf-words-list>div{display:grid; grid-template-columns:112px minmax(0,1fr); gap:10px;
+  padding:9px 0; border-top:1px solid rgba(16,26,34,.06)}
+.pf-words-list dt{font-size:12.8px; font-weight:800; color:#16232E; letter-spacing:-.01em}
+.pf-words-list dd{margin:0; font-size:13px; line-height:1.62; color:rgba(16,26,34,.68);
+  letter-spacing:-.004em; text-wrap:pretty}
+.pf-words-list dd b{font-weight:750; color:#16232E}
+.pf-words--dark{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.13);
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 36px -30px rgba(0,0,0,.8)}
+.pf-words--dark>summary:hover{background:rgba(255,255,255,.05)}
+.pf-words--dark .pf-words-t b{color:#F2F6FA}
+.pf-words--dark .pf-words-t i{color:rgba(242,246,250,.55)}
+.pf-words--dark .pf-words-chev{color:rgba(242,246,250,.45)}
+.pf-words--dark .pf-words-list>div{border-top-color:rgba(255,255,255,.09)}
+.pf-words--dark .pf-words-list dt{color:#F2F6FA}
+.pf-words--dark .pf-words-list dd{color:rgba(242,246,250,.72)}
+.pf-words--dark .pf-words-list dd b{color:#fff}
+@media (max-width:620px){
+  .pf-mate-guide{gap:11px; padding:12px 14px 13px 11px; border-radius:18px; margin-top:16px}
+  .pf-mate-art svg{width:58px; height:58px}
+  .pf-mate-line{font-size:13.8px; line-height:1.5}
+  .pf-mate-note{font-size:11.8px}
+  .pf-mate-name b{font-size:11.4px}
+  .pf-words>summary{padding:11px 13px; gap:8px}
+  .pf-words-list{padding:0 13px 12px}
+  .pf-words-list>div{grid-template-columns:1fr; gap:2px}
+  .pf-words-list dt{font-size:12.4px}
+  .pf-words-list dd{font-size:12.4px}
+}
+@media print{
+  .pf-mate-guide,.pf-words{display:none!important}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"전세문턱 — 2027 전세대출 보증비율·경과조치·DSR 판정기","url":"https://jeonse.pickteller.com/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"금융위 2026-08-13 대책·행정지도(2027-01-01 시행)와 금감원 2026-12-11 시행세칙 개정 예고안 기준으로 1주택 보증비율 인하·비거주 1주택자 제한과 예외 5가지·HF 상품한도 3가지·DSR 소득산정·2026-12-31 경과조치를 판정하는 무료 계산기."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2027년 1월 1일부터 전세대출 무엇이 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"부부 합산 1주택자는 보증비율이 수도권·규제지역 80%에서 70%로, 그 외 지역 90%에서 80%로 내려갑니다(무주택자는 80%/90% 유지). 수도권·규제지역 아파트를 세 주고 본인·배우자 모두 실거주한 적이 없는 비거주 1주택자는 전세대출 보증 신규 취급과 만기 연장이 원칙적으로 제한되고 예외 5가지가 있습니다. DSR 소득산정은 금감원 2026-12-11 시행세칙 개정 예고안대로 2027-01-25 시행 예정입니다."}},{"@type":"Question","name":"경과조치 마감일과 묵시적 갱신 마지막 만기는 언제인가요?","acceptedAnswer":{"@type":"Answer","text":"2026-12-31까지 임대차계약을 맺고 계약금을 낸 사실을 증명하거나 금융회사 전산에 대출 신청 접수를 마치면 종전 기준을 적용받습니다. 상담만 받은 상태는 해당하지 않습니다. 2026-08-13부터 12-31 사이 만기 도래 건은 종전 규정으로 연장 심사하고, 증액분은 새 기준입니다. 묵시적 갱신은 새 계약 시작일의 2개월 전을 갱신계약 체결일로 보므로 2027-02-27 만기가 마지막이고 2027-02-28 만기는 탈락합니다."}},{"@type":"Question","name":"비거주 1주택자 제한의 예외 5가지는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"① 법적 의무에 따른 실거주 예정(신규·연장 가능) ② 임대차계약 승계 조건으로 매수(승계 계약 종료일까지 연장) ③ 임대인의 보증금 미반환(연장) ④ 퇴거 일정 조정(단기 연장, 예: 6개월 내) ⑤ 금융회사 여신심사위원회가 비거주 사유의 불가피성을 인정(신규·연장 가능). 신규까지 열리는 것은 ①과 ⑤ 둘뿐입니다."}},{"@type":"Question","name":"보증비율이 내려가면 전세대출 한도도 줄어드나요?","acceptedAnswer":{"@type":"Answer","text":"보증비율은 보증기관이 은행에 대신 갚아주는 비율로 한도 산식의 계수가 아닙니다. HF 일반전세자금보증 한도는 ① 보증과목별(무주택 4억, 1주택 수도권·규제 1.8억·그 외 2억) ② 소요자금별(임차보증금×80%−기이용) ③ 상환능력별(연간 인정소득−부채상환 예상액+우대) 중 가장 작은 값이고, 수도권·규제지역은 산출 결과의 8/9만 인정합니다. 다만 보증비율이 내려가면 은행 자기 부담이 커져 심사가 보수적으로 운영될 수 있습니다."}},{"@type":"Question","name":"DSR 소득산정 예고안은 확정인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 금융감독원이 2026-12-11 은행업감독업무시행세칙 개정 사전예고안을 올렸고 12-31까지 의견을 받습니다. 시행일은 2027-01-25 예정이며, 2027-01-24까지 은행 전산 접수·주택 매매계약금 납부 등이면 종전 기준을 적용합니다. 상승률 20% 초과면 2년 평균, 30% 초과면 2년·3년 평균 중 작은 값을 씁니다."}},{"@type":"Question","name":"전세대출에도 DSR이 적용되나요?","acceptedAnswer":{"@type":"Answer","text":"전세대출은 DSR에 원금을 빼고 이자만 반영합니다. 1주택자가 수도권·규제지역에서 받는 전세대출은 DSR 산입 대상이고, 지방·비규제는 미산입입니다. 갱신으로 만기만 연장하면 DSR을 적용하지 않습니다. DSR 상한은 은행권 40%, 2금융권 50%입니다."}}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#scan">계산기로 바로 가기</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="전세문턱 홈">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false"><defs><linearGradient id="bmjeonsehdb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17405E"/><stop offset="1" stop-color="#07141F"/></linearGradient><linearGradient id="bmjeonsehdh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmjeonsehda" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#3FD3A4" stop-opacity=".34"/><stop offset="1" stop-color="#3FD3A4" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmjeonsehdb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmjeonsehda)"/><rect width="40" height="40" rx="11.5" fill="url(#bmjeonsehdh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#5FE0B8" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmjeonsehdg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#D6FBEF"/><stop offset="1" stop-color="#3FD3A4"/></linearGradient></defs><path d="M20 8.8l9.2 3.1v6.4c0 5.5-3.6 9.6-9.2 11.4-5.6-1.8-9.2-5.9-9.2-11.4v-6.4z" stroke="url(#bmjeonsehdg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.7"/><circle cx="20" cy="16.6" r="2.5" stroke="url(#bmjeonsehdg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><path d="M20 19.1v4.3" stroke="#3FD3A4" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M11.2 30.8h17.6" stroke="url(#bmjeonsehdg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M14.6 30.8v-1.5h3.2" stroke="url(#bmjeonsehdg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-opacity=".7"/></svg></span>
+      <span class="brand-txt"><b>전세문턱</b><i>JEONSE THRESHOLD</i></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#scan">판정 계산기</a>
+      <a href="#deadline">경과조치 D-day</a>
+      <a href="#changed">2026 vs 2027</a>
+      <a href="#prepare">준비물</a>
+      <a href="#sources">출처</a>
+    </nav>
+    <a class="btn primary sm" href="#scan">내 전세 점검</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── 히어로 ─────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow">2027 전세대출 규제 · 2026-12-31 경과조치 마감</p>
+        <h1>전세대출,<br>2027년 <em>문턱</em>을 넘을 수 있나</h1>
+        <p class="lede">보유 주택 수·전세 집 지역·대출 목적 <b>3문항</b>만 고르면 ① 2026 vs 2027 <b>보증비율·보증액·은행 몫</b> ② <b>비거주 1주택자 제한과 예외 5가지</b> ③ <b>상품 한도 3가지 중 최소값</b> ④ <b>DSR 소득산정</b>까지 네 장으로 판정해요. <b>2026-12-31 경과조치 D-day</b>와 <b>묵시적 갱신 마지막 만기 2027-02-27</b>도 계산해 드려요.</p>
+        <div class="statusline">
+          <span class="st warn" id="hero-dday">2026-12-31 마감 D-11</span>
+          <span class="st info">2027-01-01 시행 · 1주택 70% / 80%</span>
+          <span class="st info">DSR 소득산정 = 금감원 2026-12-11 시행세칙 개정 예고안 (2027-01-25 예정)</span>
+          <span class="st info">금융 자문 아님 · 심사 승인 보장 없음</span>
+        </div>
+        <ul class="chips">
+          <li>1주택 80% → 70% · 90% → 80%</li>
+          <li>무주택 80% / 90% 유지</li>
+          <li>비거주 1주택 제한 · 예외 5</li>
+          <li>HF 한도 1.8억 / 2억 · 8/9</li>
+          <li>묵시적 갱신 마지막 만기 2027-02-27</li>
+          <li>입력값 서버 전송 0</li>
+        </ul>
+        <p class="hero-note">금융위 2026-08-13 「부동산 시장 안정을 위한 금융 종합대책」·행정지도, 은행연합회 실무 Q&amp;A 보도(2026-11-30 배포·12-03 보도), 금감원 2026-12-11 시행세칙 개정 예고안을 2026-12-20에 재확인했어요. 실제 보증·대출 가능 여부와 한도는 은행·보증기관 심사로 정해져요.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#scan">내 전세문턱 판정하기</a>
+          <a class="btn ghost" href="#deadline">경과조치 D-day부터 보기</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 440 392" role="presentation">
+          <defs>
+            <linearGradient id="jbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173A57"/><stop offset=".6" stop-color="#0C2136"/><stop offset="1" stop-color="#06121E"/></linearGradient>
+            <radialGradient id="jbloom" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3FD3A4" stop-opacity=".30"/><stop offset="1" stop-color="#3FD3A4" stop-opacity="0"/></radialGradient>
+            <radialGradient id="jcoral" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E66E56" stop-opacity=".32"/><stop offset="1" stop-color="#E66E56" stop-opacity="0"/></radialGradient>
+            <linearGradient id="jg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8FEBD0"/><stop offset="1" stop-color="#17957A"/></linearGradient>
+            <linearGradient id="jb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F0A28F"/><stop offset="1" stop-color="#D9573B"/></linearGradient>
+            <linearGradient id="jdoor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E4C6A"/><stop offset="1" stop-color="#0A1C2C"/></linearGradient>
+          </defs>
+          <rect x="1" y="1" width="438" height="390" rx="26" fill="url(#jbg)"/>
+          <rect x="1.5" y="1.5" width="437" height="389" rx="25.5" fill="none" stroke="#3FD3A4" stroke-opacity=".26"/>
+          <ellipse cx="338" cy="46" rx="200" ry="100" fill="url(#jbloom)"/>
+          <ellipse cx="60" cy="360" rx="170" ry="90" fill="url(#jcoral)"/>
+          <rect class="hero-sweep" x="48" y="1" width="344" height="1.8" rx=".9" fill="#B8F5E0" opacity=".8"/>
+
+          <text x="26" y="34" fill="#8FB8C7" font-size="10.5" font-weight="700" letter-spacing=".14em">JEONSE THRESHOLD · 2027</text>
+          <text x="26" y="62" fill="#FFFFFF" font-size="21" font-weight="780" letter-spacing="-.025em">2027년 전세대출 문턱</text>
+          <text x="26" y="82" fill="#8FB8C7" font-size="10.6" font-weight="560">예시 · 1주택(수도권·규제 아파트) · 전세대출 2억 4,000만</text>
+
+          <!-- 2026 -->
+          <rect x="26" y="96" width="388" height="66" rx="14" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.12)"/>
+          <text x="40" y="120" fill="#B9CCDE" font-size="11.5" font-weight="760">2026</text>
+          <text x="400" y="120" fill="#DCE6F5" font-size="12.2" font-weight="760" text-anchor="end">보증기관 80%</text>
+          <rect x="40" y="130" width="360" height="15" rx="7.5" fill="#22384A"/>
+          <rect x="40" y="130" width="288" height="15" rx="7.5" fill="#7C9C93"/>
+          <rect x="330" y="130" width="70" height="15" rx="7.5" fill="#C08578"/>
+          <text x="40" y="157" fill="#9FC5D3" font-size="9.8">보증액 1억 9,200만 · 은행 몫 4,800만</text>
+
+          <!-- 2027 -->
+          <rect x="26" y="170" width="388" height="66" rx="14" fill="rgba(63,211,164,.08)" stroke="rgba(63,211,164,.42)"/>
+          <text x="40" y="194" fill="#9FF3D8" font-size="11.5" font-weight="800">2027</text>
+          <text x="400" y="194" fill="#9FF3D8" font-size="12.2" font-weight="800" text-anchor="end">보증기관 70% · 은행 몫 ↑</text>
+          <rect x="40" y="204" width="360" height="15" rx="7.5" fill="#22384A"/>
+          <rect x="40" y="204" width="252" height="15" rx="7.5" fill="url(#jg)"/>
+          <rect x="294" y="204" width="106" height="15" rx="7.5" fill="url(#jb)"/>
+          <text x="40" y="231" fill="#B9D8CF" font-size="9.8">보증액 1억 6,800만 · 은행 몫 7,200만</text>
+
+          <!-- 문턱 + 열쇠 + 방패 -->
+          <rect x="26" y="246" width="388" height="132" rx="14" fill="rgba(255,255,255,.035)" stroke="rgba(125,227,192,.16)"/>
+          <!-- 문(아치)과 문턱 -->
+          <path d="M52 350 V300 a30 30 0 0 1 60 0 V350 Z" fill="url(#jdoor)" stroke="#3FD3A4" stroke-opacity=".65" stroke-width="2"/>
+          <path d="M62 350 V302 a20 20 0 0 1 40 0 V350" fill="none" stroke="#8FEBD0" stroke-opacity=".35" stroke-width="1.4"/>
+          <rect x="42" y="350" width="80" height="6" rx="3" fill="#8FEBD0" fill-opacity=".28"/>
+          <rect x="36" y="356" width="92" height="5" rx="2.5" fill="#3FD3A4" fill-opacity=".45"/>
+          <!-- 열쇠 구멍 -->
+          <g class="hero-key">
+            <circle cx="82" cy="314" r="6.4" fill="#D6FBEF"/>
+            <path d="M82 319 v12" stroke="#D6FBEF" stroke-width="4" stroke-linecap="round"/>
+            <path d="M82 327 h5 M82 330 h4" stroke="#D6FBEF" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <!-- D-11 -->
+          <text x="152" y="286" fill="#FFB7A6" font-size="11" font-weight="760" letter-spacing=".06em">경과조치 마감 2026.12.31</text>
+          <text x="152" y="322" fill="#FFD3C8" font-size="34" font-weight="820" letter-spacing="-.04em">D-11</text>
+          <text x="152" y="344" fill="#C7D8E8" font-size="10.4" font-weight="600">묵시적 갱신 마지막 만기</text>
+          <text x="152" y="362" fill="#9FF3D8" font-size="13.5" font-weight="800">2027.02.27 <tspan fill="#8FA6B8" font-size="10" font-weight="600">(2-28은 탈락)</tspan></text>
+          <!-- 방패 -->
+          <path d="M368 282 l26 8.5 v17.5 c0 14.5-10 25.5-26 30.5 -16-5-26-16-26-30.5 v-17.5 Z" fill="rgba(63,211,164,.12)" stroke="#3FD3A4" stroke-width="1.8"/>
+          <path d="M357 314 l8 8 l16-17" fill="none" stroke="#9FF3D8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="368" y="372" fill="#8FB8C7" font-size="9.2" font-weight="600" text-anchor="middle">DSR 예고안 2027.01.25</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 딸깍이 + 쉬운 말 사전 ─────────────── -->
+  <div class="pf-mate-wrap no-print">
+<aside class="pf-mate-guide no-print" aria-label="딸깍이 안내">
+  <div class="pf-mate-art"><svg class="pf-mate-svg" viewBox="0 0 120 120" width="96" height="96" role="presentation" focusable="false" aria-hidden="true">
+  <defs>
+    <linearGradient id="pmbjs" x1=".12" y1="0" x2=".88" y2="1">
+      <stop offset="0" stop-color="#439785"/>
+      <stop offset=".52" stop-color="#0E7A63"/>
+      <stop offset="1" stop-color="#0C4D43"/>
+    </linearGradient>
+    <linearGradient id="pmfjs" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFFCF4"/>
+    </linearGradient>
+    <radialGradient id="pmgjs" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#62DBB4" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#62DBB4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pmsjs" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#101A22" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#101A22" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 바닥 그림자 -->
+  <ellipse cx="60" cy="110" rx="27" ry="6.5" fill="url(#pmsjs)"/>
+  <!-- 후광 -->
+  <circle cx="60" cy="60" r="46" fill="url(#pmgjs)"/>
+
+  <g class="pf-mate-body">
+    <!-- 안테나 -->
+    <path d="M60 27V15.5" stroke="#0C4D43" stroke-width="3.2" stroke-linecap="round"/>
+    <circle class="pf-mate-spark" cx="60" cy="12" r="9" fill="#62DBB4" opacity=".26"/>
+    <circle cx="60" cy="12" r="4.4" fill="#62DBB4"/>
+    <circle cx="58.6" cy="10.6" r="1.3" fill="#FFFFFF" opacity=".85"/>
+
+    <!-- 몸통(머리) -->
+    <rect x="21" y="27" width="78" height="70" rx="25" fill="url(#pmbjs)"/>
+    <rect x="21.8" y="27.8" width="76.4" height="68.4" rx="24.2" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="1.4"/>
+    <path d="M33 39a30 30 0 0 1 54 0" fill="none" stroke="#FFFFFF" stroke-opacity=".30" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- 얼굴판 -->
+    <mask id="pmmjs">
+      <rect x="32" y="41" width="56" height="47" rx="16" fill="#fff"/>
+    </mask>
+    <rect x="32" y="41" width="56" height="47" rx="16" fill="url(#pmfjs)"/>
+    <rect x="32" y="41" width="56" height="47" rx="16" fill="none" stroke="#101A22" stroke-opacity=".07"/>
+
+    <!-- 눈 -->
+    <g class="pf-mate-eyes" style="transform-box:fill-box">
+      <rect x="42.4" y="55" width="7.6" height="13.4" rx="3.8" fill="#101A22"/>
+      <rect x="70" y="55" width="7.6" height="13.4" rx="3.8" fill="#101A22"/>
+    </g>
+    <!-- 입 -->
+    <path d="M54.4 71.6c1.7 2.6 3.6 3.9 5.6 3.9s3.9-1.3 5.6-3.9" fill="none" stroke="#101A22" stroke-width="2.5" stroke-linecap="round" opacity=".82"/>
+    <!-- 볼 -->
+    <circle cx="39.5" cy="66.5" r="3.4" fill="#0E7A63" opacity=".22"/>
+    <circle cx="80.5" cy="66.5" r="3.4" fill="#0E7A63" opacity=".22"/>
+
+    <!-- 손 -->
+    <g class="pf-mate-hand-l"><circle cx="13.6" cy="78" r="5.6" fill="#0E7A63"/><circle cx="12.2" cy="76.2" r="1.7" fill="#FFFFFF" opacity=".5"/></g>
+    <g class="pf-mate-hand-r"><circle cx="106.4" cy="78" r="5.6" fill="#0E7A63"/><circle cx="105" cy="76.2" r="1.7" fill="#FFFFFF" opacity=".5"/></g>
+  </g>
+</svg></div>
+  <div class="pf-mate-say">
+    <p class="pf-mate-name"><b>딸깍이</b><span>안내 도우미</span></p>
+    <p class="pf-mate-line">보유 주택 수·전세 집 지역·대출 목적만 고르면 <b>2027년 보증비율·비거주 제한·한도·DSR</b>까지 네 장으로 판정해 줄게요. 2026-12-31 경과조치 마감도 같이 챙겨요</p>
+    <p class="pf-mate-note">금융위 2026-08-13 대책·행정지도 기준(2027-01-01 시행)이에요. DSR 소득산정은 <b>금감원 2026-12-11 시행세칙 개정 예고안</b>(2027-01-25 예정)이라 확정 시 바뀔 수 있어요. 금융 자문이 아니고 실제 한도·승인은 은행·보증기관 심사로 정해져요.</p>
+    
+  </div>
+</aside>
+<details class="pf-words no-print" style="--pf-words-c:#0E7A63">
+  <summary>
+    <span class="pf-words-ico" aria-hidden="true">
+      <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.2h12M4 10h8.4M4 14.8h10"/><circle cx="16" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
+    </span>
+    <span class="pf-words-t"><b>쉬운 말 사전</b><i>어려운 용어 13개를 한 줄로 풀었습니다.</i></span>
+    <span class="pf-words-chev" aria-hidden="true">
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.4 8 10.4l4-4"/></svg>
+    </span>
+  </summary>
+  <dl class="pf-words-list">
+      <div><dt>보증비율</dt><dd>은행이 대출을 못 받았을 때 보증기관(HF·HUG·SGI)이 은행에 대신 갚아주는 몫. 1주택자는 2027-01-01부터 수도권·규제 <b>70%</b>, 그 외 <b>80%</b>로 내려가요(무주택 80/90 유지).</dd></div>
+      <div><dt>보증액 · 은행 몫</dt><dd>보증액 = 대출금 × 보증비율. 나머지는 은행이 자기 돈으로 떠안는 몫이에요. 비율이 내려가면 보증액은 줄고 <b>은행 몫은 늘어나요</b>(심사 강화).</dd></div>
+      <div><dt>비거주 1주택자</dt><dd>수도권·규제지역 <b>아파트 1채</b>를 타인에게 세 주고, 본인·배우자 모두 그 집에 산 적이 없는 경우. 2027-01-01부터 전세대출 <b>신규·만기연장이 원칙 금지</b>돼요.</dd></div>
+      <div><dt>경과조치 (12월 31일)</dt><dd>시행 전인 2026-12-31까지 계약금을 냈거나 은행 전산에 접수했으면 종전 기준으로 심사해요. <b>상담만 받은 상태는 해당 없음.</b></dd></div>
+      <div><dt>묵시적 갱신</dt><dd>계약서 없이 자동으로 연장되는 것. 은행은 <b>새 계약 시작일의 2개월 전</b>을 갱신계약 체결일로 봐요. 만기 <b>2027-02-27</b>까지 종전 기준, 2-28은 탈락이에요.</dd></div>
+      <div><dt>보증과목별 한도</dt><dd>HF 일반전세자금보증의 최대 보증금액. 무주택 <b>4억</b>, 1주택은 수도권·규제 <b>1.8억</b> / 그 외 <b>2억</b>이에요.</dd></div>
+      <div><dt>8/9 인정</dt><dd>수도권·규제지역은 HF 한도 산출 결과의 <b>8/9만</b> 인정하는 내규. 1.8억 → 1.6억, 2억 → 약 1.78억이에요.</dd></div>
+      <div><dt>소요자금별 한도</dt><dd>임차보증금의 <b>80%</b>에서 기이용 보증잔액을 뺀 금액. 지역과 무관하게 80%예요.</dd></div>
+      <div><dt>상환능력별 한도</dt><dd>연간 인정소득에서 연간 부채상환 예상액을 빼고 우대금액을 더한 금액이에요.</dd></div>
+      <div><dt>보증비율 ≠ 한도계수</dt><dd>보증비율은 한도 산식에 곱하지 않아요. 한도는 <b>세 가지 중 가장 작은 값</b>으로 정해져요.</dd></div>
+      <div><dt>DSR</dt><dd>1년 동안 갚아야 할 모든 대출의 원리금이 연소득에서 차지하는 비율. 은행 <b>40%</b>, 2금융권 <b>50%</b>가 상한이에요.</dd></div>
+      <div><dt>DSR 소득산정 예고안</dt><dd>금감원 2026-12-11 시행세칙 개정 예고안. 상승률 <b>20% 초과 → 2년 평균</b>, <b>30% 초과 → 2년·3년 평균 중 작은 값</b>. 2027-01-25 시행 예정이에요.</dd></div>
+      <div><dt>전세대출 DSR</dt><dd>전세대출은 DSR에 <b>원금은 빼고 이자만</b> 반영해요. 1주택자 수도권·규제지역 전세대출은 산입 대상이에요.</dd></div>
+  </dl>
+</details>
+</div>
+
+  <!-- ── 판정 워크스페이스 ─────────────────── -->
+  <section class="sec" id="scan">
+    <div class="print-only print-head">
+      <b>전세문턱 — 2027 전세대출 한도·경과조치·DSR 요약</b>
+      <span>인쇄일 <span id="print-date"></span> · 2027-01-01 시행(금융위 2026-08-13 대책·행정지도) · 경과조치 마감 2026-12-31 · DSR 소득산정 = 금감원 2026-12-11 시행세칙 개정 예고안(2027-01-25 예정) · 금융 자문 아님 · 실제 한도·승인은 은행·보증기관 심사</span>
+    </div>
+    <div class="sec-head">
+      <p class="kicker">3문항 판정 · 딸깍 3번</p>
+      <h2>세 가지만 고르면, 2027년 내 전세대출 문턱이 보입니다</h2>
+      <p class="sub"><b>보유 주택 수 · 전세로 들어갈 집 지역 · 대출 목적</b>을 고르세요. 1주택이면 상세 4개가 열리고, 결과 카드 4장이 바로 옆에서 실시간으로 바뀌어요. 금액·소득은 기본 예시값이 있어서 <b>그냥 두고 봐도 됩니다</b>.</p>
+    </div>
+
+    <div class="work">
+      <!-- 입력 -->
+      <form class="panel form-panel" id="form" novalidate onsubmit="return false">
+        <div class="step">
+          <div class="step-head"><span class="step-n">1</span><h3>보유 주택 수 (부부 합산)</h3><span>지분 포함</span></div>
+          <div class="opt-grid three" role="radiogroup" aria-label="보유 주택 수">
+            <button type="button" class="opt slim center" data-houses="none" role="radio" aria-checked="false"><span class="opt-t">무주택</span></button>
+            <button type="button" class="opt slim center is-on" data-houses="one" role="radio" aria-checked="true"><span class="opt-t">1주택</span></button>
+            <button type="button" class="opt slim center" data-houses="many" role="radio" aria-checked="false"><span class="opt-t">2주택 이상</span></button>
+          </div>
+          <p class="hint">본인·배우자(예정자 포함) 명의를 합산해요. <b>지분으로 가진 집도 1주택</b>, 분양권·입주권은 제외예요. 매도계약 주택·20㎡ 이하·상속·인구감소지역 주택 등은 보증기관 내규상 예외.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-n">2</span><h3>전세로 들어갈 집(임차 주택) 지역</h3><span>임차 주택 기준</span></div>
+          <div class="opt-grid two" role="radiogroup" aria-label="전세로 들어갈 집 지역">
+            <button type="button" class="opt is-on" data-region="metro" role="radio" aria-checked="true">
+              <span class="opt-t">수도권·규제지역</span>
+              <span class="opt-d">규제지역은 2026-12 기준 <b>서울 25개 구 전역 + 경기 15개 지역</b></span>
+            </button>
+            <button type="button" class="opt" data-region="other" role="radio" aria-checked="false">
+              <span class="opt-t">그 외 지역</span>
+              <span class="opt-d">비수도권·비규제지역</span>
+            </button>
+          </div>
+          <p class="hint">보증비율과 HF <b>8/9 인정</b>은 보유 주택이 아니라 <b>전세로 들어갈 집 소재지</b> 기준이에요. 계약 전에 국토교통부 공고로 규제지역 지정 여부를 확인하세요.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-n">3</span><h3>대출 목적</h3><span>신규 / 만기 연장</span></div>
+          <div class="opt-grid three" role="radiogroup" aria-label="대출 목적">
+            <button type="button" class="opt slim center is-on" data-purpose="new" role="radio" aria-checked="true"><span class="opt-t">신규</span></button>
+            <button type="button" class="opt slim center" data-purpose="extend" role="radio" aria-checked="false"><span class="opt-t">만기 연장</span></button>
+            <button type="button" class="opt slim center" data-purpose="implicit" role="radio" aria-checked="false"><span class="opt-t">묵시적 갱신</span></button>
+          </div>
+          <p class="hint"><b>묵시적 갱신</b>은 계약서 없이 자동으로 연장되는 경우. 은행은 <b>새 계약 시작일의 2개월 전</b>을 갱신계약 체결일로 봐요(마지막 만기 2027-02-27).</p>
+        </div>
+
+        <div class="step" id="step-owner">
+          <div class="step-head"><span class="step-n">4</span><h3>보유 주택 상세 (1주택)</h3><span>비거주 3요건 판정</span></div>
+          <div class="field">
+            <span class="lbl">보유 주택 유형</span>
+            <div class="opt-grid two" role="radiogroup" aria-label="보유 주택 유형">
+              <button type="button" class="opt slim center is-on" data-htype="apt" role="radio" aria-checked="true"><span class="opt-t">아파트</span></button>
+              <button type="button" class="opt slim center" data-htype="other" role="radio" aria-checked="false"><span class="opt-t">아파트 외</span></button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl">보유 주택 소재지</span>
+            <div class="opt-grid two" role="radiogroup" aria-label="보유 주택 소재지">
+              <button type="button" class="opt slim center is-on" data-hregion="metro" role="radio" aria-checked="true"><span class="opt-t">수도권·규제지역</span></button>
+              <button type="button" class="opt slim center" data-hregion="other" role="radio" aria-checked="false"><span class="opt-t">그 외 지역</span></button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl">보유 주택 임대 여부</span>
+            <div class="opt-grid three" role="radiogroup" aria-label="보유 주택 임대 여부">
+              <button type="button" class="opt slim center is-on" data-rent="other" role="radio" aria-checked="true"><span class="opt-t">타인에게 임대</span></button>
+              <button type="button" class="opt slim center" data-rent="family" role="radio" aria-checked="false"><span class="opt-t">직계존비속 임대</span></button>
+              <button type="button" class="opt slim center" data-rent="vacant" role="radio" aria-checked="false"><span class="opt-t">공실·직접 거주</span></button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl">실거주 이력 (본인·배우자)</span>
+            <div class="opt-grid two" role="radiogroup" aria-label="실거주 이력">
+              <button type="button" class="opt slim center is-on" data-live="never" role="radio" aria-checked="true"><span class="opt-t">둘 다 없음</span></button>
+              <button type="button" class="opt slim center" data-live="ever" role="radio" aria-checked="false"><span class="opt-t">한 명이라도 있음</span></button>
+            </div>
+          </div>
+          <label class="field" id="exc-field">
+            <span class="lbl">해당하는 예외 사유 (제한 대상일 때)</span>
+            <select id="exception" aria-label="예외 사유">
+              <option value="none">예외 없음</option>
+              <option value="legal">① 법적 의무에 따른 실거주 예정 (토허구역 등)</option>
+              <option value="inherit">② 임대차계약 승계 조건으로 매수</option>
+              <option value="deposit">③ 임대인의 보증금 미반환</option>
+              <option value="move">④ 퇴거 일정 조정 (단기)</option>
+              <option value="committee">⑤ 여신심사위원회 불가피성 인정</option>
+            </select>
+          </label>
+          <p class="hint">세 요건 <b>①수도권·규제지역 아파트 1채 ②타인에게 임대 ③부부 모두 실거주 이력 없음</b>을 <b>모두</b> 채워야 제한 대상이에요. 직계존비속 임대·거주 이력이 하나라도 있으면 해당 없음.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-n">5</span><h3>전세보증금·대출 금액</h3><span>만원 단위</span></div>
+          <div class="field-grid three">
+            <label class="field"><span class="lbl">전세보증금</span><input id="deposit" type="number" min="0" step="100" inputmode="numeric" value="30000" aria-label="전세보증금(만원)"></label>
+            <label class="field"><span class="lbl">희망 전세대출</span><input id="loan" type="number" min="0" step="100" inputmode="numeric" value="24000" aria-label="희망 전세대출(만원)"></label>
+            <label class="field"><span class="lbl">기이용 보증잔액</span><input id="used" type="number" min="0" step="100" inputmode="numeric" value="0" aria-label="기이용 보증잔액(만원)"></label>
+          </div>
+          <div class="qchips" aria-label="대출금 빠른 선택">
+            <button type="button" class="qchip" id="loan80">대출 = 보증금 × 80%</button>
+            <button type="button" class="qchip" data-loan="10000">1억</button>
+            <button type="button" class="qchip" data-loan="20000">2억</button>
+            <button type="button" class="qchip" data-loan="24000">2.4억</button>
+            <button type="button" class="qchip" data-loan="30000">3억</button>
+          </div>
+          <p class="hint">금액은 <b>만원</b> 단위예요(3억 = 30000). 카드 ①은 이 대출금에 보증비율을 곱해 보증액·은행 몫을 비교해요.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-n">6</span><h3>소득 (DSR 예고안 · HF 상환능력)</h3><span>만원 단위 · 기본값 있음</span></div>
+          <div class="field-grid three">
+            <label class="field"><span class="lbl">최근 1년 소득</span><input id="inc0" type="number" min="0" step="100" inputmode="numeric" value="6600" aria-label="최근 1년 소득(만원)"></label>
+            <label class="field"><span class="lbl">직전 연도 소득</span><input id="inc1" type="number" min="0" step="100" inputmode="numeric" value="5000" aria-label="직전 연도 소득(만원)"></label>
+            <label class="field"><span class="lbl">전전 연도 소득</span><input id="inc2" type="number" min="0" step="100" inputmode="numeric" value="5000" aria-label="전전 연도 소득(만원)"></label>
+          </div>
+          <div class="field-grid three" style="margin-top:10px">
+            <label class="field"><span class="lbl">대출 금리 (연 %)</span><input id="rate" type="number" min="0" max="30" step="0.1" inputmode="decimal" value="4.5" aria-label="대출 금리(연 %)"></label>
+            <label class="field"><span class="lbl">DSR 상한</span>
+              <select id="dsrcap" aria-label="DSR 상한">
+                <option value="40">은행권 40%</option>
+                <option value="50">2금융권 50%</option>
+              </select>
+            </label>
+            <label class="field"><span class="lbl">연간 인정소득 (HF)</span><input id="assessed" type="number" min="0" step="100" inputmode="numeric" value="22500" aria-label="HF 연간 인정소득(만원)"></label>
+          </div>
+          <div class="field" style="margin-top:10px">
+            <label class="field" style="margin-top:0"><span class="lbl">다른 대출 연간 원리금 (만원)</span><input id="debt" type="number" min="0" step="100" inputmode="numeric" value="0" aria-label="다른 대출 연간 원리금(만원)"></label>
+          </div>
+          <p class="hint">DSR 인정 소득은 <b>금감원 2026-12-11 시행세칙 개정 예고안</b> 기준이에요. 연간 인정소득(HF)은 상환능력별 한도용 예시값(기본 <b>2억 2,500만</b>)이고, 실제는 보증기관이 자체 기준으로 산정해요.</p>
+        </div>
+
+        <div class="actions no-print">
+          <button class="btn ghost sm" type="button" id="reset">예시값으로 되돌리기</button>
+          <button class="btn ghost sm" type="button" id="share-btn">이 조건 링크 복사</button>
+          <button class="btn ghost sm" type="button" id="print-btn">A4로 인쇄</button>
+        </div>
+      </form>
+
+      <!-- 결과 -->
+      <aside class="result" id="result" aria-live="polite" aria-label="판정 결과">
+        <div class="verdict" id="verdict">
+          <p class="vk" id="v-kicker">2027 전세문턱 판정 <i>2027-01-01 시행 · DSR 예고안</i></p>
+          <p class="vmain" id="v-main">—</p>
+          <p class="vsub" id="v-sub"></p>
+          <p class="vsub" id="v-alt" style="margin-top:4px"></p>
+          <div class="vchips" id="v-chips"></div>
+          <p class="vsub" style="margin-top:10px;font-size:11.6px;color:#93A6C0">금융 자문이 아니에요 · 2027-01-01 시행(금융위 2026-08-13 대책·행정지도) · DSR은 금감원 2026-12-11 시행세칙 개정 예고안(2027-01-25 예정) · 실제 승인·한도는 은행·보증기관 심사</p>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi hi"><span class="k">2027 보증비율</span><b class="v" id="k-ratio">—</b><span class="s" id="k-ratio-s"></span></div>
+          <div class="kpi"><span class="k">보증액 (2027)</span><b class="v" id="k-guar">—</b><span class="s" id="k-guar-s"></span></div>
+          <div class="kpi warn"><span class="k">은행 몫 (2027)</span><b class="v" id="k-bank">—</b><span class="s" id="k-bank-s"></span></div>
+          <div class="kpi gr" style="background:linear-gradient(180deg,#F7FAF9,#EEF3F2);border-color:rgba(17,32,46,.14)"><span class="k">HF 보증한도</span><b class="v" id="k-limit">—</b><span class="s" id="k-limit-s"></span></div>
+        </div>
+
+        <div class="panel">
+          <div class="pt"><span class="pn">1</span>2026 vs 2027 보증비율 <span class="sub">같은 대출금, 보증액·은행 몫 비교</span></div>
+          <div id="ratio-rows"></div>
+          <div class="ratio-warn" id="ratio-warn" hidden></div>
+          <p class="ratio-diff" id="ratio-diff"></p>
+          <p class="ratio-foot">보증비율 = 보증기관(HF·HUG·SGI)이 은행에 대신 갚아주는 비율. <b>보증비율은 한도 계수가 아니에요</b> — 한도는 카드 ③의 3가지 중 최소값. 세부 적용 기준일(신청·승인·실행)은 은행·보증기관에 확인하세요.</p>
+        </div>
+
+        <div class="panel">
+          <div class="pt"><span class="pn">2</span>비거주 1주택자 제한·예외 5가지 <span class="sub">2027-01-01 시행</span></div>
+          <div class="rest-badge" id="rest-badge"></div>
+          <div id="req-list"></div>
+          <div class="exc-out" id="exc-out" hidden></div>
+          <div class="tablewrap"><table class="exc-table" id="exc-table"></table></div>
+          <p class="exc-note" id="exc-note" hidden></p>
+        </div>
+
+        <div class="panel">
+          <div class="pt"><span class="pn">3</span>상품 한도 — 3가지 중 최소값 <span class="sub">HF 일반전세자금보증 기준</span></div>
+          <div class="lim-list" id="lim-list"></div>
+          <p class="lim-89" id="lim-89"></p>
+          <p class="lim-loan" id="lim-loan"></p>
+          <p class="lim-note" id="lim-note"></p>
+        </div>
+
+        <div class="panel">
+          <div class="pt"><span class="pn">4</span>DSR 소득산정 <span class="est">금감원 2026-12-11 시행세칙 개정 예고안</span></div>
+          <div class="dsr-badge">예고안 · 2027-01-25 시행 예정 · 의견수렴 ~2026-12-31</div>
+          <div class="dsr-grid" id="dsr-grid"></div>
+          <div id="dsr-bar"></div>
+          <p class="dsr-cmp" id="dsr-cmp"></p>
+          <p class="dsr-note" id="dsr-note"></p>
+        </div>
+
+        <p class="result-note"><b>이 계산은 금융 자문이 아니에요.</b> 보증·대출 가능 여부와 한도는 은행·보증기관(HF·HUG·SGI) 심사로 정해져요. 보증기관 내규 공고문 원문은 확인하지 못했고, 세부 적용 기준일(신청·승인·실행)은 은행에 확인하세요. 규제지역 40곳은 모두 수도권(2026-12 기준)이에요.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ── 경과조치 D-day ─────────────────────── -->
+  <section class="sec" id="deadline">
+    <div class="sec-head">
+      <p class="kicker">2026-12-31 마감 · 경과조치 판정기</p>
+      <h2>12월 31일 전에 무엇을 해 두면 <em>종전 기준</em>인가</h2>
+      <p class="sub">금융위 행정지도와 은행연합회 실무 Q&amp;A(2026-11-30 배포, 보도 기준)를 날짜로 판정해요. 시행일은 <b>2027-01-01</b>, 경과조치 마감은 <b>2026-12-31</b>이에요. 만기일을 넣으면 <b>묵시적 갱신</b>도 바로 판정해 드려요.</p>
+    </div>
+
+    <div class="dday-band">
+      <div class="dday-num" id="dl-days">D-11</div>
+      <div class="dday-txt"><b id="dl-days-label">2026-12-31 경과조치 마감까지</b><span>2027-01-01부터 1주택 보증비율 인하(70/80%) · 비거주 1주택자 신규·만기연장 원칙 금지 · DSR 소득산정은 예고안 2027-01-25 예정</span></div>
+      <div class="dday-meta">오늘 <b id="dl-today">2026-12-20</b> 기준 · 입력값은 이 기기에서만 계산</div>
+    </div>
+
+    <div class="panel mat-card">
+      <div class="mat-head"><h3>묵시적 갱신 판정기 — 내 전세 계약 만기일</h3><span class="mlast">마지막 만기 2027-02-27 (2-28은 탈락)</span></div>
+      <div class="mat-fields">
+        <label class="field"><span class="lbl">전세 계약 만기일</span><input id="maturity" type="date" value="2027-02-15" min="2026-01-01" max="2030-12-31" aria-label="전세 계약 만기일"></label>
+        <div class="field"><span class="lbl">자주 쓰는 날짜</span>
+          <div class="qchips mat-chips" aria-label="자주 쓰는 만기일">
+            <button type="button" class="qchip" data-mat="2026-12-31">2026-12-31</button>
+            <button type="button" class="qchip" data-mat="2027-01-31">2027-01-31</button>
+            <button type="button" class="qchip" data-mat="2027-02-15">2027-02-15</button>
+            <button type="button" class="qchip" data-mat="2027-02-27">2027-02-27</button>
+            <button type="button" class="qchip" data-mat="2027-02-28">2027-02-28</button>
+          </div>
+        </div>
+      </div>
+      <div id="mat-out"></div>
+      <div class="mat-verdict" id="mat-verdict"></div>
+    </div>
+
+    <div class="deadline-grid">
+      <div class="dl-card"><span class="dl-n">ㄱ</span><h3>신규 — 계약금 납부 증명</h3><p>2026-12-31까지 임대차계약을 맺고 <b>계약금을 냈다는 사실</b>을 증명하면 종전 기준. 계약서·이체 내역을 챙기세요.</p><span class="dlwhen">12-31까지 · 신규</span></div>
+      <div class="dl-card"><span class="dl-n">ㄴ</span><h3>신규 — 은행 전산 접수 완료</h3><p>12-31까지 <b>금융회사 전산에 대출 신청 접수</b>를 마친 경우. <b>상담만 받은 상태는 해당 없어요.</b></p><span class="dlwhen">12-31까지 · 신규</span></div>
+      <div class="dl-card"><span class="dl-n">ㄷ</span><h3>만기 연장 — 8/13~12/31 만기 도래</h3><p>2026-08-13부터 12-31 사이에 만기가 오면 종전 규정으로 연장 심사. <b>대출을 늘리면 증액분은 새 기준.</b></p><span class="dlwhen">만기 도래 건</span></div>
+      <div class="dl-card"><span class="dl-n">ㄹ</span><h3>갱신계약서 12-31까지 증빙</h3><p>12-31까지 갱신계약을 맺고 <b>계약서로 증빙</b>하면 기존 전세 만기가 2027년이어도 종전 규정(은행연합회 Q&amp;A, 보도).</p><span class="dlwhen">12-31까지 · 증빙</span></div>
+      <div class="dl-card"><span class="dl-n">ㅁ</span><h3>보증기관 보증 신청·계약</h3><p>보증기관에 12-31까지 <b>보증을 신청·계약 체결</b>하면 종전 비율(보도). 기관별 공고·접수 기준일을 확인하세요.</p><span class="dlwhen">12-31까지 · 보도</span></div>
+    </div>
+    <p class="dl-note"><b>세부 적용 기준일(신청·승인·실행)은 은행·보증기관마다 다를 수 있어요.</b> 묵시적 갱신은 별도 계약서가 없어 어떤 자료로 확인할지가 실무 쟁점(보도)이라, 가능하면 12-31 전에 <b>갱신계약서를 쓰는 편이 확실</b>해요. 최종 판단·승인은 은행과 보증기관 몫이에요.</p>
+  </section>
+
+  <!-- ── 2026 vs 2027 한눈에 ─────────────── -->
+  <section class="sec" id="changed">
+    <div class="sec-head">
+      <p class="kicker">한눈에 비교 · 확인일 2026-12-20</p>
+      <h2>2026년과 2027년, 무엇이 얼마나 달라지나</h2>
+      <p class="sub">보증비율·비거주 제한은 <b>2027-01-01 시행</b>(금융위 2026-08-13 대책·행정지도)이고, DSR 소득산정은 <b>금감원 2026-12-11 시행세칙 개정 예고안</b>(2027-01-25 예정)이에요.</p>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp-table">
+        <caption>구분별 2026년 현행 vs 2027년 변경 · 무주택 유지, 1주택 인하, 다주택 기존 제한 유지</caption>
+        <thead><tr><th>구분</th><th>2026 (현행)</th><th>2027-01-01부터</th></tr></thead>
+        <tbody>
+          <tr><th>무주택자 보증비율</th><td class="old">수도권·규제 80% · 그 외 90%</td><td class="new">수도권·규제 80% · 그 외 90% <span class="tag">현행 유지</span></td></tr>
+          <tr><th>1주택자 보증비율 <small>(부부 합산)</small></th><td class="old">수도권·규제 80% · 그 외 90%</td><td class="new"><b>수도권·규제 70% · 그 외 80%</b> <span class="tag warn">10%p 인하</span></td></tr>
+          <tr><th>비거주 1주택자</th><td class="old">제한 없음</td><td class="new warn"><b>신규·만기연장 원칙 금지</b> · 예외 5가지(신규는 ①·⑤만) <span class="tag warn">신규 시행</span></td></tr>
+          <tr><th>다주택자</th><td class="old">보증 제한 대상</td><td class="new">보증 제한 대상 유지</td></tr>
+          <tr><th>HF 1주택 보증과목별 한도</th><td class="old">수도권·규제 1.8억 · 그 외 2억 (8/9 → 1.6억 · 약 1.78억)</td><td class="new">한도 산식 변경 없음 <span class="tag">유지</span></td></tr>
+          <tr><th>1주택 수도권·규제 대출 한도</th><td class="old">2억 (2025-09-08~ 전 기관 공통)</td><td class="new">2억 유지 · HUG 1주택 2억</td></tr>
+          <tr><th>DSR 소득산정</th><td class="old">근로소득은 얼마나 올라도 최근 1년 소득</td><td class="new">20% 초과 → 2년 평균 · 30% 초과 → 2·3년 평균 중 작은 값 · 2027-01-25 예정 <span class="tag warn">예고안</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-foot">보증비율은 보증기관이 은행에 대신 갚아주는 비율이고, 한도 산식의 계수가 아니에요. HF 일반전세자금보증 기준이며 HUG·SGI·버팀목·특례 상품은 달라요. DSR 소득산정은 확정 전 예고안이에요.</p>
+  </section>
+
+  <!-- ── 준비물 체크리스트 ─────────────────── -->
+  <section class="sec" id="prepare">
+    <div class="sec-head">
+      <p class="kicker">준비물 · A4 인쇄</p>
+      <h2>은행 가기 전에 챙길 것 10가지</h2>
+      <p class="sub">체크한 내용은 <b>이 브라우저에만</b> 저장돼요. ‘A4로 인쇄’를 누르면 지금 내 판정 결과·경과조치 요약이 한 장으로 뽑혀요.</p>
+    </div>
+    <div class="prep-grid">
+      <div class="pcard">
+        <h3>내 전세대출 준비물 체크리스트</h3>
+        <p class="psub">2027-01-01 시행 전후 모두에 쓰이는 서류예요. 해당하는 것만 체크하세요.</p>
+        <div class="checklist" id="checklist">
+          <label class="cl-item"><input type="checkbox" id="cl1"><span><b>주민등록등본·초본</b> — 본인·배우자 실거주 이력 확인(한 번이라도 살았으면 제한 대상 아님)</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl2"><span><b>부동산 등기사항전부증명서</b> — 보유 주택 지분·매도계약·상속 등 예외 확인</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl3"><span><b>임대차계약서(갱신 전·후)와 계약금 납부 영수증·이체 내역</b> — 12-31 경과조치 증빙</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl4"><span><b>확정일자부·전입세대 열람</b> — 선순위 보증금 확인</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl5"><span><b>갱신계약서(12-31까지)</b> 또는 묵시적 갱신 자료(통장 입금·관리비 고지서·전입신고)</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl6"><span><b>은행 전산 접수 확인(12-31까지)</b> — 상담만 받은 상태는 경과조치 해당 없음</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl7"><span><b>최근 3년 소득 자료</b> — 원천징수영수증·소득금액증명원(DSR 소득산정 예고안 대비)</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl8"><span><b>기존 전세대출 약정서·보증서</b> — 기이용 보증잔액·만기 확인</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl9"><span><b>여신심사위원회 예외 사유 증빙</b> — 법적 실거주 의무·임대차계승·보증금 미반환 등</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl10"><span><b>보증기관(HF·HUG·SGI) 보증 신청 일정·보증료</b> 확인 — 세부 기준일은 은행·기관에 문의</span></label>
+        </div>
+        <div class="cl-top">
+          <div class="cl-bar" aria-hidden="true"><i id="cl-bar-i"></i></div>
+          <span class="cl-count" id="cl-count">0 / 10 완료</span>
+          <button type="button" class="cl-reset" id="cl-reset">체크 비우기</button>
+        </div>
+      </div>
+      <div class="pcard">
+        <h3>내 조건 확인 순서</h3>
+        <p class="psub">복잡할 땐 이 순서대로만 보세요.</p>
+        <ul class="plist">
+          <li><b>① 보유 주택 수부터</b> — 무주택·1주택·다주택(부부 합산)을 먼저 정해요. 지분도 1주택이에요.</li>
+          <li><b>② 비거주 3요건</b> — 수도권·규제지역 아파트, 타인 임대, 부부 모두 실거주 이력 없음. 하나라도 빠지면 해당 없음이에요.</li>
+          <li><b>③ 날짜</b> — 12-31까지 계약금 납부·전산 접수·갱신계약서가 있으면 종전 기준이에요. 묵시적 갱신은 만기 <b>2027-02-27</b>까지.</li>
+          <li><b>④ 한도</b> — HF 한도 3가지(보증과목별·소요자금별·상환능력별) 중 최소값에 수도권·규제는 8/9. 보증비율은 한도 계수가 아니에요.</li>
+          <li><b>⑤ 소득</b> — 2027-01-25 예고안 시행 후에는 소득이 20%·30% 넘게 오르면 평균으로 봐요. 1-24까지 접수면 종전 기준.</li>
+          <li><b>⑥ 최종 확인은 은행·보증기관</b> — 세부 적용 기준일과 예외 인정은 은행 심사로 정해져요.</li>
+        </ul>
+        <div class="actions">
+          <button class="btn ghost sm" type="button" id="print-btn2">A4로 인쇄·PDF 저장</button>
+        </div>
+        <p class="pnote">인쇄물에는 지금 화면의 판정 결과·보증비율·한도·DSR·경과조치 요약과 체크리스트가 담겨요. 금융 자문이 아님을 머리말에 고정해요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ───────────────────────────────── -->
+  <section class="sec" id="faq">
+    <div class="sec-head">
+      <p class="kicker">자주 묻는 질문</p>
+      <h2>헷갈리는 부분만 짧게</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>2027년 1월 1일부터 정확히 무엇이 바뀌나요?</summary>
+        <div class="fa"><b>① 보증비율</b> — 부부 합산 1주택자는 수도권·규제지역 80% → <b>70%</b>, 그 외 지역 90% → <b>80%</b>. 무주택자는 80%/90% 그대로예요. <b>② 비거주 1주택자</b> — 수도권·규제지역 아파트를 세 주고 본인·배우자 모두 실거주한 적이 없으면 신규·만기연장이 원칙 금지(예외 5). <b>③ DSR 소득산정</b> — 금감원 2026-12-11 시행세칙 개정 예고안대로 <b>2027-01-25 예정</b>(20% 초과 → 2년 평균, 30% 초과 → 2·3년 평균 중 작은 값).</div>
+      </details>
+      <details>
+        <summary>무주택자는 아무 영향 없나요?</summary>
+        <div class="fa">보증비율은 2026·2027 같아요(수도권·규제 80% · 그 외 90%). 비거주 1주택자 제한 대상도 아니에요. 다만 HF 한도 3가지(무주택 보증과목별 4억 − 기이용, 임차보증금×80%, 상환능력별)와 8/9, DSR은 그대로 적용돼요. 또 1주택이 되는 순간(지분 포함) 2027년 기준이 적용될 수 있어요.</div>
+      </details>
+      <details>
+        <summary>보증비율이 내려가면 대출 한도도 줄어드나요?</summary>
+        <div class="fa"><b>보증비율은 한도 산식의 계수가 아니에요.</b> 한도는 ① 보증과목별 ② 소요자금별(임차보증금 × 80%) ③ 상환능력별 중 <b>가장 작은 값</b>이고, 수도권·규제지역은 여기서 <b>8/9만 인정</b>해요. 다만 보증비율이 내려가면 보증액은 줄고 은행 자기 몫이 늘어나 <b>은행 심사가 보수적으로 운영될 수 있어요</b>.</div>
+      </details>
+      <details>
+        <summary>왜 묵시적 갱신 마지막 만기가 2027년 2월 27일인가요?</summary>
+        <div class="fa">은행은 묵시적 갱신 때 <b>새 계약 시작일의 2개월 전</b>을 갱신계약 체결일로 봐요. 만기 <b>2027-02-27</b> → 새 계약 시작 2-28 → 2개월 전 <b>2026-12-28</b>(12-31 이하 → 종전 기준). 만기 <b>2027-02-28</b> → 시작 3-1 → 2개월 전 <b>2027-01-01</b>(초과 → 탈락). 별도 갱신계약서를 12-31까지 쓰면 더 확실해요.</div>
+      </details>
+      <details>
+        <summary>예외 5가지 중 신규 대출까지 되는 건 뭔가요?</summary>
+        <div class="fa"><b>① 법적 의무에 따른 실거주 예정</b>(토지거래허가구역에서 세입자 있는 집 매수 등)과 <b>⑤ 여신심사위원회의 불가피성 인정</b> — 이 둘만 신규·만기연장 모두 가능해요. ② 임대차계약 승계 매수(승계 계약 종료일까지), ③ 임대인 보증금 미반환, ④ 퇴거 일정 조정(단기, 예: 6개월 내)은 <b>만기연장만</b> 열려요.</div>
+      </details>
+      <details>
+        <summary>DSR 예고안은 확정인가요? 언제 시행되나요?</summary>
+        <div class="fa">아니요. 금감원이 <b>2026-12-11 은행업감독업무시행세칙 개정 사전예고안</b>을 올렸고 <b>12-31까지</b> 의견을 받아요. 시행일은 <b>2027-01-25 예정</b>이고, <b>2027-01-24까지</b> 은행 전산 접수·주택 매매계약금 납부 등이면 종전 기준이에요. 확정 공고 때 시행일·문구가 바뀔 수 있어요.</div>
+      </details>
+      <details>
+        <summary>전세대출에도 DSR이 적용되나요?</summary>
+        <div class="fa">전세대출은 DSR에 <b>원금은 빼고 이자만</b> 반영해요. 1주택자 수도권·규제지역 전세대출은 DSR 산입 대상, 지방·비규제는 미산입(2026-12-10 기준 안내). 갱신으로 만기만 연장하면 DSR을 적용하지 않아요. 은행권 상한 40%, 2금융권 50%예요.</div>
+      </details>
+      <details>
+        <summary>HF 1.8억/2억과 8/9는 무슨 관계인가요?</summary>
+        <div class="fa">HF 일반전세자금보증의 <b>보증과목별 한도</b>는 무주택 4억, 1주택은 수도권·규제 1.8억 / 그 외 2억(보증금액 기준)이에요. 수도권·규제지역은 세 가지 한도 산출 결과의 <b>8/9만 인정</b>해서 1.8억 → 1.6억, 2억 → 약 1.78억이 돼요. 1주택자가 수도권·규제지역에서 받는 전세대출은 2025-09-08부터 <b>전 기관 공통 2억</b>(대출금액) 상한이에요.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ── 출처 ──────────────────────────────── -->
+  <section class="sec" id="sources">
+    <div class="sec-head">
+      <p class="kicker">출처 · 확인일 2026-12-20</p>
+      <h2>숫자는 여기서 가져왔습니다</h2>
+      <p class="sub">검색 요약이 아니라 금융위원회 카드뉴스·대책 자료, 한국주택금융공사 상품 안내, 언론 보도를 대조했어요. 공식 규정이 바뀌면 이 표와 계산기를 함께 고쳐요.</p>
+    </div>
+    <div class="sources-wrap">
+      <table class="sources">
+        <thead><tr><th>항목</th><th>근거</th><th>확인일</th></tr></thead>
+        <tbody>
+          <tr><td>2027-01-01 시행 · 1주택자 보증비율 80→70% / 90→80% · 무주택 80/90 유지</td><td><a href="https://fsc.go.kr/no040101?cnId=3387" target="_blank" rel="noopener">금융위원회 카드뉴스 「부동산 시장 안정을 위한 금융 종합대책」</a> · <a href="https://www.hankyung.com/article/2026081387076" target="_blank" rel="noopener">한국경제 2026-08-13</a> · <a href="https://www.jejutwn.com/news/article.html?no=465297" target="_blank" rel="noopener">제주타임스 2026-12-07</a></td><td>2026-12-20</td></tr>
+          <tr><td>비거주 1주택자 3요건(부부 합산 아파트 1채 · 타인 임대 · 실거주 이력 없음) · 직계존비속 제외 · 신규·만기연장 원칙 금지</td><td><a href="https://fsc.go.kr/no040101?cnId=3387" target="_blank" rel="noopener">금융위 카드뉴스 3 (2026-08-20)</a> · <a href="https://www.fnnews.com/news/202608131723187511" target="_blank" rel="noopener">파이낸셜뉴스 2026-08-13</a> · <a href="https://m.inews24.com/v/1994515" target="_blank" rel="noopener">아이뉴스24 2026-08-13</a></td><td>2026-12-20</td></tr>
+          <tr><td>예외 5가지와 허용 범위(신규는 ①·⑤만) · 예외 주택(매도계약·20㎡ 이하·상속·인구감소지역 등) · 다주택 기존 제한</td><td><a href="https://www.fnnews.com/news/202608131723187511" target="_blank" rel="noopener">파이낸셜뉴스 2026-08-13 (8·13 대책 9~10쪽)</a> · <a href="https://easymoney.kr/jeonse-loan-restriction-2027-dec31-renewal/" target="_blank" rel="noopener">이지머니 2026-12-06</a> · <a href="https://aitrendnote.com/2027-one-home-owner-jeonse-loan-guarantee-ratio/" target="_blank" rel="noopener">마침표 2026-12-02</a></td><td>2026-12-20</td></tr>
+          <tr><td>경과조치(12-31 계약금 납부·전산 접수, 상담만 불가, 8-13~12-31 만기 도래, 갱신계약서 증빙)</td><td><a href="https://easymoney.kr/jeonse-loan-restriction-2027-dec31-renewal/" target="_blank" rel="noopener">이지머니 2026-12-06</a> · <a href="https://estarfd.com/policies/one-home-owner-jeonse-loan-limit-2027-guide/" target="_blank" rel="noopener">e스타필드 2026-12-10</a></td><td>2026-12-20</td></tr>
+          <tr><td>묵시적 갱신 = 새 계약 시작일 2개월 전 간주 · 마지막 만기 2027-02-27</td><td><a href="https://www.edaily.co.kr/News/Read?newsId=03614566645674912" target="_blank" rel="noopener">이데일리 2026-12-03 (은행연합회 Q&amp;A 11-30 배포)</a> · <a href="https://contents.kakaopay.com/contents/2421" target="_blank" rel="noopener">카카오페이 페이어텐션 2026-08-18</a></td><td>2026-12-20</td></tr>
+          <tr><td>HF 일반전세자금보증 한도 3가지(보증과목별 4억·1.8억·2억, 소요자금별 80%, 상환능력별) · 8/9 인정 · 보증비율 ≠ 한도계수</td><td><a href="https://www.hf.go.kr/ko/sub02/sub02_01_02.do" target="_blank" rel="noopener">한국주택금융공사 일반전세자금보증 안내</a> · <a href="https://sem2em.com/calc/jeonseloan" target="_blank" rel="noopener">셈셈 전세자금대출 계산기 2026-11-17</a> · <a href="https://loan.knowmoney.kr/wiki/hf-jeonse-loan/" target="_blank" rel="noopener">대출 위키 2026-09-26</a></td><td>2026-12-20</td></tr>
+          <tr><td>1주택 수도권·규제 공통 2억(2025-09-08~) · HUG 1주택 2억 · 보증대상 임차보증금 7억/5억</td><td><a href="https://loan.knowmoney.kr/wiki/jeonse-loan-limit/" target="_blank" rel="noopener">대출 위키 「전세자금대출 한도」</a> · <a href="https://calculator.it.kr/jeonse-loan-limit/" target="_blank" rel="noopener">생활계산기 2026-09-10</a> · <a href="https://sungprofile.cloud/money/guide/jeonse-loan-basics/" target="_blank" rel="noopener">가난한 박과장 2026-12-10</a></td><td>2026-12-20</td></tr>
+          <tr><td>DSR 소득산정 예고안(20% 초과 2년 평균 · 30% 초과 2·3년 평균 중 작은 값 · 2027-01-25 시행 · 1-24 경과조치)</td><td><a href="https://www.hyundailoan.co.kr/insights/64" target="_blank" rel="noopener">현대론파트너스 2026-12-16</a> · <a href="https://bbbora.com/dsr-%ec%86%8c%eb%93%9d-%ec%82%b0%ec%a0%95-2027/" target="_blank" rel="noopener">bbbora 2026-12-15</a> · <a href="https://minsoftapp.com/guide/dsr-income-averaging-2027" target="_blank" rel="noopener">민소프트 2026-12-12</a></td><td>2026-12-20</td></tr>
+          <tr><td>DSR 상한 은행 40%·2금융 50% · 최근 3년 소득 확인 · 상시소득 예외 삭제 · 1-24 경과조치</td><td><a href="https://loan.itsjeong.com/dsr-%ec%86%8c%eb%93%9d-%ec%82%b0%ec%a0%95-2027-%ec%84%b1%ea%b3%bc%ea%b8%89-%eb%8c%80%ec%b6%9c-%ed%95%9c%eb%8f%84/" target="_blank" rel="noopener">친절한 대출이야기 2026-12-18</a> · <a href="https://www.kmib.co.kr/article/20261217500069" target="_blank" rel="noopener">국민일보 2026-12-17</a></td><td>2026-12-20</td></tr>
+          <tr><td>전세대출 DSR 원금 제외·이자만 반영 · 1주택 수도권·규제 산입 · 만기 연장 시 미적용</td><td><a href="https://sungprofile.cloud/money/guide/jeonse-loan-basics/" target="_blank" rel="noopener">가난한 박과장 2026-12-10</a> · <a href="https://loan.knowmoney.kr/wiki/jeonse-loan-limit/" target="_blank" rel="noopener">대출 위키</a></td><td>2026-12-20</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── 면책 ──────────────────────────────── -->
+  <section class="sec" id="notice">
+    <div class="disclaimer">
+      <b>알려 둡니다 — 금융 자문이 아니고, 대출 심사·승인을 보장하지 않아요.</b>
+      <ul>
+        <li>이 도구는 금융위원회·금융감독원·한국주택금융공사·주택도시보증공사의 공식 서비스가 아니에요. <b>금융 자문·대출 심사 승인 보장이 아닌 참고용 계산</b>이고, 실제 보증·대출 가능 여부와 한도는 은행·보증기관(HF·HUG·SGI) 심사로 정해져요.</li>
+        <li>보증비율·비거주 1주택자 제한은 <b>2027-01-01 시행</b>(금융위 2026-08-13 「부동산 시장 안정을 위한 금융 종합대책」·행정지도) 기준이에요. <b>보증기관 내규 공고문 원문은 확인하지 못했고</b>, 세부 적용 기준일(신청·승인·실행)은 은행·보증기관에 확인하세요.</li>
+        <li>DSR 소득산정 수치는 <b>금감원 2026-12-11 은행업감독업무시행세칙 개정 사전예고안</b>(의견수렴 ~2026-12-31, <b>2027-01-25 시행 예정</b>) 기준이에요. 확정 공고 때 시행일·문구가 바뀔 수 있어요.</li>
+        <li>경과조치의 <b>묵시적 갱신 2개월 전 간주</b>와 <b>갱신계약서 증빙</b>, <b>보증기관 12-31 보증 신청·계약</b>은 은행연합회 Q&amp;A·언론 보도(2026-11-30·12-03)를 근거로 한 내용이에요. 최종 판단·승인은 은행과 보증기관 몫이에요.</li>
+        <li>HF 한도는 <b>HF 일반전세자금보증</b> 안내 기준이에요. <b>상환능력별 한도의 연간 인정소득은 HF가 자체 기준으로 산정</b>하므로 입력값은 안내용 예시예요. HUG·SGI·버팀목·특례 등 다른 상품은 한도·비율이 달라요.</li>
+        <li><b>보증비율은 한도 계수가 아니에요.</b> 규제지역 40곳은 모두 수도권(2026-12 기준)이고, 지정 지역은 국토교통부 공고로 확인해야 해요. 예외 주택·여신심사위원회 인정은 보증기관 내규와 은행 심사에 따라 달라요.</li>
+        <li>입력값은 브라우저 안에서만 계산해요. 서버 전송·회원가입·쿠키·분석 도구가 없어요. <b>체크리스트만</b> 이 브라우저의 로컬 저장소(localStorage)에 저장돼요. ‘이 조건 링크 복사’ 링크에는 입력값(금액·소득 포함)이 함께 담겨요.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand"><b>전세문턱 · JEONSE THRESHOLD</b><span>딸깍공방(Pickteller Labs) 무료 도구</span></div>
+    <div class="foot-links">
+      <a href="https://pickteller.com/" target="_blank" rel="noopener">딸깍공방 전체 도구</a>
+      <a href="https://www.fsc.go.kr/" target="_blank" rel="noopener">금융위원회</a>
+      <a href="https://www.fss.or.kr/" target="_blank" rel="noopener">금융감독원</a>
+      <a href="https://www.hf.go.kr/" target="_blank" rel="noopener">한국주택금융공사</a>
+      <a href="https://www.khug.or.kr/" target="_blank" rel="noopener">주택도시보증공사</a>
+      <a href="https://exit.pickteller.com/" target="_blank" rel="noopener">퇴사나침반 — 실업급여 비교</a>
+    </div>
+        <nav class="pf-family" aria-label="딸깍공방 무료 도구">
+      <a class="pf-tool" target="_blank" rel="noopener" href="https://tax.pickteller.com/" title="환급시계 — tax.pickteller.com">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmtaxnavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17324F"/><stop offset="1" stop-color="#081422"/></linearGradient><linearGradient id="bmtaxnavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmtaxnava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#E8B45C" stop-opacity=".34"/><stop offset="1" stop-color="#E8B45C" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmtaxnavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmtaxnava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmtaxnavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#F2C879" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmtaxnavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#F6D79B"/><stop offset="1" stop-color="#E8B45C"/></linearGradient></defs><circle cx="19.2" cy="20.8" r="8.9" stroke="url(#bmtaxnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.2"/><path d="M19.2 15.8v5.2l3.7 2.3" stroke="url(#bmtaxnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.2"/><circle cx="19.2" cy="9.5" r="1.5" fill="#E8B45C"/><path d="M29.4 9.8l.95 2.35 2.35.95-2.35.95-.95 2.35-.95-2.35-2.35-.95 2.35-.95z" fill="#F6D79B"/></svg></span>
+        <span class="pf-txt"><b>환급시계</b><i>TAXCLOCK</i></span>
+      </a>
+      <a class="pf-tool" target="_blank" rel="noopener" href="https://forms.pickteller.com/" title="서식자판기 — forms.pickteller.com">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmformsnavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B62F0"/><stop offset="1" stop-color="#0C2368"/></linearGradient><linearGradient id="bmformsnavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmformsnava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#9FC0FF" stop-opacity=".34"/><stop offset="1" stop-color="#9FC0FF" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmformsnavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmformsnava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmformsnavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#8FB4FF" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmformsnavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#EAF1FF"/><stop offset="1" stop-color="#9FC0FF"/></linearGradient></defs><path d="M13.6 8.9h8.6l4.6 4.6v11.1h-13.2z" stroke="url(#bmformsnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><path d="M21.9 9.1v4.7h4.7" stroke="url(#bmformsnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><path d="M16.6 19.2h7.1M16.6 22.9h4.9" stroke="url(#bmformsnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><rect x="10.2" y="28.1" width="19.6" height="2.6" rx="1.3" fill="#9FC0FF" fill-opacity=".9"/><path d="M28.9 12.2v3.1M27.4 13.7h3.1" stroke="#EAF1FF" stroke-width="1.5" stroke-linecap="round" fill="none" stroke-opacity=".6"/></svg></span>
+        <span class="pf-txt"><b>서식자판기</b><i>FORMS</i></span>
+      </a>
+      <a class="pf-tool" target="_blank" rel="noopener" href="https://quote.pickteller.com/" title="견적방패 — quote.pickteller.com">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmquotenavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22384F"/><stop offset="1" stop-color="#0A1826"/></linearGradient><linearGradient id="bmquotenavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmquotenava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#E3B871" stop-opacity=".34"/><stop offset="1" stop-color="#E3B871" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmquotenavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmquotenava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmquotenavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#F0D7A6" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmquotenavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#F7E3B8"/><stop offset="1" stop-color="#E3B871"/></linearGradient></defs><path d="M20 8.6l8.6 3.2v6.4c0 5.5-3.7 9.7-8.6 11.6-4.9-1.9-8.6-6.1-8.6-11.6v-6.4z" stroke="url(#bmquotenavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><path d="M17.2 16.9c-2.2.9-3.4 2.6-3.4 5v2.6h3.6v-3.5h-1.7c.1-1.3.6-2.1 1.7-2.6z" fill="#F7E3B8"/><path d="M24.6 16.9c-2.2.9-3.4 2.6-3.4 5v2.6h3.6v-3.5h-1.7c.1-1.3.6-2.1 1.7-2.6z" fill="#E3B871"/></svg></span>
+        <span class="pf-txt"><b>견적방패</b><i>QUOTE SHIELD</i></span>
+      </a>
+      <a class="pf-tool" target="_blank" rel="noopener" href="https://payout.pickteller.com/" title="정산저울 — payout.pickteller.com">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmpayoutnavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12352B"/><stop offset="1" stop-color="#050D0A"/></linearGradient><linearGradient id="bmpayoutnavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmpayoutnava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#3FC98F" stop-opacity=".34"/><stop offset="1" stop-color="#3FC98F" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmpayoutnavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmpayoutnava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmpayoutnavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#4FD79E" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmpayoutnavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#8CF0C6"/><stop offset="1" stop-color="#3FC98F"/></linearGradient></defs><path d="M20 9.8v15.9" stroke="url(#bmpayoutnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><path d="M10.6 13.4h18.8" stroke="url(#bmpayoutnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><path d="M10.6 13.4v2.6M29.4 13.4v2.6" stroke="url(#bmpayoutnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.6"/><path d="M7.2 16h6.8a3.4 3.4 0 0 1-6.8 0z" stroke="url(#bmpayoutnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.7"/><path d="M26 16h6.8a3.4 3.4 0 0 1-6.8 0z" stroke="url(#bmpayoutnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.7"/><path d="M14.6 27.4h10.8" stroke="url(#bmpayoutnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><circle cx="20" cy="9.6" r="1.6" fill="#8CF0C6"/></svg></span>
+        <span class="pf-txt"><b>정산저울</b><i>PAYOUT SCALE</i></span>
+      </a>
+      <a class="pf-tool" target="_blank" rel="noopener" href="https://seller.pickteller.com/" title="팔면얼마 — seller.pickteller.com">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmsellernavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B7E58"/><stop offset="1" stop-color="#07231A"/></linearGradient><linearGradient id="bmsellernavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmsellernava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#C6F26E" stop-opacity=".34"/><stop offset="1" stop-color="#C6F26E" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmsellernavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmsellernava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmsellernavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#C6F26E" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmsellernavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#E9F7DD"/><stop offset="1" stop-color="#C6F26E"/></linearGradient></defs><path d="M20.9 9.4h7.2a2 2 0 0 1 2 2v7.2a2 2 0 0 1-.58 1.41L19.4 30.2a2 2 0 0 1-2.83 0l-6.8-6.8a2 2 0 0 1 0-2.83L20 10a2 2 0 0 1 1.41-.58z" stroke="url(#bmsellernavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><circle cx="25" cy="14.6" r="1.9" fill="#E9F7DD"/><path d="M15.4 25.4l4.4-4.4M15.4 20.9v4.5h4.5" stroke="#C6F26E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+        <span class="pf-txt"><b>팔면얼마</b><i>SELLER FEE</i></span>
+      </a>
+      <a class="pf-tool" target="_blank" rel="noopener" href="https://homeshop.pickteller.com/" title="진짜총액 — homeshop.pickteller.com">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmhomeshopnavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E5C86"/><stop offset="1" stop-color="#08182A"/></linearGradient><linearGradient id="bmhomeshopnavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmhomeshopnava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#5FC8FF" stop-opacity=".34"/><stop offset="1" stop-color="#5FC8FF" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmhomeshopnavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmhomeshopnava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmhomeshopnavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#5FC8FF" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmhomeshopnavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#CFEBFF"/><stop offset="1" stop-color="#5FC8FF"/></linearGradient></defs><path d="M12.4 8.6h15.2v16.6l-2.53-1.7-2.53 1.7-2.53-1.7-2.53 1.7-2.53-1.7-2.53 1.7z" stroke="url(#bmhomeshopnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.9"/><path d="M15.9 14.4h8.2M15.9 18.4h5.4" stroke="url(#bmhomeshopnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.9"/><circle cx="24.4" cy="24" r="4.9" fill="#5FC8FF" fill-opacity=".16" stroke="#5FC8FF" stroke-width="1.8"/><path d="M28.1 27.8l2.6 2.6" stroke="#5FC8FF" stroke-width="1.8" stroke-linecap="round"/><circle cx="24.4" cy="24" r="1.5" fill="#5FC8FF"/></svg></span>
+        <span class="pf-txt"><b>진짜총액</b><i>REAL PRICE</i></span>
+      </a>
+      <a class="pf-tool" target="_blank" rel="noopener" href="https://care.pickteller.com/" title="효도영수증 — care.pickteller.com">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmcarenavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17564F"/><stop offset="1" stop-color="#082A27"/></linearGradient><linearGradient id="bmcarenavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmcarenava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#FFC46B" stop-opacity=".34"/><stop offset="1" stop-color="#FFC46B" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmcarenavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmcarenava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmcarenavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#FFC46B" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmcarenavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#FFE0B0"/><stop offset="1" stop-color="#FFC46B"/></linearGradient></defs><path d="M12.6 8.8h14.8v19.6l-2.47-1.7-2.47 1.7-2.46-1.7-2.47 1.7-2.47-1.7-2.46 1.7z" stroke="url(#bmcarenavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.9"/><path d="M20 20.6c-3.1-2-4-3.7-4-4.9a2.1 2.1 0 0 1 4-.8 2.1 2.1 0 0 1 4 .8c0 1.2-.9 2.9-4 4.9z" fill="#FFC46B"/><path d="M16.4 24.6h7.2" stroke="url(#bmcarenavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.6" stroke-opacity=".8"/></svg></span>
+        <span class="pf-txt"><b>효도영수증</b><i>CARE BENEFIT</i></span>
+      </a>
+      <a class="pf-tool" target="_blank" rel="noopener" href="https://stay.pickteller.com/" title="요양갈림길 — stay.pickteller.com">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmstaynavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A2470"/><stop offset="1" stop-color="#140B2C"/></linearGradient><linearGradient id="bmstaynavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmstaynava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#7DE3C0" stop-opacity=".34"/><stop offset="1" stop-color="#7DE3C0" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmstaynavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmstaynava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmstaynavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#B9A6FF" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmstaynavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#D9CCFF"/><stop offset="1" stop-color="#7DE3C0"/></linearGradient></defs><path d="M20 31.4V22.2" stroke="url(#bmstaynavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.2"/><path d="M20 22.2c0-4.8-4.6-5.6-4.6-9.8" stroke="url(#bmstaynavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.2"/><path d="M20 22.2c0-4.8 4.6-5.6 4.6-9.8" stroke="#7DE3C0" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="15.4" cy="10.6" r="2.1" fill="#D9CCFF"/><path d="M25.6 9.2c-2.5-1.6-3.2-2.9-3.2-3.9a1.7 1.7 0 0 1 3.2-.7 1.7 1.7 0 0 1 3.2.7c0 1-.7 2.3-3.2 3.9z" fill="#D9CCFF"/></svg></span>
+        <span class="pf-txt"><b>요양갈림길</b><i>CARE FORK</i></span>
+      </a>
+      <a class="pf-tool" target="_blank" rel="noopener" href="https://pension.pickteller.com/" title="연금 출발선 — pension.pickteller.com">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmpensionnavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B2A78"/><stop offset="1" stop-color="#150C33"/></linearGradient><linearGradient id="bmpensionnavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmpensionnava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#8C6BFF" stop-opacity=".34"/><stop offset="1" stop-color="#8C6BFF" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmpensionnavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmpensionnava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmpensionnavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#B9A6FF" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmpensionnavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#E4DBFF"/><stop offset="1" stop-color="#8C6BFF"/></linearGradient></defs><path d="M13.4 10.6v20.2" stroke="url(#bmpensionnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.2"/><circle cx="13.4" cy="8.4" r="1.9" fill="#E4DBFF"/><path d="M18.4 13.4h11.4M18.4 20h8.8M18.4 26.6h6.2" stroke="url(#bmpensionnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><circle cx="32.2" cy="13.4" r="1.7" fill="#8C6BFF"/><circle cx="29.6" cy="20" r="1.7" fill="#8C6BFF" fill-opacity=".8"/><circle cx="27" cy="26.6" r="1.7" fill="#8C6BFF" fill-opacity=".6"/></svg></span>
+        <span class="pf-txt"><b>연금 출발선</b><i>PENSION START</i></span>
+      </a>
+      <a class="pf-tool" target="_blank" rel="noopener" href="https://chairstack.pickteller.com/" title="ChairStack — chairstack.pickteller.com">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmchairstacknavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0C5157"/><stop offset="1" stop-color="#03171B"/></linearGradient><linearGradient id="bmchairstacknavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmchairstacknava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#5DEFC8" stop-opacity=".34"/><stop offset="1" stop-color="#5DEFC8" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmchairstacknavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmchairstacknava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmchairstacknavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#8DF3D6" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmchairstacknavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#C6FBEC"/><stop offset="1" stop-color="#5DEFC8"/></linearGradient></defs><rect x="9.6" y="25.4" width="20.8" height="4.2" rx="2.1" fill="#5DEFC8" fill-opacity=".5"/><rect x="9.6" y="19.3" width="20.8" height="4.2" rx="2.1" fill="#5DEFC8" fill-opacity=".85"/><rect x="9.6" y="10.6" width="20.8" height="7.2" rx="2.8" fill="#C6FBEC"/><path d="M13.7 14.2l2.4 2.5 4.7-5.1" stroke="#04231F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+        <span class="pf-txt"><b>ChairStack</b><i>DENTAL STACK</i></span>
+      </a>
+      <a class="pf-tool" target="_blank" rel="noopener" href="https://benefit.pickteller.com/" title="혜택돋보기 — benefit.pickteller.com">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmlensnavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A2318"/><stop offset="1" stop-color="#120A06"/></linearGradient><linearGradient id="bmlensnavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmlensnava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#FF9A4D" stop-opacity=".34"/><stop offset="1" stop-color="#FF9A4D" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmlensnavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmlensnava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmlensnavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#FFB877" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmlensnavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#FFE0BE"/><stop offset="1" stop-color="#FF9A4D"/></linearGradient></defs><path d="M9.8 10.6h14.2v20.4H9.8z" stroke="url(#bmlensnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/><path d="M12.9 15.4h7.4M12.9 19.2h5.2M12.9 23h4.2" stroke="url(#bmlensnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.5" stroke-opacity=".85"/><circle cx="24.6" cy="23.2" r="5.5" fill="#150C07" stroke="#FF9A4D" stroke-width="2"/><path d="M28.6 27.3l2.9 2.9" stroke="#FF9A4D" stroke-width="2.1" stroke-linecap="round" fill="none"/><circle cx="24.6" cy="23.2" r="1.5" fill="#FFE0BE"/></svg></span>
+        <span class="pf-txt"><b>혜택돋보기</b><i>BENEFIT LENS</i></span>
+      </a>
+      <a class="pf-tool" target="_blank" rel="noopener" href="https://saju.pickteller.com/" title="팔자나침반 — saju.pickteller.com">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmsajunavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A1F5A"/><stop offset="1" stop-color="#0B0719"/></linearGradient><linearGradient id="bmsajunavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmsajunava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#E8B45C" stop-opacity=".34"/><stop offset="1" stop-color="#E8B45C" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmsajunavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmsajunava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmsajunavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#F2C879" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmsajunavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#F7E3B8"/><stop offset="1" stop-color="#E8B45C"/></linearGradient></defs><polygon points="20,10 21.6,16.1 27.1,12.9 23.9,18.4 30,20 23.9,21.6 27.1,27.1 21.6,23.9 20,30 18.4,23.9 12.9,27.1 16.1,21.6 10,20 16.1,18.4 12.9,12.9 18.4,16.1" fill="url(#bmsajunavg)" fill-opacity=".9"/><circle cx="20" cy="20" r="2.2" fill="#F7E3B8"/><circle cx="20" cy="20" r="9.6" stroke="#E8B45C" stroke-opacity=".38" stroke-width="1" fill="none"/><path d="M27.6 24.4l4.2 1.4-1.4 4.2-4.2-1.4z" fill="#E8B45C" fill-opacity=".55"/></svg></span>
+        <span class="pf-txt"><b>팔자나침반</b><i>PALJA COMPASS</i></span>
+      </a>
+      <a class="pf-tool" target="_blank" rel="noopener" href="https://vitals.pickteller.com/" title="건강계기판 — vitals.pickteller.com">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmvitalsnavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3F41"/><stop offset="1" stop-color="#04191C"/></linearGradient><linearGradient id="bmvitalsnavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmvitalsnava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#3FD9B4" stop-opacity=".34"/><stop offset="1" stop-color="#3FD9B4" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmvitalsnavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmvitalsnava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmvitalsnavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#8DF3D6" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmvitalsnavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#D6FFF3"/><stop offset="1" stop-color="#3FD9B4"/></linearGradient></defs><path d="M11.4 24.2a8.6 8.6 0 0 1 17.2 0" stroke="url(#bmvitalsnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.2" stroke-linecap="round"/><path d="M20 24.2l4.3-6.4" stroke="#D6FFF3" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="24.2" r="1.8" fill="#D6FFF3"/><path d="M10.4 30.8h4.3l1.7-2.9 2.1 5 1.9-2.1h8.8" stroke="url(#bmvitalsnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".9"/></svg></span>
+        <span class="pf-txt"><b>건강계기판</b><i>VITALS GAUGE</i></span>
+      </a>
+      <a class="pf-tool" target="_blank" rel="noopener" href="https://imo.pickteller.com/" title="이모딱지 — imo.pickteller.com">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmimonavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33261D"/><stop offset="1" stop-color="#15100A"/></linearGradient><linearGradient id="bmimonavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmimonava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#FFE4BE" stop-opacity=".34"/><stop offset="1" stop-color="#FFE4BE" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmimonavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmimonava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmimonavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#FF8A76" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmimonavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#FFFCF5"/><stop offset="1" stop-color="#FFE4BE"/></linearGradient></defs><rect x="10.4" y="12.6" width="19.2" height="17.8" rx="5.1" fill="url(#bmimonavg)" stroke="#2A2118" stroke-width="1.5"/><path d="M25.1 30.4h4.5v-4.5z" fill="#FFD6BE"/><path d="M20 12.4V8.6" stroke="#FFE4BE" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="16.5" cy="8" rx="2.4" ry="1.6" fill="#6CE2C0" stroke="#2A2118" stroke-width=".8" transform="rotate(-18 16.5 8)"/><ellipse cx="23.5" cy="8" rx="2.4" ry="1.6" fill="#FFE096" stroke="#2A2118" stroke-width=".8" transform="rotate(18 23.5 8)"/><circle cx="16.2" cy="20.4" r="1.35" fill="#2A2118"/><circle cx="23.8" cy="20.4" r="1.35" fill="#2A2118"/><path d="M17.6 24.1a2.7 2.7 0 0 0 4.8 0" stroke="#2A2118" stroke-width="1.25" stroke-linecap="round" fill="none"/><ellipse cx="13.2" cy="23.6" rx="1.45" ry=".95" fill="#FF9E88" opacity=".85"/><ellipse cx="26.8" cy="23.6" rx="1.45" ry=".95" fill="#FF9E88" opacity=".85"/></svg></span>
+        <span class="pf-txt"><b>이모딱지</b><i>IMO DDAKJI</i></span>
+      </a>
+      <a class="pf-tool" target="_blank" rel="noopener" href="https://exit.pickteller.com/" title="퇴사나침반 — exit.pickteller.com">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmexitnavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E3A4A"/><stop offset="1" stop-color="#04161D"/></linearGradient><linearGradient id="bmexitnavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmexitnava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#5CE1E6" stop-opacity=".34"/><stop offset="1" stop-color="#5CE1E6" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmexitnavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmexitnava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmexitnavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#8CEEF2" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmexitnavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#D7FBFF"/><stop offset="1" stop-color="#5CE1E6"/></linearGradient></defs><path d="M20 17V31M15.2 31h9.6" stroke="url(#bmexitnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" stroke-linecap="round"/><path d="M20 7.2l1.25 2.75 2.75 1.25-2.75 1.25-1.25 2.75-1.25-2.75-2.75-1.25 2.75-1.25z" fill="#5CE1E6"/><path d="M21.6 17.6h8.6l2.2 2.2-2.2 2.2h-8.6z" fill="url(#bmexitnavg)"/><path d="M18.4 22.8h-8.6l-2.1-2.1 2.1-2.1h8.6z" fill="#5CE1E6" fill-opacity=".55"/></svg></span>
+        <span class="pf-txt"><b>퇴사나침반</b><i>EXIT COMPASS</i></span>
+      </a>
+      <a class="pf-tool" target="_blank" rel="noopener" href="https://lighthouse.pickteller.com/" title="간병등대 — lighthouse.pickteller.com">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmlighthousenavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E3358"/><stop offset="1" stop-color="#0B162B"/></linearGradient><linearGradient id="bmlighthousenavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmlighthousenava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#F5B942" stop-opacity=".34"/><stop offset="1" stop-color="#F5B942" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmlighthousenavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmlighthousenava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmlighthousenavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#F7C86A" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmlighthousenavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#FFE3A8"/><stop offset="1" stop-color="#F5B942"/></linearGradient></defs><path d="M17.6 16.4h4.8l1.8 14.8h-8.4z" fill="url(#bmlighthousenavg)" fill-opacity=".18" stroke="url(#bmlighthousenavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.6"/><path d="M16.9 21.4h6.2M16.4 26.2h7.2" stroke="url(#bmlighthousenavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.3" stroke-opacity=".68"/><path d="M16.6 16.4h6.8" stroke="url(#bmlighthousenavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.9"/><path d="M20 14.6c-1-1.25-2.6-.85-2.6.75 0 1.3 2.6 2.7 2.6 2.7s2.6-1.4 2.6-2.7c0-1.6-1.6-2-2.6-.75z" fill="#FFE3A8"/><path d="M15.6 13.2L9.6 10.6M15.6 14.4l-5.4 2.1M24.4 13.2l6-2.6M24.4 14.4l5.4 2.1" stroke="url(#bmlighthousenavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.45" stroke-opacity=".9"/><path d="M13.4 31.2h13.2" stroke="url(#bmlighthousenavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/></svg></span>
+        <span class="pf-txt"><b>간병등대</b><i>CARE LIGHTHOUSE</i></span>
+      </a>
+      <a class="pf-tool is-here" aria-current="page" href="./" title="전세문턱 — 전세문턱">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmjeonsenavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17405E"/><stop offset="1" stop-color="#07141F"/></linearGradient><linearGradient id="bmjeonsenavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmjeonsenava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#3FD3A4" stop-opacity=".34"/><stop offset="1" stop-color="#3FD3A4" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmjeonsenavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmjeonsenava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmjeonsenavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#5FE0B8" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmjeonsenavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#D6FBEF"/><stop offset="1" stop-color="#3FD3A4"/></linearGradient></defs><path d="M20 8.8l9.2 3.1v6.4c0 5.5-3.6 9.6-9.2 11.4-5.6-1.8-9.2-5.9-9.2-11.4v-6.4z" stroke="url(#bmjeonsenavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.7"/><circle cx="20" cy="16.6" r="2.5" stroke="url(#bmjeonsenavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><path d="M20 19.1v4.3" stroke="#3FD3A4" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M11.2 30.8h17.6" stroke="url(#bmjeonsenavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M14.6 30.8v-1.5h3.2" stroke="url(#bmjeonsenavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-opacity=".7"/></svg></span>
+        <span class="pf-txt"><b>전세문턱</b><i>JEONSE THRESHOLD</i></span>
+      </a>
+    </nav>
+    <p class="foot-fine">© 2026 전세문턱(Pickteller Labs). 금융위원회·금융감독원·한국주택금융공사·주택도시보증공사의 공식 서비스가 아닌 <b>참고용 계산 도구</b>입니다. 2027-01-01 시행(금융위 2026-08-13 대책·행정지도) · 경과조치 마감 2026-12-31 · DSR 소득산정 = 금감원 2026-12-11 시행세칙 개정 예고안(2027-01-25 예정) · 금융 자문 아님 · 출처 확인일 2026-12-20 · 입력값은 서버로 전송되지 않습니다.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<script id="pf-motion">
+/* 결과값이 바뀌면 0.46초 떠오르는 모션만 붙인다(값 자체는 건드리지 않음).
+   - MutationObserver + characterData: 기존 계산 로직 무수정
+   - prefers-reduced-motion: reduce 면 아무 것도 하지 않음 */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.MutationObserver) return;
+  var SEL = '#v-max,#v-sub,.res-amount,.card-amt,.amt,.big,.total,.sum,output,.kpi b,.stat b,.mono-num,[data-pf-live]';
+  var timers = new WeakMap();
+  function pop(el){
+    if (!el || el.nodeType !== 1) return;
+    if (el.closest('.pf-mate-guide,.pf-words,.pf-family')) return;
+    var t = timers.get(el);
+    if (t) clearTimeout(t);
+    el.classList.remove('pf-pop');
+    void el.offsetWidth;               /* reflow → 애니메이션 재시작 */
+    el.classList.add('pf-pop');
+    timers.set(el, setTimeout(function(){ el.classList.remove('pf-pop'); }, 520));
+  }
+  function targetOf(node){
+    var el = node.nodeType === 3 ? node.parentNode : node;
+    if (!el || !el.closest) return null;
+    try { return el.closest(SEL); } catch(e){ return null; }
+  }
+  var mo = new MutationObserver(function(list){
+    for (var i=0;i<list.length;i++){
+      var el = targetOf(list[i].target);
+      if (el) pop(el);
+    }
+  });
+  mo.observe(document.body, {subtree:true, characterData:true, childList:true});
+})();
+</script>
+
+<script>
+/* 전세문턱 JEONSE THRESHOLD — 2027 전세대출 보증비율·비거주 제한·상품한도·DSR 소득산정 판정기
+   기준: 금융위 2026-08-13 「부동산 시장 안정을 위한 금융 종합대책」·행정지도(2027-01-01 시행),
+        은행연합회 실무 Q&A 보도(2026-11-30 배포·12-03 보도), 금감원 2026-12-11 시행세칙 개정 예고안(2027-01-25 예정).
+   서버 전송 0 · 로그인 0 · 외부 요청은 웹폰트뿐. 체크리스트만 이 브라우저(localStorage)에 저장. */
+(function () {
+  'use strict';
+
+  /* ── 규정 수치 (2026-12-20 재확인) ───────────────────────────── */
+  var D = {
+    EFFECTIVE: '2027-01-01',
+    DEADLINE: '2026-12-31',
+    OLD_START: '2026-08-13',
+    LAST_IMPLICIT: '2027-02-27',
+    DSR_DATE: '2027-01-25',
+    DSR_CUTOFF: '2027-01-24',
+    /* 보증비율(%) — 무주택 유지, 1주택만 2027-01-01부터 인하. 다주택은 제한 대상(null) */
+    RATIO: {
+      '2026': { none: { metro: 80, other: 90 }, one: { metro: 80, other: 90 } },
+      '2027': { none: { metro: 80, other: 90 }, one: { metro: 70, other: 80 } }
+    },
+    /* HF 일반전세자금보증 — 보증과목별 한도(보증금액 기준, 만원) */
+    HF_ITEM1: { none: 40000, oneMetro: 18000, oneOther: 20000 },
+    HF_FUND: 80,                 /* 소요자금별: 임차보증금 × 80% */
+    COMMON_CAP_ONE_METRO: 20000, /* 2025-09-08~ 1주택 수도권·규제 전 기관 공통 대출금액 상한 2억 */
+    HUG_ONE_CAP: 20000,          /* HUG: 1주택자 2억 */
+    DEPOSIT_CAP: { metro: 70000, other: 50000 }, /* HF 보증대상 임차보증금: 서울·경기·인천 7억 / 그 외 5억 */
+    DSR_LOW: 20, DSR_HIGH: 30, DSR_BANK: 40, DSR_NONBANK: 50
+  };
+
+  var DEFAULT = {
+    houses: 'one', region: 'metro', purpose: 'new',
+    htype: 'apt', hregion: 'metro', rent: 'other', live: 'never', exception: 'none',
+    deposit: 30000, loan: 24000, used: 0,
+    inc2: 5000, inc1: 5000, inc0: 6600, rate: 4.5, dsrcap: 40,
+    assessed: 22500, debt: 0, maturity: '2027-02-15'
+  };
+  var state = clone(DEFAULT);
+  var CHECK_KEY = 'jeonse.checks.v1';
+  var CHECK_TOTAL = 10;
+
+  var EXC = {
+    none:      { n: '예외 없음', nnew: 'no', next: 'no', newTxt: '불가', extTxt: '불가', detail: '예외 사유가 없으면 2027-01-01부터 신규·만기연장이 원칙적으로 금지돼요.', short: '원칙 금지' },
+    legal:     { n: '① 법적 의무에 따른 실거주 예정', nnew: 'ok', next: 'ok', newTxt: '가능', extTxt: '가능', detail: '토지거래허가구역에서 세입자 있는 집을 매수한 경우 등. 실거주 의무 시점까지 허용돼요.', short: '신규·연장 가능' },
+    inherit:   { n: '② 임대차계약 승계 조건으로 매수', nnew: 'no', next: 'cond', newTxt: '불가', extTxt: '승계 계약 종료일까지', detail: '세입자와의 임대차계약이 끝나지 않아 실거주하지 못하는 경우 — 승계한 임대차계약의 종료일까지만 만기연장이 허용돼요.', short: '연장만 · 승계 종료일까지' },
+    deposit:   { n: '③ 임대인의 보증금 미반환', nnew: 'no', next: 'ok', newTxt: '불가', extTxt: '가능', detail: '임대인이 보증금을 돌려주지 않아 전세대출 상환이 어려운 경우 — 만기연장만 허용돼요.', short: '연장만 가능' },
+    move:      { n: '④ 퇴거 일정 조정', nnew: 'no', next: 'cond', newTxt: '불가', extTxt: '단기(예: 6개월 내)', detail: '임대차계약 종료로 퇴거할 예정이나 이사 일정 조정이 필요한 경우 — 단기 만기연장(예: 6개월 내)만 허용돼요.', short: '연장만 · 단기' },
+    committee: { n: '⑤ 여신심사위원회 불가피성 인정', nnew: 'ok', next: 'ok', newTxt: '가능(심사)', extTxt: '가능(심사)', detail: '비거주 사유의 불가피성이 명백하다고 금융회사 여신심사위원회가 인정하는 경우 — 신규·만기연장 모두 허용돼요. 최종 판단은 은행 몫이에요.', short: '신규·연장 가능(심사)' }
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function qsa(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function round1(n) { return Math.round(n * 10) / 10; }
+  function pct1(n) { return round1(n).toFixed(1); }
+  function num(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function manWon(m) {
+    m = Math.round(m);
+    if (m === 0) return '0원';
+    var sign = m < 0 ? '−' : '';
+    m = Math.abs(m);
+    var eok = Math.floor(m / 10000), man = m % 10000;
+    if (eok > 0 && man > 0) return sign + eok.toLocaleString('ko-KR') + '억 ' + man.toLocaleString('ko-KR') + '만원';
+    if (eok > 0) return sign + eok.toLocaleString('ko-KR') + '억원';
+    return sign + man.toLocaleString('ko-KR') + '만원';
+  }
+  function numOr(v, dflt) {
+    var n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.\-]/g, ''));
+    if (!isFinite(n)) return dflt;
+    return n;
+  }
+
+  /* ── 계산 엔진 ───────────────────────────────────────────────── */
+
+  function ratioFor(year, houses, region) {
+    if (houses === 'many') return null;
+    return D.RATIO[String(year)][houses][region];
+  }
+
+  function restriction(st) {
+    if (st.houses === 'none') {
+      return { level: 'none', target: false, reqs: null };
+    }
+    if (st.houses === 'many') {
+      return { level: 'multi', target: true, reqs: null };
+    }
+    var reqs = [
+      { key: 'apt', ok: st.htype === 'apt' && st.hregion === 'metro', label: '수도권·규제지역 아파트 1채 (부부 합산)' },
+      { key: 'rent', ok: st.rent === 'other', label: '그 주택을 타인에게 임대 중 (직계존비속 제외)' },
+      { key: 'live', ok: st.live === 'never', label: '본인·배우자 모두 실거주 이력 없음' }
+    ];
+    var target = reqs[0].ok && reqs[1].ok && reqs[2].ok;
+    return { level: target ? 'target' : 'no', target: target, reqs: reqs };
+  }
+
+  function exceptionOutcome(exc) {
+    var e = EXC[exc] || EXC.none;
+    return { key: exc in EXC ? exc : 'none', isNew: e.nnew, isExt: e.next, newTxt: e.newTxt, extTxt: e.extTxt, detail: e.detail, name: e.n, short: e.short };
+  }
+  function isAllowed(exc, purpose) {
+    var e = EXC[exc] || EXC.none;
+    return purpose === 'new' ? e.nnew : e.next;
+  }
+
+  /* HF 일반전세자금보증 — 보증한도 3가지 중 최소값(보증금액 기준) → 8/9 → 대출 가능액 */
+  function hfLimit(st) {
+    var used = Math.max(0, st.used || 0);
+    var deposit = Math.max(0, st.deposit || 0);
+    var debt = Math.max(0, st.debt || 0);
+    var assessed = Math.max(0, st.assessed || 0);
+    var item1;
+    if (st.houses === 'none') item1 = Math.max(0, D.HF_ITEM1.none - used);
+    else if (st.houses === 'one') item1 = (st.hregion === 'metro' ? D.HF_ITEM1.oneMetro : D.HF_ITEM1.oneOther);
+    else item1 = 0; /* 다주택: HF 일반전세자금보증 대상 아님 */
+    var item2 = Math.max(0, deposit * D.HF_FUND / 100 - used);
+    var item3 = Math.max(0, assessed - debt);
+    var rawMin = Math.min(item1, item2, item3);
+    var minKey = rawMin === item1 ? 1 : rawMin === item2 ? 2 : 3;
+    var metro = st.region === 'metro';
+    var adjusted = metro ? Math.floor(rawMin * 8 / 9) : rawMin;
+    var ratio = ratioFor(2027, st.houses, st.region);
+    var loanByRatio = ratio ? Math.floor(adjusted * 100 / ratio) : 0;
+    var cap = (st.houses === 'one' && st.region === 'metro') ? D.COMMON_CAP_ONE_METRO : null;
+    var loan = cap !== null ? Math.min(loanByRatio, cap) : loanByRatio;
+    var capApplied = cap !== null && loanByRatio > cap;
+    var overDeposit = deposit > (metro ? D.DEPOSIT_CAP.metro : D.DEPOSIT_CAP.other);
+    return {
+      item1: item1, item2: item2, item3: item3, rawMin: rawMin, minKey: minKey,
+      metro: metro, adjusted: adjusted, ratio: ratio, loanByRatio: loanByRatio,
+      cap: cap, capApplied: capApplied, loan: loan, overDeposit: overDeposit, eligible: st.houses !== 'many'
+    };
+  }
+
+  /* DSR 소득산정 — 금감원 2026-12-11 시행세칙 개정 예고안 (2027-01-25 시행 예정)
+     20% 이하·감소 → 최근 1년 / 20% 초과 → 2년 평균 / 30% 초과 → 2·3년 평균 중 작은 값 */
+  function dsrIncome(y2, y1, y0) {
+    y2 = Math.max(0, Math.round(numOr(y2, 0)));
+    y1 = Math.max(0, Math.round(numOr(y1, 0)));
+    y0 = Math.max(0, Math.round(numOr(y0, 0)));
+    var growth = null, mode = 'one', recog = y0, avg2 = null, avg3 = null, basis = '최근 1년 소득';
+    if (y1 > 0) {
+      growth = (y0 - y1) / y1 * 100;
+      if (y0 <= y1) { mode = 'one'; recog = y0; basis = '소득 감소 → 최근 1년'; }
+      else if ((y0 - y1) * 100 <= D.DSR_LOW * y1) { mode = 'one'; recog = y0; basis = '상승률 20% 이하 → 최근 1년'; }
+      else if ((y0 - y1) * 100 <= D.DSR_HIGH * y1) {
+        mode = 'two'; avg2 = (y0 + y1) / 2; recog = avg2; basis = '상승률 20% 초과 → 2년 평균';
+      } else {
+        mode = 'three'; avg2 = (y0 + y1) / 2;
+        avg3 = y2 > 0 ? (y0 + y1 + y2) / 3 : avg2;
+        recog = Math.min(avg2, avg3);
+        basis = '상승률 30% 초과 → 2년·3년 평균 중 작은 값';
+      }
+    }
+    return { y2: y2, y1: y1, y0: y0, growth: growth, mode: mode, recog: recog, avg2: avg2, avg3: avg3, basis: basis, current: y0 };
+  }
+
+  function dsrSummary(inc, loan, ratePct, capPct) {
+    var interest = Math.max(0, loan) * Math.max(0, ratePct) / 100; /* 연간 이자(만원) */
+    var dsr = inc.recog > 0 ? interest / inc.recog * 100 : null;
+    var maxInterest = inc.recog * capPct / 100;
+    var maxLoan = ratePct > 0 ? maxInterest / (ratePct / 100) : null;
+    return {
+      interest: interest, dsr: dsr, cap: capPct, maxInterest: maxInterest, maxLoan: maxLoan,
+      headroom: maxInterest - interest,
+      curDsr: inc.current > 0 ? interest / inc.current * 100 : null
+    };
+  }
+
+  /* 날짜 — UTC 기준 YYYY-MM-DD */
+  function parseISO(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return null;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if (d.getUTCFullYear() !== +m[1] || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return null;
+    return d;
+  }
+  function toISO(d) { return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()); }
+  function addDays(d, n) { return new Date(d.getTime() + n * 86400000); }
+  function addMonths(d, n) {
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + n, day = d.getUTCDate();
+    var first = new Date(Date.UTC(y, m, 1));
+    var last = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), Math.min(day, last)));
+  }
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function dday(today) {
+    var t = parseISO(today) || parseISO(todayISO());
+    var dl = parseISO(D.DEADLINE), ef = parseISO(D.EFFECTIVE);
+    return { days: Math.round((dl - t) / 86400000), toEffective: Math.round((ef - t) / 86400000) };
+  }
+  /* 계약 만기일 → 묵시적 갱신 판정 */
+  function implicitCalc(maturityISO) {
+    var mat = parseISO(maturityISO);
+    if (!mat) return null;
+    var start = addDays(mat, 1);
+    var deemed = addMonths(start, -2);
+    var deemedISO = toISO(deemed), startISO = toISO(start);
+    var ok = deemedISO <= D.DEADLINE;
+    var bucket;
+    if (maturityISO >= D.OLD_START && maturityISO <= D.DEADLINE) bucket = 'old';
+    else if (maturityISO > D.DEADLINE && maturityISO <= D.LAST_IMPLICIT) bucket = 'gap';
+    else if (maturityISO > D.LAST_IMPLICIT) bucket = 'new';
+    else bucket = 'before';
+    return {
+      maturity: maturityISO, start: startISO, deemed: deemedISO, ok: ok, bucket: bucket,
+      lastMaturity: D.LAST_IMPLICIT, daysToDeadline: Math.round((parseISO(D.DEADLINE) - parseISO(todayISO())) / 86400000)
+    };
+  }
+
+  /* ── 렌더 ──────────────────────────────────────────────────── */
+  function verdictOf(st) {
+    var res = restriction(st);
+    var r26 = ratioFor(2026, st.houses, st.region);
+    var r27 = ratioFor(2027, st.houses, st.region);
+    var out = { tone: 'emerald', chip: '', sub: '', alt: '', chips: [] };
+    if (st.houses === 'many') {
+      out.tone = 'coral';
+      out.main = '보증 제한 — <em>다주택</em>';
+      out.sub = '<b>다주택자(부부 합산 2주택 이상)</b>는 2027년 이전부터 이미 공적 전세대출 보증 제한 대상이에요(금융위 8·13 대책 현행 유지). 1주택 이하만 HF 일반전세자금보증 대상이에요.';
+      out.chips = ['다주택 — 기존 제한 유지', '2026 · 2027 동일'];
+      return out;
+    }
+    if (res.level === 'target') {
+      var exc = exceptionOutcome(st.exception);
+      var allowed = isAllowed(st.exception, st.purpose);
+      var tag = st.purpose === 'new' ? '신규 대출' : (st.purpose === 'implicit' ? '묵시적 갱신(만기연장)' : '만기 연장');
+      var excTxt = st.purpose === 'new' ? exc.newTxt : exc.extTxt;
+      if (allowed === 'no') {
+        out.tone = 'coral';
+        if (st.exception === 'none') {
+          out.main = '원칙 금지 — <em>예외·경과조치 없음</em>';
+          out.sub = '<b>비거주 1주택자 3요건 모두 해당</b> · 예외 사유 없음 → 2027-01-01부터 ' + tag + ' <b>불가</b>. ' +
+            '2026-12-31까지 계약금 납부 증명·은행 전산 접수(상담만 불가)면 종전 기준이에요. 묵시적 갱신은 만기 2027-02-27까지.';
+        } else {
+          out.main = tag + ' <em>불가</em> — 예외는 만기연장만';
+          out.sub = '<b>비거주 1주택자 제한 대상</b> · 예외 「' + exc.name + '」는 <b>' + tag + '에는 열리지 않아요</b>(만기연장만 허용). ' +
+            '신규까지 가능한 예외는 <b>① 법적 실거주 의무</b>와 <b>⑤ 여신심사위원회 인정</b> 둘뿐이에요.';
+        }
+      } else if (allowed === 'cond') {
+        out.tone = 'warn';
+        out.main = tag + ' — <em>조건부 ' + excTxt + '</em>';
+        out.sub = '<b>비거주 1주택자 제한 대상</b>이지만 예외 「' + exc.name + '」에 해당해 <b>' + excTxt + '</b> 범위에서 허용돼요. 최종 판단은 은행·보증기관 몫이에요.';
+      } else {
+        out.tone = 'emerald';
+        out.main = tag + ' — <em>예외로 가능</em>';
+        out.sub = '<b>비거주 1주택자 제한 대상</b>이지만 예외 「' + exc.name + '」에 해당해 <b>' + excTxt + '</b>. 사유를 증빙해야 하고 최종 판단은 은행 몫이에요.';
+      }
+      out.chips = ['비거주 1주택 제한 대상', '2027 보증비율 ' + r26 + '% → ' + r27 + '%', exc.short, '12-31 경과조치 확인'];
+      return out;
+    }
+    if (r27 === r26) {
+      out.tone = 'emerald';
+      out.main = '현행 유지 — 보증비율 <em>' + r27 + '%</em>';
+      out.sub = '무주택자는 2027년에도 보증비율이 그대로예요(수도권·규제지역 80% · 그 외 90%). 비거주 1주택자 제한 대상도 아니에요. ';
+      out.chips = ['무주택 — 현행 유지', '보증비율 ' + r27 + '%', '제한 대상 아님'];
+      return out;
+    }
+    out.tone = 'warn';
+    out.main = '보증비율 <em>' + r26 + '% → ' + r27 + '%</em>';
+    out.sub = '1주택자 보증비율이 2027-01-01부터 ' + r26 + '%에서 ' + r27 + '%로 내려가요. 비거주 제한 대상은 아니지만 같은 대출금에서 보증액이 줄고 은행 몫이 늘어나요.';
+    out.chips = ['1주택 — 보증비율 인하', r26 + '% → ' + r27 + '%', '제한 대상 아님'];
+    return out;
+  }
+
+  var lastLimit = null;
+  function render() {
+    var st = state;
+    var loan = Math.max(0, st.loan || 0);
+    var deposit = Math.max(0, st.deposit || 0);
+
+    /* 컨트롤 상태 */
+    qsa('.opt[data-houses]').forEach(function (b) { onOff(b, b.getAttribute('data-houses') === st.houses); });
+    qsa('.opt[data-region]').forEach(function (b) { onOff(b, b.getAttribute('data-region') === st.region); });
+    qsa('.opt[data-purpose]').forEach(function (b) { onOff(b, b.getAttribute('data-purpose') === st.purpose); });
+    qsa('.opt[data-htype]').forEach(function (b) { onOff(b, b.getAttribute('data-htype') === st.htype); });
+    qsa('.opt[data-hregion]').forEach(function (b) { onOff(b, b.getAttribute('data-hregion') === st.hregion); });
+    qsa('.opt[data-rent]').forEach(function (b) { onOff(b, b.getAttribute('data-rent') === st.rent); });
+    qsa('.opt[data-live]').forEach(function (b) { onOff(b, b.getAttribute('data-live') === st.live); });
+    if ($('step-owner')) $('step-owner').hidden = st.houses !== 'one';
+    var res = restriction(st);
+    if ($('exc-field')) $('exc-field').hidden = !(st.houses === 'one' && res.target);
+    if ($('exception')) $('exception').value = st.exception;
+
+    ['deposit', 'loan', 'used', 'inc2', 'inc1', 'inc0', 'rate', 'assessed', 'debt'].forEach(function (id) {
+      var el = $(id);
+      if (el && document.activeElement !== el) el.value = st[id];
+    });
+    if ($('dsrcap')) $('dsrcap').value = String(st.dsrcap);
+    qsa('.qchip[data-loan]').forEach(function (b) {
+      b.setAttribute('aria-pressed', Number(b.getAttribute('data-loan')) === Number(st.loan) ? 'true' : 'false');
+    });
+
+    /* ── 히어로 D-day ── */
+    var dd = dday(todayISO());
+    var ddayTxt = dd.days > 0 ? 'D-' + dd.days : (dd.days === 0 ? 'D-DAY' : '시행 중');
+    if ($('hero-dday')) $('hero-dday').textContent = '2026-12-31 마감 ' + ddayTxt;
+    if ($('dl-days')) $('dl-days').textContent = ddayTxt;
+    if ($('dl-days-label')) $('dl-days-label').textContent = dd.days > 0 ? '2026-12-31 경과조치 마감까지' : (dd.days === 0 ? '오늘이 2026-12-31 마감일' : '2027-01-01 시행일이 지났어요');
+    if ($('dl-today')) $('dl-today').textContent = todayISO();
+
+    /* ── DSR ── */
+    var inc = dsrIncome(st.inc2, st.inc1, st.inc0);
+    var dsr = dsrSummary(inc, loan, Math.max(0, st.rate || 0), Number(st.dsrcap) || D.DSR_BANK);
+
+    /* ── HF 한도 ── */
+    var lim = hfLimit(st);
+    lastLimit = lim;
+
+    /* ── 결과 상단 verdict ── */
+    var v = verdictOf(st);
+    if ($('v-kicker')) $('v-kicker').innerHTML = '2027 전세문턱 판정 <i>2027-01-01 시행 · DSR 예고안</i>';
+    if ($('v-main')) $('v-main').innerHTML = v.main;
+    if ($('v-sub')) $('v-sub').innerHTML = v.sub;
+    if ($('v-alt')) $('v-alt').innerHTML = '<b>보증비율</b> ' + (ratioFor(2026, st.houses, st.region) || '제한') + '% → <b>' + (ratioFor(2027, st.houses, st.region) || '제한') + '%</b> · <b>HF 보증한도</b> ' + manWon(lim.adjusted) + ' · <b>DSR(예고안)</b> ' + (dsr.dsr === null ? '—' : pct1(dsr.dsr) + '%');
+    if ($('v-chips')) $('v-chips').innerHTML = v.chips.map(function (c) { return '<span class="vchip">' + c + '</span>'; }).join('');
+
+    /* ── KPI ── */
+    var r26 = ratioFor(2026, st.houses, st.region), r27 = ratioFor(2027, st.houses, st.region);
+    if ($('k-ratio')) {
+      if (r27 === null) { $('k-ratio').textContent = '제한'; $('k-ratio-s').textContent = '다주택 — 보증 대상 아님'; }
+      else { $('k-ratio').textContent = r27 + '%'; $('k-ratio-s').textContent = (r26 === r27 ? '2026과 동일 · ' : '2026 ' + r26 + '% → ') + (st.region === 'metro' ? '수도권·규제' : '그 외 지역'); }
+    }
+    var guar26 = r26 ? loan * r26 / 100 : 0, guar27 = r27 ? loan * r27 / 100 : 0;
+    if ($('k-guar')) {
+      $('k-guar').textContent = r27 ? manWon(guar27) : '—';
+      $('k-guar-s').textContent = r27 ? ('대출 ' + manWon(loan) + ' × ' + r27 + '%' + (guar27 !== guar26 ? ' · 2026 대비 ' + manWon(guar27 - guar26) : '')) : '보증 제한 대상';
+    }
+    if ($('k-bank')) {
+      $('k-bank').textContent = r27 ? manWon(loan - guar27) : '—';
+      $('k-bank-s').textContent = r27 ? ('은행 자기 몫 ' + (100 - r27) + '%' + ((loan - guar27) !== (loan - guar26) ? ' · 2026 대비 ' + manWon((loan - guar27) - (loan - guar26)) : '')) : '—';
+    }
+    if ($('k-limit')) {
+      $('k-limit').textContent = lim.eligible ? manWon(lim.adjusted) : '—';
+      $('k-limit-s').textContent = lim.eligible ? ('3가지 중 최소(' + (lim.minKey === 1 ? '① 보증과목별' : lim.minKey === 2 ? '② 소요자금별' : '③ 상환능력별') + ') · ' + (lim.metro ? '8/9 반영' : '그 외 지역')) : '보증 대상 아님';
+    }
+
+    /* ── 카드 ① 보증비율 2026 vs 2027 ── */
+    renderRatioCard(st, loan, r26, r27, res);
+
+    /* ── 카드 ② 비거주 1주택자 제한·예외 ── */
+    renderRestrictionCard(st, res);
+
+    /* ── 카드 ③ 상품 한도 ── */
+    renderLimitCard(st, lim);
+
+    /* ── 카드 ④ DSR ── */
+    renderDsrCard(st, inc, dsr, loan);
+
+    /* ── 경과조치 판정기 ── */
+    renderMaturity(st.maturity);
+
+    return { inc: inc, dsr: dsr, lim: lim };
+  }
+
+  function onOff(b, on) {
+    b.classList.toggle('is-on', on);
+    if (b.getAttribute('role') === 'radio') b.setAttribute('aria-checked', on ? 'true' : 'false');
+    else b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function splitRow(year, ratio, loan, guar, bank, cls) {
+    var g = Math.max(0, Math.min(100, ratio));
+    return '<div class="ratio-row ' + cls + '">' +
+      '<div class="rr-top"><span class="rr-y">' + year + '</span><b class="rr-r">' + ratio + '%</b>' +
+      '<span class="rr-l">대출 ' + manWon(loan) + '</span></div>' +
+      '<div class="splitbar" role="img" aria-label="' + year + '년 보증기관 ' + ratio + '%, 은행 ' + (100 - ratio) + '%">' +
+      '<span class="sb-g" style="width:' + g.toFixed(1) + '%"></span><span class="sb-b" style="width:' + (100 - g).toFixed(1) + '%"></span></div>' +
+      '<div class="rr-legend"><span class="lg-g"><i></i>보증기관 몫 <b>' + manWon(guar) + '</b></span>' +
+      '<span class="lg-b"><i></i>은행 몫 <b>' + manWon(bank) + '</b></span></div>' +
+      '</div>';
+  }
+
+  function renderRatioCard(st, loan, r26, r27, res) {
+    var box = $('ratio-rows');
+    if (!box) return;
+    if (r26 === null || r27 === null) {
+      box.innerHTML = '<div class="ratio-empty">다주택자는 2026·2027 모두 공적 전세대출 보증 제한 대상이라 보증비율 비교가 의미 없어요.</div>';
+    } else {
+      var g26 = loan * r26 / 100, g27 = loan * r27 / 100;
+      box.innerHTML = splitRow('2026', r26, loan, g26, loan - g26, 'old') + splitRow('2027', r27, loan, g27, loan - g27, 'new');
+    }
+    var diff = $('ratio-diff');
+    if (diff) {
+      if (r26 === null || r27 === null) {
+        diff.innerHTML = '보증기관(HF·HUG·SGI)의 공적 전세대출 보증 자체가 <b>다주택자에게는 제한</b>돼요.';
+      } else if (r26 === r27) {
+        diff.innerHTML = '무주택자는 2026·2027 비율이 같아요. 같은 ' + manWon(loan) + ' 대출에서 보증액은 <b>' + manWon(g27) + '</b>, 은행 몫은 <b>' + manWon(loan - g27) + '</b>으로 변함없어요.';
+      } else {
+        var dg = g27 - g26;
+        diff.innerHTML = '같은 ' + manWon(loan) + ' 대출에서 2027년에는 보증액이 <b>' + manWon(dg) + '</b>, 은행 몫이 <b>' + manWon(-dg) + '</b> 늘어나요. 보증비율이 내려가면 은행이 자기 위험으로 떠안는 몫이 커져 <b>심사가 까다로워질 수 있어요</b>.';
+      }
+    }
+    var warn = $('ratio-warn');
+    if (warn) {
+      if (res.level === 'target' && st.purpose === 'new' && isAllowed(st.exception, 'new') === 'no') {
+        warn.hidden = false;
+        warn.innerHTML = '<b>⚠ 이 조건은 2027-01-01부터 「비거주 1주택자」 보증 제한 대상이에요.</b> 예외·경과조치에 해당하지 않으면 보증비율과 상관없이 <b>신규 대출 자체가 원칙 금지</b>돼요(카드 ②·경과조치 확인).';
+      } else if (res.level === 'target' && st.purpose !== 'new' && isAllowed(st.exception, st.purpose) === 'no') {
+        warn.hidden = false;
+        warn.innerHTML = '<b>⚠ 이 조건은 2027-01-01부터 「비거주 1주택자」 보증 제한 대상이에요.</b> 예외·경과조치에 해당하지 않으면 <b>만기연장이 원칙 금지</b>돼요(카드 ②·경과조치 확인).';
+      } else {
+        warn.hidden = true;
+        warn.innerHTML = '';
+      }
+    }
+  }
+
+  function renderRestrictionCard(st, res) {
+    var badge = $('rest-badge'), reqList = $('req-list'), excOut = $('exc-out'), excNote = $('exc-note'), table = $('exc-table');
+    if (!badge) return;
+    if (res.level === 'none') {
+      badge.className = 'rest-badge ok';
+      badge.innerHTML = '해당 없음 — 무주택';
+      reqList.innerHTML = '<p class="rest-plain">무주택자는 <b>비거주 1주택자 제한 대상이 아니에요.</b> 보증비율도 2026·2027 같아요(수도권·규제 80% · 그 외 90%).</p>';
+      excOut.innerHTML = ''; excOut.hidden = true;
+      excNote.hidden = true;
+      if (table) table.innerHTML = '';
+      return;
+    }
+    if (res.level === 'multi') {
+      badge.className = 'rest-badge no';
+      badge.innerHTML = '제한 — 다주택 (기존 규제)';
+      reqList.innerHTML = '<p class="rest-plain">다주택자(부부 합산 2주택 이상)는 <b>2027년 이전부터 이미</b> 공적 전세대출 보증 제한 대상이에요. HF 일반전세자금보증도 <b>본인·배우자 합산 1주택 이하</b>만 대상이에요.</p>';
+      excOut.innerHTML = ''; excOut.hidden = true;
+      excNote.hidden = true;
+      if (table) table.innerHTML = '';
+      return;
+    }
+    /* 1주택 */
+    var reqs = res.reqs;
+    var reqHtml = '<ul class="req-list">' + reqs.map(function (r) {
+      return '<li class="' + (r.ok ? 'ok' : 'no') + '"><span class="req-ic" aria-hidden="true">' + (r.ok ? '✓' : '✕') + '</span>' +
+        '<span class="req-t">' + r.label + '</span><b class="req-b">' + (r.ok ? '해당' : '아님') + '</b></li>';
+    }).join('') + '</ul>';
+    reqList.innerHTML = reqHtml;
+    if (res.target) {
+      badge.className = 'rest-badge no';
+      badge.innerHTML = '제한 대상 — 3요건 모두 해당';
+    } else {
+      badge.className = 'rest-badge ok';
+      badge.innerHTML = '해당 없음 — 3요건 중 일부 미충족';
+    }
+    var ex = exceptionOutcome(st.exception);
+    var pTxt = st.purpose === 'new' ? '신규 대출' : (st.purpose === 'implicit' ? '묵시적 갱신 (만기연장)' : '만기 연장');
+    var clsNew = (ex.isNew === 'ok' ? 'ok' : ex.isNew === 'cond' ? 'cond' : 'no');
+    var clsExt = (ex.isExt === 'ok' ? 'ok' : ex.isExt === 'cond' ? 'cond' : 'no');
+    excOut.hidden = false;
+    excOut.innerHTML =
+      '<div class="eo-head">내 대출 목적: <b>' + pTxt + '</b> · 선택한 예외: <b>' + ex.name + '</b></div>' +
+      '<div class="eo-grid">' +
+      '<div class="eo-item ' + clsNew + '"><span>신규 대출</span><b>' + ex.newTxt + '</b></div>' +
+      '<div class="eo-item ' + clsExt + '"><span>만기 연장</span><b>' + ex.extTxt + '</b></div>' +
+      '</div>' +
+      '<p class="eo-detail">' + ex.detail + '</p>' +
+      '<p class="eo-live"><b>내 목적 판정:</b> ' + (res.target ? (isAllowed(st.exception, st.purpose) === 'no' ? '<span class="bad">불가 — 예외·경과조치 없음</span>' : isAllowed(st.exception, st.purpose) === 'cond' ? '<span class="cond">조건부 가능 — ' + (st.purpose === 'new' ? ex.newTxt : ex.extTxt) + '</span>' : '<span class="good">가능 — ' + (st.purpose === 'new' ? ex.newTxt : ex.extTxt) + '</span>') : '<span class="good">제한 대상 아님 — 일반 기준 적용</span>') + '</p>';
+    excNote.hidden = false;
+    excNote.innerHTML = res.target
+      ? '<b>예외 주택</b>은 계산에서 뺐어요: 매도계약이 체결된 주택, 전용 20㎡ 이하, 상속·경매 등 불가피한 취득, 인구감소지역 주택, 어린이집, 준공 후 미분양 최초 매입, 민간건설임대, 문화재 등(보증기관 내규). 해당되면 보증기관에 증빙 목록을 먼저 물어보세요.'
+      : '3요건 중 하나라도 맞지 않으면 이 제한 대상이 아니에요. 예: 직계존비속에게 임대, 아파트가 아닌 주택, 비수도권·비규제지역, 본인·배우자 중 한 명이라도 실거주 이력 있음.';
+
+    if (table) {
+      var rows = ['legal', 'inherit', 'deposit', 'move', 'committee'];
+      var cell = function (v) {
+        return '<td class="' + (v === 'ok' ? 'ok' : v === 'cond' ? 'cond' : 'no') + '">' + (v === 'ok' ? '가능' : v === 'cond' ? '조건부' : '불가') + '</td>';
+      };
+      table.innerHTML = '<thead><tr><th>예외 사유</th><th>신규</th><th>만기연장</th></tr></thead><tbody>' + rows.map(function (k) {
+        var e = EXC[k];
+        return '<tr class="' + (st.exception === k ? 'on' : '') + '"><td>' + e.n + '<i>' + e.short + '</i></td>' + cell(e.nnew) + cell(e.next) + '</tr>';
+      }).join('') +
+        '<tr class="' + (st.exception === 'none' ? 'on' : '') + '"><td>예외 없음<i>원칙 금지</i></td>' + cell('no') + cell('no') + '</tr></tbody>';
+    }
+  }
+
+  function renderLimitCard(st, lim) {
+    var box = $('lim-list');
+    if (!box) return;
+    if (!lim.eligible) {
+      box.innerHTML = '<p class="rest-plain">다주택자는 HF 일반전세자금보증 <b>보증 대상이 아니에요</b>(본인·배우자 합산 1주택 이하 요건).</p>';
+      if ($('lim-89')) $('lim-89').innerHTML = '';
+      if ($('lim-loan')) $('lim-loan').innerHTML = '';
+      if ($('lim-note')) $('lim-note').innerHTML = '보증기관(HF·HUG·SGI) 내규와 상품별 조건은 다를 수 있어요. 실제 가능 여부는 은행·보증기관에 확인하세요.';
+      return;
+    }
+    var n = lim.minKey;
+    var row = function (k, title, formula, val) {
+      return '<div class="lim-row' + (k === n ? ' is-min' : '') + '">' +
+        '<span class="lr-n">' + k + '</span>' +
+        '<div class="lr-t"><b>' + title + (k === n ? ' <span class="lr-min">최소</span>' : '') + '</b><i>' + formula + '</i></div>' +
+        '<b class="lr-v">' + manWon(val) + '</b></div>';
+    };
+    var f1, f2, f3;
+    if (st.houses === 'none') f1 = '4억 − 기이용 보증잔액 ' + manWon(st.used || 0);
+    else if (st.hregion === 'metro') f1 = '1주택 · 수도권·규제 1.8억';
+    else f1 = '1주택 · 그 외 지역 2억';
+    f2 = '임차보증금 ' + manWon(st.deposit || 0) + ' × 80% − 기이용 ' + manWon(st.used || 0);
+    f3 = '연간 인정소득 ' + manWon(st.assessed || 0) + ' − 다른 대출 원리금 ' + manWon(st.debt || 0) + ' (+ 우대 0)';
+    box.innerHTML = row(1, '보증과목별 한도', f1, lim.item1) + row(2, '소요자금별 한도', f2, lim.item2) + row(3, '상환능력별 한도', f3, lim.item3);
+
+    $('lim-89').innerHTML = lim.metro
+      ? '수도권·규제지역은 HF <b>산출 결과의 8/9만 인정</b> → ' + manWon(lim.rawMin) + ' × 8/9 = <b>' + manWon(lim.adjusted) + '</b> (보증금액 한도)'
+      : '그 외 지역은 8/9를 적용하지 않아요 → 보증금액 한도 <b>' + manWon(lim.adjusted) + '</b>';
+
+    var loanHtml = '대출 가능액 ≈ 보증금액 한도 ' + manWon(lim.adjusted) + ' ÷ 2027 보증비율 <b>' + lim.ratio + '%</b> = <b>' + manWon(lim.loanByRatio) + '</b>';
+    if (lim.cap !== null) {
+      loanHtml += lim.capApplied
+        ? ' → 1주택 수도권·규제 <b>전 기관 공통 상한 2억</b> 적용: <b>' + manWon(lim.loan) + '</b>'
+        : ' (1주택 수도권·규제 공통 상한 2억 이내)';
+    }
+    if (st.houses === 'one') loanHtml += ' · HUG 1주택 한도 2억';
+    $('lim-loan').innerHTML = loanHtml;
+
+    var notes = '보증비율은 <b>한도 계수가 아니에요</b> — 한도는 ①·②·③ 중 가장 작은 값으로 정해요. ';
+    notes += 'HF 일반전세자금보증 기준이며 HUG·SGI·버팀목·특례 상품은 달라요. ';
+    if (lim.overDeposit) notes += '<b>⚠ 임차보증금이 HF 보증대상 한도(' + (lim.metro ? '서울·경기·인천 7억' : '그 외 5억') + ')를 넘어요.</b> ';
+    notes += '③ 상환능력별 한도의 연간 인정소득은 HF가 자체 기준으로 산정해요 — 입력값은 안내용 예시이고 실제는 보증기관 상담으로 확인하세요.';
+    $('lim-note').innerHTML = notes;
+  }
+
+  function renderDsrCard(st, inc, dsr, loan) {
+    var grid = $('dsr-grid');
+    if (!grid) return;
+    var growthTxt = inc.growth === null ? '직전 소득 없음' : (inc.growth > 0 ? '+' : '') + pct1(inc.growth) + '%';
+    var modeTxt = inc.mode === 'one' ? '최근 1년 소득' : inc.mode === 'two' ? '2년 평균' : '2·3년 평균 중 작은 값';
+    var recogWon = manWon(inc.recog);
+    var basisDetail = '';
+    if (inc.mode === 'two') basisDetail = '2년 평균 ' + manWon(inc.avg2);
+    else if (inc.mode === 'three') basisDetail = '2년 평균 ' + manWon(inc.avg2) + ' · 3년 평균 ' + manWon(inc.avg3) + ' 중 작은 값';
+    else basisDetail = inc.basis;
+    grid.innerHTML =
+      '<div class="dsr-box"><span>소득상승률</span><b>' + growthTxt + '</b><i>최근 1년 ' + manWon(inc.y0) + ' vs 직전 ' + manWon(inc.y1) + '</i></div>' +
+      '<div class="dsr-box hi"><span>인정 소득 (예고안)</span><b>' + recogWon + '</b><i>' + modeTxt + ' · ' + basisDetail + '</i></div>' +
+      '<div class="dsr-box"><span>현재 기준 (근로소득)</span><b>' + manWon(inc.current) + '</b><i>최근 1년 소득 그대로</i></div>' +
+      '<div class="dsr-box' + (dsr.dsr !== null && dsr.dsr > dsr.cap ? ' bad' : ' gr') + '"><span>DSR (이자만)</span><b>' + (dsr.dsr === null ? '—' : pct1(dsr.dsr) + '%') + '</b><i>연 이자 ' + manWon(dsr.interest) + ' / 상한 ' + dsr.cap + '%</i></div>';
+
+    var bar = $('dsr-bar');
+    if (bar) {
+      var d = dsr.dsr === null ? 0 : Math.max(0, Math.min(dsr.dsr, dsr.cap * 1.35));
+      var maxScale = Math.max(dsr.cap * 1.25, 50);
+      var w = Math.min(100, d / maxScale * 100);
+      var capX = dsr.cap / maxScale * 100;
+      bar.innerHTML = '<div class="dsr-track" role="img" aria-label="DSR ' + (dsr.dsr === null ? '계산 불가' : pct1(dsr.dsr) + '%, 상한 ' + dsr.cap + '%') + '">' +
+        '<span class="dsr-fill' + (dsr.dsr !== null && dsr.dsr > dsr.cap ? ' over' : '') + '" style="width:' + w.toFixed(1) + '%"></span>' +
+        '<span class="dsr-cap" style="left:' + capX.toFixed(1) + '%"><i>상한 ' + dsr.cap + '%</i></span></div>' +
+        '<div class="dsr-scale"><span>0%</span><span>' + (dsr.dsr === null ? '' : '내 DSR ' + pct1(dsr.dsr) + '% · ') + '이자 상한 ' + manWon(dsr.maxInterest) + '</span></div>';
+    }
+    var cmp = $('dsr-cmp');
+    if (cmp) {
+      if (inc.mode === 'one') {
+        cmp.innerHTML = '상승률이 20% 이하이거나 소득이 줄면 예고안에서도 <b>최근 1년 소득 그대로</b>예요. 바뀌는 게 없어요.';
+      } else {
+        var cut = inc.current - inc.recog;
+        cmp.innerHTML = '같은 대출이라도 인정 소득이 ' + manWon(inc.current) + ' → <b>' + manWon(inc.recog) + '</b>으로 ' + manWon(cut) + ' 줄어요. ' +
+          'DSR ' + dsr.cap + '% 기준 이자 여력은 ' + manWon(inc.current * dsr.cap / 100) + ' → <b>' + manWon(dsr.maxInterest) + '</b>으로 ' + manWon(cut * dsr.cap / 100) + ' 줄어요.';
+      }
+    }
+    var note = $('dsr-note');
+    if (note) {
+      note.innerHTML = '<b>전세대출 DSR은 원금을 빼고 이자만 반영해요.</b> 1주택자 수도권·규제지역 전세대출은 DSR 산입 대상, 지방·비규제는 미산입(2026-12-10 기준 안내). 갱신으로 만기만 연장하면 DSR을 적용하지 않아요. ' +
+        (dsr.dsr !== null && dsr.dsr > dsr.cap ? '<b class="bad">DSR 상한 초과</b> — 대출금·금리를 줄이거나 소득을 더 증빙해야 해요. ' : '') +
+        '예고안은 <b>2027-01-24까지</b> 은행 전산 접수·주택 매매계약금 납부·입주자모집공고 사업장 잔금대출이면 종전 기준을 적용해요.';
+    }
+  }
+
+  function renderMaturity(iso) {
+    var out = $('mat-out'), vd = $('mat-verdict');
+    if (!out) return;
+    var m = implicitCalc(iso);
+    if (!m) { out.innerHTML = '<p class="rest-plain">만기일을 YYYY-MM-DD 형식으로 넣어 주세요.</p>'; if (vd) { vd.className = 'mat-verdict'; vd.textContent = ''; } return; }
+    var cls, main, sub;
+    if (m.bucket === 'old') {
+      cls = 'ok'; main = '종전 규정 연장 심사 가능';
+      sub = '만기일이 2026-08-13~12-31에 들어와요. 종전 기준으로 연장 심사받아요. <b>대출을 늘리면 증액분은 새 기준</b>이에요.';
+    } else if (m.bucket === 'gap' && m.ok) {
+      cls = 'ok'; main = '묵시적 갱신이면 종전 기준 가능';
+      sub = '새 계약 시작일 ' + m.start + '의 2개월 전 <b>' + m.deemed + '</b>을 갱신계약 체결일로 봐서 2026-12-31 이하예요. 별도 갱신계약서를 12-31까지 쓰면 더 확실해요.';
+    } else if (m.bucket === 'new') {
+      cls = 'no'; main = '새 기준 적용';
+      sub = '간주 체결일이 <b>' + m.deemed + '</b>로 2026-12-31을 넘어요. 묵시적 갱신으로는 종전 기준을 못 받아요. 마지막 만기일은 2027-02-27이에요.';
+    } else {
+      cls = 'warn'; main = '만기일이 2026-08-13 전이에요';
+      sub = '2026-08-13~12-31 만기 도래 건이 아니에요. 계약 만기일을 다시 확인해 주세요.';
+    }
+    out.innerHTML = '<div class="mat-grid">' +
+      '<div class="mat-box"><span>계약 만기일</span><b>' + m.maturity + '</b><i>임대차계약 종료일</i></div>' +
+      '<div class="mat-box"><span>새 계약 시작일</span><b>' + m.start + '</b><i>만기 다음 날</i></div>' +
+      '<div class="mat-box hi"><span>갱신계약 체결일 (간주)</span><b>' + m.deemed + '</b><i>시작일 2개월 전</i></div>' +
+      '<div class="mat-box ' + (m.ok ? 'gr' : 'bad') + '"><span>판정</span><b>' + (m.ok ? '12-31 이하 ✓' : '12-31 초과 ✕') + '</b><i>' + (m.ok ? '묵시적 갱신도 종전 기준' : '묵시적 갱신 불가') + '</i></div>' +
+      '</div>';
+    if (vd) {
+      vd.className = 'mat-verdict ' + cls;
+      vd.innerHTML = '<b>' + main + '</b><span>' + sub + '</span>';
+    }
+    qsa('.qchip[data-mat]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mat') === iso ? 'true' : 'false'); });
+  }
+
+  /* ── 체크리스트 ─────────────────────────────────────────────── */
+  function loadChecks() {
+    try {
+      var raw = localStorage.getItem(CHECK_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveChecks(arr) {
+    try { localStorage.setItem(CHECK_KEY, JSON.stringify(arr)); } catch (e) { /* 저장 불가 환경 */ }
+  }
+  function renderCheckProgress() {
+    var boxes = qsa('.cl-item input[type=checkbox]');
+    var n = 0;
+    for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) n++;
+    if ($('cl-count')) $('cl-count').textContent = n + ' / ' + CHECK_TOTAL + ' 완료';
+    if ($('cl-bar-i')) $('cl-bar-i').style.width = (n / CHECK_TOTAL * 100).toFixed(1) + '%';
+  }
+  function initChecks() {
+    var saved = loadChecks();
+    var boxes = qsa('.cl-item input[type=checkbox]');
+    for (var i = 0; i < boxes.length; i++) {
+      boxes[i].checked = !!saved[i];
+      boxes[i].addEventListener('change', function () {
+        var arr = [];
+        var bs = qsa('.cl-item input[type=checkbox]');
+        for (var j = 0; j < bs.length; j++) arr[j] = bs[j].checked;
+        saveChecks(arr);
+        renderCheckProgress();
+      });
+    }
+    if ($('cl-reset')) $('cl-reset').addEventListener('click', function () {
+      var bs = qsa('.cl-item input[type=checkbox]');
+      for (var j = 0; j < bs.length; j++) bs[j].checked = false;
+      saveChecks([]);
+      renderCheckProgress();
+      toast('체크리스트를 비웠어요');
+    });
+    renderCheckProgress();
+  }
+
+  /* ── URL 해시 ───────────────────────────────────────────────── */
+  function encodeState() {
+    return 'v=1&h=' + state.houses + '&r=' + state.region + '&p=' + state.purpose +
+      '&ht=' + state.htype + '&hr=' + state.hregion + '&rn=' + state.rent + '&lv=' + state.live + '&ex=' + state.exception +
+      '&dp=' + state.deposit + '&ln=' + state.loan + '&us=' + state.used +
+      '&i2=' + state.inc2 + '&i1=' + state.inc1 + '&i0=' + state.inc0 + '&cr=' + state.dsrcap + '&rt=' + state.rate +
+      '&as=' + state.assessed + '&db=' + state.debt + '&mt=' + state.maturity;
+  }
+  function decodeHash() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (!h) return;
+    try {
+      var p = new URLSearchParams(h);
+      var pick = function (v, list) { return list.indexOf(v) >= 0 ? v : null; };
+      var v;
+      if ((v = pick(p.get('h'), ['none', 'one', 'many']))) state.houses = v;
+      if ((v = pick(p.get('r'), ['metro', 'other']))) state.region = v;
+      if ((v = pick(p.get('p'), ['new', 'extend', 'implicit']))) state.purpose = v;
+      if ((v = pick(p.get('ht'), ['apt', 'other']))) state.htype = v;
+      if ((v = pick(p.get('hr'), ['metro', 'other']))) state.hregion = v;
+      if ((v = pick(p.get('rn'), ['other', 'family', 'vacant']))) state.rent = v;
+      if ((v = pick(p.get('lv'), ['never', 'ever']))) state.live = v;
+      if ((v = pick(p.get('ex'), ['none', 'legal', 'inherit', 'deposit', 'move', 'committee']))) state.exception = v;
+      ['dp:deposit', 'ln:loan', 'us:used', 'i2:inc2', 'i1:inc1', 'i0:inc0', 'as:assessed', 'db:debt'].forEach(function (pair) {
+        var kv = pair.split(':'), n = Number(p.get(kv[0]));
+        if (isFinite(n) && n >= 0 && p.get(kv[0]) !== null) state[kv[1]] = n;
+      });
+      var cr = Number(p.get('cr')); if (cr === 40 || cr === 50) state.dsrcap = cr;
+      var rt = Number(p.get('rt')); if (isFinite(rt) && rt >= 0 && rt <= 30) state.rate = rt;
+      var mt = p.get('mt'); if (mt && parseISO(mt)) state.maturity = mt;
+    } catch (e) { /* 잘못된 해시는 무시 */ }
+  }
+
+  /* ── 토스트 ─────────────────────────────────────────────────── */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  /* ── 이벤트 ─────────────────────────────────────────────────── */
+  function bind() {
+    var set = function (attr, key, cast) {
+      qsa('.opt[data-' + attr + ']').forEach(function (b) {
+        b.addEventListener('click', function () { state[key] = cast ? cast(b.getAttribute('data-' + attr)) : b.getAttribute('data-' + attr); if (key === 'houses' && state.houses !== 'one') state.exception = 'none'; if (key === 'purpose' && state.purpose !== 'new' && state.exception === 'none') { /* 유지 */ } render(); });
+      });
+    };
+    set('houses', 'houses'); set('region', 'region'); set('purpose', 'purpose');
+    set('htype', 'htype'); set('hregion', 'hregion'); set('rent', 'rent'); set('live', 'live');
+    if ($('exception')) $('exception').addEventListener('change', function () { state.exception = this.value; render(); });
+    var numBind = function (id, key, lo, hi) {
+      var el = $(id); if (!el) return;
+      el.addEventListener('input', function () {
+        var v = numOr(this.value, state[key]);
+        if (lo !== undefined) v = Math.max(lo, v);
+        if (hi !== undefined) v = Math.min(hi, v);
+        state[key] = v; render();
+      });
+      el.addEventListener('blur', function () { this.value = state[key]; });
+    };
+    numBind('deposit', 'deposit', 0, 1000000); numBind('loan', 'loan', 0, 1000000); numBind('used', 'used', 0, 1000000);
+    numBind('inc2', 'inc2', 0, 1000000); numBind('inc1', 'inc1', 0, 1000000); numBind('inc0', 'inc0', 0, 1000000);
+    numBind('rate', 'rate', 0, 30); numBind('assessed', 'assessed', 0, 1000000); numBind('debt', 'debt', 0, 1000000);
+    if ($('dsrcap')) $('dsrcap').addEventListener('change', function () { state.dsrcap = Number(this.value) === 50 ? 50 : 40; render(); });
+    qsa('.qchip[data-loan]').forEach(function (b) {
+      b.addEventListener('click', function () { state.loan = Number(b.getAttribute('data-loan')); render(); });
+    });
+    if ($('loan80')) $('loan80').addEventListener('click', function () {
+      state.loan = Math.round((state.deposit || 0) * 0.8); render(); toast('희망 전세대출을 보증금의 80%로 맞췄어요');
+    });
+    if ($('reset')) $('reset').addEventListener('click', function () {
+      state = clone(DEFAULT);
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+      render(); toast('예시값으로 되돌렸어요');
+    });
+    if ($('share-btn')) $('share-btn').addEventListener('click', function () {
+      var url = location.origin + location.pathname + '#' + encodeState();
+      if (history.replaceState) history.replaceState(null, '', '#' + encodeState());
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { toast('이 조건 링크를 복사했어요'); }, function () { toast('주소창의 링크를 복사해 주세요'); });
+      } else { toast('주소창의 링크를 복사해 주세요'); }
+    });
+    if ($('print-btn')) $('print-btn').addEventListener('click', function () { window.print(); });
+    if ($('print-btn2')) $('print-btn2').addEventListener('click', function () { window.print(); });
+    if ($('maturity')) $('maturity').addEventListener('input', function () {
+      var v = this.value; if (parseISO(v)) { state.maturity = v; renderMaturity(v); }
+    });
+    if ($('maturity')) $('maturity').addEventListener('change', function () {
+      var v = this.value; if (parseISO(v)) { state.maturity = v; renderMaturity(v); } else { this.value = state.maturity; }
+    });
+    qsa('.qchip[data-mat]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.maturity = b.getAttribute('data-mat');
+        if ($('maturity')) $('maturity').value = state.maturity;
+        renderMaturity(state.maturity);
+      });
+    });
+    window.addEventListener('hashchange', function () { decodeHash(); render(); });
+  }
+
+  function init() {
+    decodeHash();
+    bind();
+    initChecks();
+    if ($('print-date')) $('print-date').textContent = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
+    if ($('maturity')) $('maturity').value = state.maturity;
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  /* 외부 검증용 (읽기 전용) */
+  window.JeonseThreshold = {
+    D: D,
+    ratioFor: ratioFor,
+    restriction: restriction,
+    exceptionOutcome: exceptionOutcome,
+    isAllowed: isAllowed,
+    hfLimit: function (s) { return hfLimit(Object.assign({}, state, s || {})); },
+    dsrIncome: dsrIncome,
+    dsrSummary: dsrSummary,
+    implicitCalc: implicitCalc,
+    dday: dday,
+    todayISO: todayISO,
+    state: function () { return clone(state); },
+    setState: function (s) { Object.keys(s).forEach(function (k) { state[k] = s[k]; }); return render(); },
+    setMaturity: function (iso) { state.maturity = iso; if ($('maturity')) $('maturity').value = iso; renderMaturity(iso); },
+    render: render
+  };
+})();
+
+</script>
+</body>
+</html>

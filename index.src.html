@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전세문턱 — 2027 전세대출 보증비율·비거주 제한·경과조치·DSR 판정기</title>
+<meta name="description" content="2027-01-01 시행 전세대출 규제 판정기. 보유 주택 수·임차 지역·대출 목적 3문항으로 2026 vs 2027 보증비율(1주택 70/80%, 무주택 80/90% 유지), 비거주 1주택자 제한·예외 5가지, HF 상품한도 3가지(1.8억/2억·8/9) 중 최소값, DSR 소득산정(금감원 2026-12-11 시행세칙 개정 예고안)까지 한 화면에 계산. 2026-12-31 경과조치 D-day와 묵시적 갱신 마지막 만기 2027-02-27 판정.">
+<link rel="canonical" href="https://jeonse.pickteller.com/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0A1828">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="전세문턱 JEONSE THRESHOLD">
+<meta property="og:title" content="전세문턱 — 2027 전세대출 문턱, 넘을 수 있나">
+<meta property="og:description" content="1주택 보증비율 80→70%·비거주 1주택 제한·HF 한도·DSR 예고안까지 3문항 판정. 2026-12-31 경과조치 D-day와 묵시적 갱신 마지막 만기 2027-02-27(2-28은 탈락)도 계산.">
+<meta property="og:url" content="https://jeonse.pickteller.com/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://jeonse.pickteller.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전세문턱 — 2027 전세대출 보증비율·경과조치·DSR 판정기">
+<meta name="twitter:description" content="2027-01-01 시행 전세대출 규제. 보증비율·비거주 제한·상품한도·DSR 예고안과 12-31 경과조치를 한 화면에 판정.">
+<meta name="twitter:image" content="https://jeonse.pickteller.com/assets/og.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style id="app-css">__APP_CSS__</style>
+<style id="pf-mate">__PF_MATE_CSS__</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"전세문턱 — 2027 전세대출 보증비율·경과조치·DSR 판정기","url":"https://jeonse.pickteller.com/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"금융위 2026-08-13 대책·행정지도(2027-01-01 시행)와 금감원 2026-12-11 시행세칙 개정 예고안 기준으로 1주택 보증비율 인하·비거주 1주택자 제한과 예외 5가지·HF 상품한도 3가지·DSR 소득산정·2026-12-31 경과조치를 판정하는 무료 계산기."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2027년 1월 1일부터 전세대출 무엇이 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"부부 합산 1주택자는 보증비율이 수도권·규제지역 80%에서 70%로, 그 외 지역 90%에서 80%로 내려갑니다(무주택자는 80%/90% 유지). 수도권·규제지역 아파트를 세 주고 본인·배우자 모두 실거주한 적이 없는 비거주 1주택자는 전세대출 보증 신규 취급과 만기 연장이 원칙적으로 제한되고 예외 5가지가 있습니다. DSR 소득산정은 금감원 2026-12-11 시행세칙 개정 예고안대로 2027-01-25 시행 예정입니다."}},{"@type":"Question","name":"경과조치 마감일과 묵시적 갱신 마지막 만기는 언제인가요?","acceptedAnswer":{"@type":"Answer","text":"2026-12-31까지 임대차계약을 맺고 계약금을 낸 사실을 증명하거나 금융회사 전산에 대출 신청 접수를 마치면 종전 기준을 적용받습니다. 상담만 받은 상태는 해당하지 않습니다. 2026-08-13부터 12-31 사이 만기 도래 건은 종전 규정으로 연장 심사하고, 증액분은 새 기준입니다. 묵시적 갱신은 새 계약 시작일의 2개월 전을 갱신계약 체결일로 보므로 2027-02-27 만기가 마지막이고 2027-02-28 만기는 탈락합니다."}},{"@type":"Question","name":"비거주 1주택자 제한의 예외 5가지는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"① 법적 의무에 따른 실거주 예정(신규·연장 가능) ② 임대차계약 승계 조건으로 매수(승계 계약 종료일까지 연장) ③ 임대인의 보증금 미반환(연장) ④ 퇴거 일정 조정(단기 연장, 예: 6개월 내) ⑤ 금융회사 여신심사위원회가 비거주 사유의 불가피성을 인정(신규·연장 가능). 신규까지 열리는 것은 ①과 ⑤ 둘뿐입니다."}},{"@type":"Question","name":"보증비율이 내려가면 전세대출 한도도 줄어드나요?","acceptedAnswer":{"@type":"Answer","text":"보증비율은 보증기관이 은행에 대신 갚아주는 비율로 한도 산식의 계수가 아닙니다. HF 일반전세자금보증 한도는 ① 보증과목별(무주택 4억, 1주택 수도권·규제 1.8억·그 외 2억) ② 소요자금별(임차보증금×80%−기이용) ③ 상환능력별(연간 인정소득−부채상환 예상액+우대) 중 가장 작은 값이고, 수도권·규제지역은 산출 결과의 8/9만 인정합니다. 다만 보증비율이 내려가면 은행 자기 부담이 커져 심사가 보수적으로 운영될 수 있습니다."}},{"@type":"Question","name":"DSR 소득산정 예고안은 확정인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 금융감독원이 2026-12-11 은행업감독업무시행세칙 개정 사전예고안을 올렸고 12-31까지 의견을 받습니다. 시행일은 2027-01-25 예정이며, 2027-01-24까지 은행 전산 접수·주택 매매계약금 납부 등이면 종전 기준을 적용합니다. 상승률 20% 초과면 2년 평균, 30% 초과면 2년·3년 평균 중 작은 값을 씁니다."}},{"@type":"Question","name":"전세대출에도 DSR이 적용되나요?","acceptedAnswer":{"@type":"Answer","text":"전세대출은 DSR에 원금을 빼고 이자만 반영합니다. 1주택자가 수도권·규제지역에서 받는 전세대출은 DSR 산입 대상이고, 지방·비규제는 미산입입니다. 갱신으로 만기만 연장하면 DSR을 적용하지 않습니다. DSR 상한은 은행권 40%, 2금융권 50%입니다."}}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#scan">계산기로 바로 가기</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="전세문턱 홈">
+      <span class="mark" aria-hidden="true"><!--PF_BRAND_MARK--></span>
+      <span class="brand-txt"><b>전세문턱</b><i>JEONSE THRESHOLD</i></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#scan">판정 계산기</a>
+      <a href="#deadline">경과조치 D-day</a>
+      <a href="#changed">2026 vs 2027</a>
+      <a href="#prepare">준비물</a>
+      <a href="#sources">출처</a>
+    </nav>
+    <a class="btn primary sm" href="#scan">내 전세 점검</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── 히어로 ─────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow">2027 전세대출 규제 · 2026-12-31 경과조치 마감</p>
+        <h1>전세대출,<br>2027년 <em>문턱</em>을 넘을 수 있나</h1>
+        <p class="lede">보유 주택 수·전세 집 지역·대출 목적 <b>3문항</b>만 고르면 ① 2026 vs 2027 <b>보증비율·보증액·은행 몫</b> ② <b>비거주 1주택자 제한과 예외 5가지</b> ③ <b>상품 한도 3가지 중 최소값</b> ④ <b>DSR 소득산정</b>까지 네 장으로 판정해요. <b>2026-12-31 경과조치 D-day</b>와 <b>묵시적 갱신 마지막 만기 2027-02-27</b>도 계산해 드려요.</p>
+        <div class="statusline">
+          <span class="st warn" id="hero-dday">2026-12-31 마감 D-11</span>
+          <span class="st info">2027-01-01 시행 · 1주택 70% / 80%</span>
+          <span class="st info">DSR 소득산정 = 금감원 2026-12-11 시행세칙 개정 예고안 (2027-01-25 예정)</span>
+          <span class="st info">금융 자문 아님 · 심사 승인 보장 없음</span>
+        </div>
+        <ul class="chips">
+          <li>1주택 80% → 70% · 90% → 80%</li>
+          <li>무주택 80% / 90% 유지</li>
+          <li>비거주 1주택 제한 · 예외 5</li>
+          <li>HF 한도 1.8억 / 2억 · 8/9</li>
+          <li>묵시적 갱신 마지막 만기 2027-02-27</li>
+          <li>입력값 서버 전송 0</li>
+        </ul>
+        <p class="hero-note">금융위 2026-08-13 「부동산 시장 안정을 위한 금융 종합대책」·행정지도, 은행연합회 실무 Q&amp;A 보도(2026-11-30 배포·12-03 보도), 금감원 2026-12-11 시행세칙 개정 예고안을 2026-12-20에 재확인했어요. 실제 보증·대출 가능 여부와 한도는 은행·보증기관 심사로 정해져요.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#scan">내 전세문턱 판정하기</a>
+          <a class="btn ghost" href="#deadline">경과조치 D-day부터 보기</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 440 392" role="presentation">
+          <defs>
+            <linearGradient id="jbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173A57"/><stop offset=".6" stop-color="#0C2136"/><stop offset="1" stop-color="#06121E"/></linearGradient>
+            <radialGradient id="jbloom" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3FD3A4" stop-opacity=".30"/><stop offset="1" stop-color="#3FD3A4" stop-opacity="0"/></radialGradient>
+            <radialGradient id="jcoral" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E66E56" stop-opacity=".32"/><stop offset="1" stop-color="#E66E56" stop-opacity="0"/></radialGradient>
+            <linearGradient id="jg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8FEBD0"/><stop offset="1" stop-color="#17957A"/></linearGradient>
+            <linearGradient id="jb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F0A28F"/><stop offset="1" stop-color="#D9573B"/></linearGradient>
+            <linearGradient id="jdoor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E4C6A"/><stop offset="1" stop-color="#0A1C2C"/></linearGradient>
+          </defs>
+          <rect x="1" y="1" width="438" height="390" rx="26" fill="url(#jbg)"/>
+          <rect x="1.5" y="1.5" width="437" height="389" rx="25.5" fill="none" stroke="#3FD3A4" stroke-opacity=".26"/>
+          <ellipse cx="338" cy="46" rx="200" ry="100" fill="url(#jbloom)"/>
+          <ellipse cx="60" cy="360" rx="170" ry="90" fill="url(#jcoral)"/>
+          <rect class="hero-sweep" x="48" y="1" width="344" height="1.8" rx=".9" fill="#B8F5E0" opacity=".8"/>
+
+          <text x="26" y="34" fill="#8FB8C7" font-size="10.5" font-weight="700" letter-spacing=".14em">JEONSE THRESHOLD · 2027</text>
+          <text x="26" y="62" fill="#FFFFFF" font-size="21" font-weight="780" letter-spacing="-.025em">2027년 전세대출 문턱</text>
+          <text x="26" y="82" fill="#8FB8C7" font-size="10.6" font-weight="560">예시 · 1주택(수도권·규제 아파트) · 전세대출 2억 4,000만</text>
+
+          <!-- 2026 -->
+          <rect x="26" y="96" width="388" height="66" rx="14" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.12)"/>
+          <text x="40" y="120" fill="#B9CCDE" font-size="11.5" font-weight="760">2026</text>
+          <text x="400" y="120" fill="#DCE6F5" font-size="12.2" font-weight="760" text-anchor="end">보증기관 80%</text>
+          <rect x="40" y="130" width="360" height="15" rx="7.5" fill="#22384A"/>
+          <rect x="40" y="130" width="288" height="15" rx="7.5" fill="#7C9C93"/>
+          <rect x="330" y="130" width="70" height="15" rx="7.5" fill="#C08578"/>
+          <text x="40" y="157" fill="#9FC5D3" font-size="9.8">보증액 1억 9,200만 · 은행 몫 4,800만</text>
+
+          <!-- 2027 -->
+          <rect x="26" y="170" width="388" height="66" rx="14" fill="rgba(63,211,164,.08)" stroke="rgba(63,211,164,.42)"/>
+          <text x="40" y="194" fill="#9FF3D8" font-size="11.5" font-weight="800">2027</text>
+          <text x="400" y="194" fill="#9FF3D8" font-size="12.2" font-weight="800" text-anchor="end">보증기관 70% · 은행 몫 ↑</text>
+          <rect x="40" y="204" width="360" height="15" rx="7.5" fill="#22384A"/>
+          <rect x="40" y="204" width="252" height="15" rx="7.5" fill="url(#jg)"/>
+          <rect x="294" y="204" width="106" height="15" rx="7.5" fill="url(#jb)"/>
+          <text x="40" y="231" fill="#B9D8CF" font-size="9.8">보증액 1억 6,800만 · 은행 몫 7,200만</text>
+
+          <!-- 문턱 + 열쇠 + 방패 -->
+          <rect x="26" y="246" width="388" height="132" rx="14" fill="rgba(255,255,255,.035)" stroke="rgba(125,227,192,.16)"/>
+          <!-- 문(아치)과 문턱 -->
+          <path d="M52 350 V300 a30 30 0 0 1 60 0 V350 Z" fill="url(#jdoor)" stroke="#3FD3A4" stroke-opacity=".65" stroke-width="2"/>
+          <path d="M62 350 V302 a20 20 0 0 1 40 0 V350" fill="none" stroke="#8FEBD0" stroke-opacity=".35" stroke-width="1.4"/>
+          <rect x="42" y="350" width="80" height="6" rx="3" fill="#8FEBD0" fill-opacity=".28"/>
+          <rect x="36" y="356" width="92" height="5" rx="2.5" fill="#3FD3A4" fill-opacity=".45"/>
+          <!-- 열쇠 구멍 -->
+          <g class="hero-key">
+            <circle cx="82" cy="314" r="6.4" fill="#D6FBEF"/>
+            <path d="M82 319 v12" stroke="#D6FBEF" stroke-width="4" stroke-linecap="round"/>
+            <path d="M82 327 h5 M82 330 h4" stroke="#D6FBEF" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <!-- D-11 -->
+          <text x="152" y="286" fill="#FFB7A6" font-size="11" font-weight="760" letter-spacing=".06em">경과조치 마감 2026.12.31</text>
+          <text x="152" y="322" fill="#FFD3C8" font-size="34" font-weight="820" letter-spacing="-.04em">D-11</text>
+          <text x="152" y="344" fill="#C7D8E8" font-size="10.4" font-weight="600">묵시적 갱신 마지막 만기</text>
+          <text x="152" y="362" fill="#9FF3D8" font-size="13.5" font-weight="800">2027.02.27 <tspan fill="#8FA6B8" font-size="10" font-weight="600">(2-28은 탈락)</tspan></text>
+          <!-- 방패 -->
+          <path d="M368 282 l26 8.5 v17.5 c0 14.5-10 25.5-26 30.5 -16-5-26-16-26-30.5 v-17.5 Z" fill="rgba(63,211,164,.12)" stroke="#3FD3A4" stroke-width="1.8"/>
+          <path d="M357 314 l8 8 l16-17" fill="none" stroke="#9FF3D8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="368" y="372" fill="#8FB8C7" font-size="9.2" font-weight="600" text-anchor="middle">DSR 예고안 2027.01.25</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 딸깍이 + 쉬운 말 사전 ─────────────── -->
+  <!--PF_MATE-->
+
+  <!-- ── 판정 워크스페이스 ─────────────────── -->
+  <section class="sec" id="scan">
+    <div class="print-only print-head">
+      <b>전세문턱 — 2027 전세대출 한도·경과조치·DSR 요약</b>
+      <span>인쇄일 <span id="print-date"></span> · 2027-01-01 시행(금융위 2026-08-13 대책·행정지도) · 경과조치 마감 2026-12-31 · DSR 소득산정 = 금감원 2026-12-11 시행세칙 개정 예고안(2027-01-25 예정) · 금융 자문 아님 · 실제 한도·승인은 은행·보증기관 심사</span>
+    </div>
+    <div class="sec-head">
+      <p class="kicker">3문항 판정 · 딸깍 3번</p>
+      <h2>세 가지만 고르면, 2027년 내 전세대출 문턱이 보입니다</h2>
+      <p class="sub"><b>보유 주택 수 · 전세로 들어갈 집 지역 · 대출 목적</b>을 고르세요. 1주택이면 상세 4개가 열리고, 결과 카드 4장이 바로 옆에서 실시간으로 바뀌어요. 금액·소득은 기본 예시값이 있어서 <b>그냥 두고 봐도 됩니다</b>.</p>
+    </div>
+
+    <div class="work">
+      <!-- 입력 -->
+      <form class="panel form-panel" id="form" novalidate onsubmit="return false">
+        <div class="step">
+          <div class="step-head"><span class="step-n">1</span><h3>보유 주택 수 (부부 합산)</h3><span>지분 포함</span></div>
+          <div class="opt-grid three" role="radiogroup" aria-label="보유 주택 수">
+            <button type="button" class="opt slim center" data-houses="none" role="radio" aria-checked="false"><span class="opt-t">무주택</span></button>
+            <button type="button" class="opt slim center is-on" data-houses="one" role="radio" aria-checked="true"><span class="opt-t">1주택</span></button>
+            <button type="button" class="opt slim center" data-houses="many" role="radio" aria-checked="false"><span class="opt-t">2주택 이상</span></button>
+          </div>
+          <p class="hint">본인·배우자(예정자 포함) 명의를 합산해요. <b>지분으로 가진 집도 1주택</b>, 분양권·입주권은 제외예요. 매도계약 주택·20㎡ 이하·상속·인구감소지역 주택 등은 보증기관 내규상 예외.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-n">2</span><h3>전세로 들어갈 집(임차 주택) 지역</h3><span>임차 주택 기준</span></div>
+          <div class="opt-grid two" role="radiogroup" aria-label="전세로 들어갈 집 지역">
+            <button type="button" class="opt is-on" data-region="metro" role="radio" aria-checked="true">
+              <span class="opt-t">수도권·규제지역</span>
+              <span class="opt-d">규제지역은 2026-12 기준 <b>서울 25개 구 전역 + 경기 15개 지역</b></span>
+            </button>
+            <button type="button" class="opt" data-region="other" role="radio" aria-checked="false">
+              <span class="opt-t">그 외 지역</span>
+              <span class="opt-d">비수도권·비규제지역</span>
+            </button>
+          </div>
+          <p class="hint">보증비율과 HF <b>8/9 인정</b>은 보유 주택이 아니라 <b>전세로 들어갈 집 소재지</b> 기준이에요. 계약 전에 국토교통부 공고로 규제지역 지정 여부를 확인하세요.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-n">3</span><h3>대출 목적</h3><span>신규 / 만기 연장</span></div>
+          <div class="opt-grid three" role="radiogroup" aria-label="대출 목적">
+            <button type="button" class="opt slim center is-on" data-purpose="new" role="radio" aria-checked="true"><span class="opt-t">신규</span></button>
+            <button type="button" class="opt slim center" data-purpose="extend" role="radio" aria-checked="false"><span class="opt-t">만기 연장</span></button>
+            <button type="button" class="opt slim center" data-purpose="implicit" role="radio" aria-checked="false"><span class="opt-t">묵시적 갱신</span></button>
+          </div>
+          <p class="hint"><b>묵시적 갱신</b>은 계약서 없이 자동으로 연장되는 경우. 은행은 <b>새 계약 시작일의 2개월 전</b>을 갱신계약 체결일로 봐요(마지막 만기 2027-02-27).</p>
+        </div>
+
+        <div class="step" id="step-owner">
+          <div class="step-head"><span class="step-n">4</span><h3>보유 주택 상세 (1주택)</h3><span>비거주 3요건 판정</span></div>
+          <div class="field">
+            <span class="lbl">보유 주택 유형</span>
+            <div class="opt-grid two" role="radiogroup" aria-label="보유 주택 유형">
+              <button type="button" class="opt slim center is-on" data-htype="apt" role="radio" aria-checked="true"><span class="opt-t">아파트</span></button>
+              <button type="button" class="opt slim center" data-htype="other" role="radio" aria-checked="false"><span class="opt-t">아파트 외</span></button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl">보유 주택 소재지</span>
+            <div class="opt-grid two" role="radiogroup" aria-label="보유 주택 소재지">
+              <button type="button" class="opt slim center is-on" data-hregion="metro" role="radio" aria-checked="true"><span class="opt-t">수도권·규제지역</span></button>
+              <button type="button" class="opt slim center" data-hregion="other" role="radio" aria-checked="false"><span class="opt-t">그 외 지역</span></button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl">보유 주택 임대 여부</span>
+            <div class="opt-grid three" role="radiogroup" aria-label="보유 주택 임대 여부">
+              <button type="button" class="opt slim center is-on" data-rent="other" role="radio" aria-checked="true"><span class="opt-t">타인에게 임대</span></button>
+              <button type="button" class="opt slim center" data-rent="family" role="radio" aria-checked="false"><span class="opt-t">직계존비속 임대</span></button>
+              <button type="button" class="opt slim center" data-rent="vacant" role="radio" aria-checked="false"><span class="opt-t">공실·직접 거주</span></button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl">실거주 이력 (본인·배우자)</span>
+            <div class="opt-grid two" role="radiogroup" aria-label="실거주 이력">
+              <button type="button" class="opt slim center is-on" data-live="never" role="radio" aria-checked="true"><span class="opt-t">둘 다 없음</span></button>
+              <button type="button" class="opt slim center" data-live="ever" role="radio" aria-checked="false"><span class="opt-t">한 명이라도 있음</span></button>
+            </div>
+          </div>
+          <label class="field" id="exc-field">
+            <span class="lbl">해당하는 예외 사유 (제한 대상일 때)</span>
+            <select id="exception" aria-label="예외 사유">
+              <option value="none">예외 없음</option>
+              <option value="legal">① 법적 의무에 따른 실거주 예정 (토허구역 등)</option>
+              <option value="inherit">② 임대차계약 승계 조건으로 매수</option>
+              <option value="deposit">③ 임대인의 보증금 미반환</option>
+              <option value="move">④ 퇴거 일정 조정 (단기)</option>
+              <option value="committee">⑤ 여신심사위원회 불가피성 인정</option>
+            </select>
+          </label>
+          <p class="hint">세 요건 <b>①수도권·규제지역 아파트 1채 ②타인에게 임대 ③부부 모두 실거주 이력 없음</b>을 <b>모두</b> 채워야 제한 대상이에요. 직계존비속 임대·거주 이력이 하나라도 있으면 해당 없음.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-n">5</span><h3>전세보증금·대출 금액</h3><span>만원 단위</span></div>
+          <div class="field-grid three">
+            <label class="field"><span class="lbl">전세보증금</span><input id="deposit" type="number" min="0" step="100" inputmode="numeric" value="30000" aria-label="전세보증금(만원)"></label>
+            <label class="field"><span class="lbl">희망 전세대출</span><input id="loan" type="number" min="0" step="100" inputmode="numeric" value="24000" aria-label="희망 전세대출(만원)"></label>
+            <label class="field"><span class="lbl">기이용 보증잔액</span><input id="used" type="number" min="0" step="100" inputmode="numeric" value="0" aria-label="기이용 보증잔액(만원)"></label>
+          </div>
+          <div class="qchips" aria-label="대출금 빠른 선택">
+            <button type="button" class="qchip" id="loan80">대출 = 보증금 × 80%</button>
+            <button type="button" class="qchip" data-loan="10000">1억</button>
+            <button type="button" class="qchip" data-loan="20000">2억</button>
+            <button type="button" class="qchip" data-loan="24000">2.4억</button>
+            <button type="button" class="qchip" data-loan="30000">3억</button>
+          </div>
+          <p class="hint">금액은 <b>만원</b> 단위예요(3억 = 30000). 카드 ①은 이 대출금에 보증비율을 곱해 보증액·은행 몫을 비교해요.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-n">6</span><h3>소득 (DSR 예고안 · HF 상환능력)</h3><span>만원 단위 · 기본값 있음</span></div>
+          <div class="field-grid three">
+            <label class="field"><span class="lbl">최근 1년 소득</span><input id="inc0" type="number" min="0" step="100" inputmode="numeric" value="6600" aria-label="최근 1년 소득(만원)"></label>
+            <label class="field"><span class="lbl">직전 연도 소득</span><input id="inc1" type="number" min="0" step="100" inputmode="numeric" value="5000" aria-label="직전 연도 소득(만원)"></label>
+            <label class="field"><span class="lbl">전전 연도 소득</span><input id="inc2" type="number" min="0" step="100" inputmode="numeric" value="5000" aria-label="전전 연도 소득(만원)"></label>
+          </div>
+          <div class="field-grid three" style="margin-top:10px">
+            <label class="field"><span class="lbl">대출 금리 (연 %)</span><input id="rate" type="number" min="0" max="30" step="0.1" inputmode="decimal" value="4.5" aria-label="대출 금리(연 %)"></label>
+            <label class="field"><span class="lbl">DSR 상한</span>
+              <select id="dsrcap" aria-label="DSR 상한">
+                <option value="40">은행권 40%</option>
+                <option value="50">2금융권 50%</option>
+              </select>
+            </label>
+            <label class="field"><span class="lbl">연간 인정소득 (HF)</span><input id="assessed" type="number" min="0" step="100" inputmode="numeric" value="22500" aria-label="HF 연간 인정소득(만원)"></label>
+          </div>
+          <div class="field" style="margin-top:10px">
+            <label class="field" style="margin-top:0"><span class="lbl">다른 대출 연간 원리금 (만원)</span><input id="debt" type="number" min="0" step="100" inputmode="numeric" value="0" aria-label="다른 대출 연간 원리금(만원)"></label>
+          </div>
+          <p class="hint">DSR 인정 소득은 <b>금감원 2026-12-11 시행세칙 개정 예고안</b> 기준이에요. 연간 인정소득(HF)은 상환능력별 한도용 예시값(기본 <b>2억 2,500만</b>)이고, 실제는 보증기관이 자체 기준으로 산정해요.</p>
+        </div>
+
+        <div class="actions no-print">
+          <button class="btn ghost sm" type="button" id="reset">예시값으로 되돌리기</button>
+          <button class="btn ghost sm" type="button" id="share-btn">이 조건 링크 복사</button>
+          <button class="btn ghost sm" type="button" id="print-btn">A4로 인쇄</button>
+        </div>
+      </form>
+
+      <!-- 결과 -->
+      <aside class="result" id="result" aria-live="polite" aria-label="판정 결과">
+        <div class="verdict" id="verdict">
+          <p class="vk" id="v-kicker">2027 전세문턱 판정 <i>2027-01-01 시행 · DSR 예고안</i></p>
+          <p class="vmain" id="v-main">—</p>
+          <p class="vsub" id="v-sub"></p>
+          <p class="vsub" id="v-alt" style="margin-top:4px"></p>
+          <div class="vchips" id="v-chips"></div>
+          <p class="vsub" style="margin-top:10px;font-size:11.6px;color:#93A6C0">금융 자문이 아니에요 · 2027-01-01 시행(금융위 2026-08-13 대책·행정지도) · DSR은 금감원 2026-12-11 시행세칙 개정 예고안(2027-01-25 예정) · 실제 승인·한도는 은행·보증기관 심사</p>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi hi"><span class="k">2027 보증비율</span><b class="v" id="k-ratio">—</b><span class="s" id="k-ratio-s"></span></div>
+          <div class="kpi"><span class="k">보증액 (2027)</span><b class="v" id="k-guar">—</b><span class="s" id="k-guar-s"></span></div>
+          <div class="kpi warn"><span class="k">은행 몫 (2027)</span><b class="v" id="k-bank">—</b><span class="s" id="k-bank-s"></span></div>
+          <div class="kpi gr" style="background:linear-gradient(180deg,#F7FAF9,#EEF3F2);border-color:rgba(17,32,46,.14)"><span class="k">HF 보증한도</span><b class="v" id="k-limit">—</b><span class="s" id="k-limit-s"></span></div>
+        </div>
+
+        <div class="panel">
+          <div class="pt"><span class="pn">1</span>2026 vs 2027 보증비율 <span class="sub">같은 대출금, 보증액·은행 몫 비교</span></div>
+          <div id="ratio-rows"></div>
+          <div class="ratio-warn" id="ratio-warn" hidden></div>
+          <p class="ratio-diff" id="ratio-diff"></p>
+          <p class="ratio-foot">보증비율 = 보증기관(HF·HUG·SGI)이 은행에 대신 갚아주는 비율. <b>보증비율은 한도 계수가 아니에요</b> — 한도는 카드 ③의 3가지 중 최소값. 세부 적용 기준일(신청·승인·실행)은 은행·보증기관에 확인하세요.</p>
+        </div>
+
+        <div class="panel">
+          <div class="pt"><span class="pn">2</span>비거주 1주택자 제한·예외 5가지 <span class="sub">2027-01-01 시행</span></div>
+          <div class="rest-badge" id="rest-badge"></div>
+          <div id="req-list"></div>
+          <div class="exc-out" id="exc-out" hidden></div>
+          <div class="tablewrap"><table class="exc-table" id="exc-table"></table></div>
+          <p class="exc-note" id="exc-note" hidden></p>
+        </div>
+
+        <div class="panel">
+          <div class="pt"><span class="pn">3</span>상품 한도 — 3가지 중 최소값 <span class="sub">HF 일반전세자금보증 기준</span></div>
+          <div class="lim-list" id="lim-list"></div>
+          <p class="lim-89" id="lim-89"></p>
+          <p class="lim-loan" id="lim-loan"></p>
+          <p class="lim-note" id="lim-note"></p>
+        </div>
+
+        <div class="panel">
+          <div class="pt"><span class="pn">4</span>DSR 소득산정 <span class="est">금감원 2026-12-11 시행세칙 개정 예고안</span></div>
+          <div class="dsr-badge">예고안 · 2027-01-25 시행 예정 · 의견수렴 ~2026-12-31</div>
+          <div class="dsr-grid" id="dsr-grid"></div>
+          <div id="dsr-bar"></div>
+          <p class="dsr-cmp" id="dsr-cmp"></p>
+          <p class="dsr-note" id="dsr-note"></p>
+        </div>
+
+        <p class="result-note"><b>이 계산은 금융 자문이 아니에요.</b> 보증·대출 가능 여부와 한도는 은행·보증기관(HF·HUG·SGI) 심사로 정해져요. 보증기관 내규 공고문 원문은 확인하지 못했고, 세부 적용 기준일(신청·승인·실행)은 은행에 확인하세요. 규제지역 40곳은 모두 수도권(2026-12 기준)이에요.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ── 경과조치 D-day ─────────────────────── -->
+  <section class="sec" id="deadline">
+    <div class="sec-head">
+      <p class="kicker">2026-12-31 마감 · 경과조치 판정기</p>
+      <h2>12월 31일 전에 무엇을 해 두면 <em>종전 기준</em>인가</h2>
+      <p class="sub">금융위 행정지도와 은행연합회 실무 Q&amp;A(2026-11-30 배포, 보도 기준)를 날짜로 판정해요. 시행일은 <b>2027-01-01</b>, 경과조치 마감은 <b>2026-12-31</b>이에요. 만기일을 넣으면 <b>묵시적 갱신</b>도 바로 판정해 드려요.</p>
+    </div>
+
+    <div class="dday-band">
+      <div class="dday-num" id="dl-days">D-11</div>
+      <div class="dday-txt"><b id="dl-days-label">2026-12-31 경과조치 마감까지</b><span>2027-01-01부터 1주택 보증비율 인하(70/80%) · 비거주 1주택자 신규·만기연장 원칙 금지 · DSR 소득산정은 예고안 2027-01-25 예정</span></div>
+      <div class="dday-meta">오늘 <b id="dl-today">2026-12-20</b> 기준 · 입력값은 이 기기에서만 계산</div>
+    </div>
+
+    <div class="panel mat-card">
+      <div class="mat-head"><h3>묵시적 갱신 판정기 — 내 전세 계약 만기일</h3><span class="mlast">마지막 만기 2027-02-27 (2-28은 탈락)</span></div>
+      <div class="mat-fields">
+        <label class="field"><span class="lbl">전세 계약 만기일</span><input id="maturity" type="date" value="2027-02-15" min="2026-01-01" max="2030-12-31" aria-label="전세 계약 만기일"></label>
+        <div class="field"><span class="lbl">자주 쓰는 날짜</span>
+          <div class="qchips mat-chips" aria-label="자주 쓰는 만기일">
+            <button type="button" class="qchip" data-mat="2026-12-31">2026-12-31</button>
+            <button type="button" class="qchip" data-mat="2027-01-31">2027-01-31</button>
+            <button type="button" class="qchip" data-mat="2027-02-15">2027-02-15</button>
+            <button type="button" class="qchip" data-mat="2027-02-27">2027-02-27</button>
+            <button type="button" class="qchip" data-mat="2027-02-28">2027-02-28</button>
+          </div>
+        </div>
+      </div>
+      <div id="mat-out"></div>
+      <div class="mat-verdict" id="mat-verdict"></div>
+    </div>
+
+    <div class="deadline-grid">
+      <div class="dl-card"><span class="dl-n">ㄱ</span><h3>신규 — 계약금 납부 증명</h3><p>2026-12-31까지 임대차계약을 맺고 <b>계약금을 냈다는 사실</b>을 증명하면 종전 기준. 계약서·이체 내역을 챙기세요.</p><span class="dlwhen">12-31까지 · 신규</span></div>
+      <div class="dl-card"><span class="dl-n">ㄴ</span><h3>신규 — 은행 전산 접수 완료</h3><p>12-31까지 <b>금융회사 전산에 대출 신청 접수</b>를 마친 경우. <b>상담만 받은 상태는 해당 없어요.</b></p><span class="dlwhen">12-31까지 · 신규</span></div>
+      <div class="dl-card"><span class="dl-n">ㄷ</span><h3>만기 연장 — 8/13~12/31 만기 도래</h3><p>2026-08-13부터 12-31 사이에 만기가 오면 종전 규정으로 연장 심사. <b>대출을 늘리면 증액분은 새 기준.</b></p><span class="dlwhen">만기 도래 건</span></div>
+      <div class="dl-card"><span class="dl-n">ㄹ</span><h3>갱신계약서 12-31까지 증빙</h3><p>12-31까지 갱신계약을 맺고 <b>계약서로 증빙</b>하면 기존 전세 만기가 2027년이어도 종전 규정(은행연합회 Q&amp;A, 보도).</p><span class="dlwhen">12-31까지 · 증빙</span></div>
+      <div class="dl-card"><span class="dl-n">ㅁ</span><h3>보증기관 보증 신청·계약</h3><p>보증기관에 12-31까지 <b>보증을 신청·계약 체결</b>하면 종전 비율(보도). 기관별 공고·접수 기준일을 확인하세요.</p><span class="dlwhen">12-31까지 · 보도</span></div>
+    </div>
+    <p class="dl-note"><b>세부 적용 기준일(신청·승인·실행)은 은행·보증기관마다 다를 수 있어요.</b> 묵시적 갱신은 별도 계약서가 없어 어떤 자료로 확인할지가 실무 쟁점(보도)이라, 가능하면 12-31 전에 <b>갱신계약서를 쓰는 편이 확실</b>해요. 최종 판단·승인은 은행과 보증기관 몫이에요.</p>
+  </section>
+
+  <!-- ── 2026 vs 2027 한눈에 ─────────────── -->
+  <section class="sec" id="changed">
+    <div class="sec-head">
+      <p class="kicker">한눈에 비교 · 확인일 2026-12-20</p>
+      <h2>2026년과 2027년, 무엇이 얼마나 달라지나</h2>
+      <p class="sub">보증비율·비거주 제한은 <b>2027-01-01 시행</b>(금융위 2026-08-13 대책·행정지도)이고, DSR 소득산정은 <b>금감원 2026-12-11 시행세칙 개정 예고안</b>(2027-01-25 예정)이에요.</p>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp-table">
+        <caption>구분별 2026년 현행 vs 2027년 변경 · 무주택 유지, 1주택 인하, 다주택 기존 제한 유지</caption>
+        <thead><tr><th>구분</th><th>2026 (현행)</th><th>2027-01-01부터</th></tr></thead>
+        <tbody>
+          <tr><th>무주택자 보증비율</th><td class="old">수도권·규제 80% · 그 외 90%</td><td class="new">수도권·규제 80% · 그 외 90% <span class="tag">현행 유지</span></td></tr>
+          <tr><th>1주택자 보증비율 <small>(부부 합산)</small></th><td class="old">수도권·규제 80% · 그 외 90%</td><td class="new"><b>수도권·규제 70% · 그 외 80%</b> <span class="tag warn">10%p 인하</span></td></tr>
+          <tr><th>비거주 1주택자</th><td class="old">제한 없음</td><td class="new warn"><b>신규·만기연장 원칙 금지</b> · 예외 5가지(신규는 ①·⑤만) <span class="tag warn">신규 시행</span></td></tr>
+          <tr><th>다주택자</th><td class="old">보증 제한 대상</td><td class="new">보증 제한 대상 유지</td></tr>
+          <tr><th>HF 1주택 보증과목별 한도</th><td class="old">수도권·규제 1.8억 · 그 외 2억 (8/9 → 1.6억 · 약 1.78억)</td><td class="new">한도 산식 변경 없음 <span class="tag">유지</span></td></tr>
+          <tr><th>1주택 수도권·규제 대출 한도</th><td class="old">2억 (2025-09-08~ 전 기관 공통)</td><td class="new">2억 유지 · HUG 1주택 2억</td></tr>
+          <tr><th>DSR 소득산정</th><td class="old">근로소득은 얼마나 올라도 최근 1년 소득</td><td class="new">20% 초과 → 2년 평균 · 30% 초과 → 2·3년 평균 중 작은 값 · 2027-01-25 예정 <span class="tag warn">예고안</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-foot">보증비율은 보증기관이 은행에 대신 갚아주는 비율이고, 한도 산식의 계수가 아니에요. HF 일반전세자금보증 기준이며 HUG·SGI·버팀목·특례 상품은 달라요. DSR 소득산정은 확정 전 예고안이에요.</p>
+  </section>
+
+  <!-- ── 준비물 체크리스트 ─────────────────── -->
+  <section class="sec" id="prepare">
+    <div class="sec-head">
+      <p class="kicker">준비물 · A4 인쇄</p>
+      <h2>은행 가기 전에 챙길 것 10가지</h2>
+      <p class="sub">체크한 내용은 <b>이 브라우저에만</b> 저장돼요. ‘A4로 인쇄’를 누르면 지금 내 판정 결과·경과조치 요약이 한 장으로 뽑혀요.</p>
+    </div>
+    <div class="prep-grid">
+      <div class="pcard">
+        <h3>내 전세대출 준비물 체크리스트</h3>
+        <p class="psub">2027-01-01 시행 전후 모두에 쓰이는 서류예요. 해당하는 것만 체크하세요.</p>
+        <div class="checklist" id="checklist">
+          <label class="cl-item"><input type="checkbox" id="cl1"><span><b>주민등록등본·초본</b> — 본인·배우자 실거주 이력 확인(한 번이라도 살았으면 제한 대상 아님)</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl2"><span><b>부동산 등기사항전부증명서</b> — 보유 주택 지분·매도계약·상속 등 예외 확인</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl3"><span><b>임대차계약서(갱신 전·후)와 계약금 납부 영수증·이체 내역</b> — 12-31 경과조치 증빙</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl4"><span><b>확정일자부·전입세대 열람</b> — 선순위 보증금 확인</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl5"><span><b>갱신계약서(12-31까지)</b> 또는 묵시적 갱신 자료(통장 입금·관리비 고지서·전입신고)</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl6"><span><b>은행 전산 접수 확인(12-31까지)</b> — 상담만 받은 상태는 경과조치 해당 없음</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl7"><span><b>최근 3년 소득 자료</b> — 원천징수영수증·소득금액증명원(DSR 소득산정 예고안 대비)</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl8"><span><b>기존 전세대출 약정서·보증서</b> — 기이용 보증잔액·만기 확인</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl9"><span><b>여신심사위원회 예외 사유 증빙</b> — 법적 실거주 의무·임대차계승·보증금 미반환 등</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl10"><span><b>보증기관(HF·HUG·SGI) 보증 신청 일정·보증료</b> 확인 — 세부 기준일은 은행·기관에 문의</span></label>
+        </div>
+        <div class="cl-top">
+          <div class="cl-bar" aria-hidden="true"><i id="cl-bar-i"></i></div>
+          <span class="cl-count" id="cl-count">0 / 10 완료</span>
+          <button type="button" class="cl-reset" id="cl-reset">체크 비우기</button>
+        </div>
+      </div>
+      <div class="pcard">
+        <h3>내 조건 확인 순서</h3>
+        <p class="psub">복잡할 땐 이 순서대로만 보세요.</p>
+        <ul class="plist">
+          <li><b>① 보유 주택 수부터</b> — 무주택·1주택·다주택(부부 합산)을 먼저 정해요. 지분도 1주택이에요.</li>
+          <li><b>② 비거주 3요건</b> — 수도권·규제지역 아파트, 타인 임대, 부부 모두 실거주 이력 없음. 하나라도 빠지면 해당 없음이에요.</li>
+          <li><b>③ 날짜</b> — 12-31까지 계약금 납부·전산 접수·갱신계약서가 있으면 종전 기준이에요. 묵시적 갱신은 만기 <b>2027-02-27</b>까지.</li>
+          <li><b>④ 한도</b> — HF 한도 3가지(보증과목별·소요자금별·상환능력별) 중 최소값에 수도권·규제는 8/9. 보증비율은 한도 계수가 아니에요.</li>
+          <li><b>⑤ 소득</b> — 2027-01-25 예고안 시행 후에는 소득이 20%·30% 넘게 오르면 평균으로 봐요. 1-24까지 접수면 종전 기준.</li>
+          <li><b>⑥ 최종 확인은 은행·보증기관</b> — 세부 적용 기준일과 예외 인정은 은행 심사로 정해져요.</li>
+        </ul>
+        <div class="actions">
+          <button class="btn ghost sm" type="button" id="print-btn2">A4로 인쇄·PDF 저장</button>
+        </div>
+        <p class="pnote">인쇄물에는 지금 화면의 판정 결과·보증비율·한도·DSR·경과조치 요약과 체크리스트가 담겨요. 금융 자문이 아님을 머리말에 고정해요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ───────────────────────────────── -->
+  <section class="sec" id="faq">
+    <div class="sec-head">
+      <p class="kicker">자주 묻는 질문</p>
+      <h2>헷갈리는 부분만 짧게</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>2027년 1월 1일부터 정확히 무엇이 바뀌나요?</summary>
+        <div class="fa"><b>① 보증비율</b> — 부부 합산 1주택자는 수도권·규제지역 80% → <b>70%</b>, 그 외 지역 90% → <b>80%</b>. 무주택자는 80%/90% 그대로예요. <b>② 비거주 1주택자</b> — 수도권·규제지역 아파트를 세 주고 본인·배우자 모두 실거주한 적이 없으면 신규·만기연장이 원칙 금지(예외 5). <b>③ DSR 소득산정</b> — 금감원 2026-12-11 시행세칙 개정 예고안대로 <b>2027-01-25 예정</b>(20% 초과 → 2년 평균, 30% 초과 → 2·3년 평균 중 작은 값).</div>
+      </details>
+      <details>
+        <summary>무주택자는 아무 영향 없나요?</summary>
+        <div class="fa">보증비율은 2026·2027 같아요(수도권·규제 80% · 그 외 90%). 비거주 1주택자 제한 대상도 아니에요. 다만 HF 한도 3가지(무주택 보증과목별 4억 − 기이용, 임차보증금×80%, 상환능력별)와 8/9, DSR은 그대로 적용돼요. 또 1주택이 되는 순간(지분 포함) 2027년 기준이 적용될 수 있어요.</div>
+      </details>
+      <details>
+        <summary>보증비율이 내려가면 대출 한도도 줄어드나요?</summary>
+        <div class="fa"><b>보증비율은 한도 산식의 계수가 아니에요.</b> 한도는 ① 보증과목별 ② 소요자금별(임차보증금 × 80%) ③ 상환능력별 중 <b>가장 작은 값</b>이고, 수도권·규제지역은 여기서 <b>8/9만 인정</b>해요. 다만 보증비율이 내려가면 보증액은 줄고 은행 자기 몫이 늘어나 <b>은행 심사가 보수적으로 운영될 수 있어요</b>.</div>
+      </details>
+      <details>
+        <summary>왜 묵시적 갱신 마지막 만기가 2027년 2월 27일인가요?</summary>
+        <div class="fa">은행은 묵시적 갱신 때 <b>새 계약 시작일의 2개월 전</b>을 갱신계약 체결일로 봐요. 만기 <b>2027-02-27</b> → 새 계약 시작 2-28 → 2개월 전 <b>2026-12-28</b>(12-31 이하 → 종전 기준). 만기 <b>2027-02-28</b> → 시작 3-1 → 2개월 전 <b>2027-01-01</b>(초과 → 탈락). 별도 갱신계약서를 12-31까지 쓰면 더 확실해요.</div>
+      </details>
+      <details>
+        <summary>예외 5가지 중 신규 대출까지 되는 건 뭔가요?</summary>
+        <div class="fa"><b>① 법적 의무에 따른 실거주 예정</b>(토지거래허가구역에서 세입자 있는 집 매수 등)과 <b>⑤ 여신심사위원회의 불가피성 인정</b> — 이 둘만 신규·만기연장 모두 가능해요. ② 임대차계약 승계 매수(승계 계약 종료일까지), ③ 임대인 보증금 미반환, ④ 퇴거 일정 조정(단기, 예: 6개월 내)은 <b>만기연장만</b> 열려요.</div>
+      </details>
+      <details>
+        <summary>DSR 예고안은 확정인가요? 언제 시행되나요?</summary>
+        <div class="fa">아니요. 금감원이 <b>2026-12-11 은행업감독업무시행세칙 개정 사전예고안</b>을 올렸고 <b>12-31까지</b> 의견을 받아요. 시행일은 <b>2027-01-25 예정</b>이고, <b>2027-01-24까지</b> 은행 전산 접수·주택 매매계약금 납부 등이면 종전 기준이에요. 확정 공고 때 시행일·문구가 바뀔 수 있어요.</div>
+      </details>
+      <details>
+        <summary>전세대출에도 DSR이 적용되나요?</summary>
+        <div class="fa">전세대출은 DSR에 <b>원금은 빼고 이자만</b> 반영해요. 1주택자 수도권·규제지역 전세대출은 DSR 산입 대상, 지방·비규제는 미산입(2026-12-10 기준 안내). 갱신으로 만기만 연장하면 DSR을 적용하지 않아요. 은행권 상한 40%, 2금융권 50%예요.</div>
+      </details>
+      <details>
+        <summary>HF 1.8억/2억과 8/9는 무슨 관계인가요?</summary>
+        <div class="fa">HF 일반전세자금보증의 <b>보증과목별 한도</b>는 무주택 4억, 1주택은 수도권·규제 1.8억 / 그 외 2억(보증금액 기준)이에요. 수도권·규제지역은 세 가지 한도 산출 결과의 <b>8/9만 인정</b>해서 1.8억 → 1.6억, 2억 → 약 1.78억이 돼요. 1주택자가 수도권·규제지역에서 받는 전세대출은 2025-09-08부터 <b>전 기관 공통 2억</b>(대출금액) 상한이에요.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ── 출처 ──────────────────────────────── -->
+  <section class="sec" id="sources">
+    <div class="sec-head">
+      <p class="kicker">출처 · 확인일 2026-12-20</p>
+      <h2>숫자는 여기서 가져왔습니다</h2>
+      <p class="sub">검색 요약이 아니라 금융위원회 카드뉴스·대책 자료, 한국주택금융공사 상품 안내, 언론 보도를 대조했어요. 공식 규정이 바뀌면 이 표와 계산기를 함께 고쳐요.</p>
+    </div>
+    <div class="sources-wrap">
+      <table class="sources">
+        <thead><tr><th>항목</th><th>근거</th><th>확인일</th></tr></thead>
+        <tbody>
+          <tr><td>2027-01-01 시행 · 1주택자 보증비율 80→70% / 90→80% · 무주택 80/90 유지</td><td><a href="https://fsc.go.kr/no040101?cnId=3387" target="_blank" rel="noopener">금융위원회 카드뉴스 「부동산 시장 안정을 위한 금융 종합대책」</a> · <a href="https://www.hankyung.com/article/2026081387076" target="_blank" rel="noopener">한국경제 2026-08-13</a> · <a href="https://www.jejutwn.com/news/article.html?no=465297" target="_blank" rel="noopener">제주타임스 2026-12-07</a></td><td>2026-12-20</td></tr>
+          <tr><td>비거주 1주택자 3요건(부부 합산 아파트 1채 · 타인 임대 · 실거주 이력 없음) · 직계존비속 제외 · 신규·만기연장 원칙 금지</td><td><a href="https://fsc.go.kr/no040101?cnId=3387" target="_blank" rel="noopener">금융위 카드뉴스 3 (2026-08-20)</a> · <a href="https://www.fnnews.com/news/202608131723187511" target="_blank" rel="noopener">파이낸셜뉴스 2026-08-13</a> · <a href="https://m.inews24.com/v/1994515" target="_blank" rel="noopener">아이뉴스24 2026-08-13</a></td><td>2026-12-20</td></tr>
+          <tr><td>예외 5가지와 허용 범위(신규는 ①·⑤만) · 예외 주택(매도계약·20㎡ 이하·상속·인구감소지역 등) · 다주택 기존 제한</td><td><a href="https://www.fnnews.com/news/202608131723187511" target="_blank" rel="noopener">파이낸셜뉴스 2026-08-13 (8·13 대책 9~10쪽)</a> · <a href="https://easymoney.kr/jeonse-loan-restriction-2027-dec31-renewal/" target="_blank" rel="noopener">이지머니 2026-12-06</a> · <a href="https://aitrendnote.com/2027-one-home-owner-jeonse-loan-guarantee-ratio/" target="_blank" rel="noopener">마침표 2026-12-02</a></td><td>2026-12-20</td></tr>
+          <tr><td>경과조치(12-31 계약금 납부·전산 접수, 상담만 불가, 8-13~12-31 만기 도래, 갱신계약서 증빙)</td><td><a href="https://easymoney.kr/jeonse-loan-restriction-2027-dec31-renewal/" target="_blank" rel="noopener">이지머니 2026-12-06</a> · <a href="https://estarfd.com/policies/one-home-owner-jeonse-loan-limit-2027-guide/" target="_blank" rel="noopener">e스타필드 2026-12-10</a></td><td>2026-12-20</td></tr>
+          <tr><td>묵시적 갱신 = 새 계약 시작일 2개월 전 간주 · 마지막 만기 2027-02-27</td><td><a href="https://www.edaily.co.kr/News/Read?newsId=03614566645674912" target="_blank" rel="noopener">이데일리 2026-12-03 (은행연합회 Q&amp;A 11-30 배포)</a> · <a href="https://contents.kakaopay.com/contents/2421" target="_blank" rel="noopener">카카오페이 페이어텐션 2026-08-18</a></td><td>2026-12-20</td></tr>
+          <tr><td>HF 일반전세자금보증 한도 3가지(보증과목별 4억·1.8억·2억, 소요자금별 80%, 상환능력별) · 8/9 인정 · 보증비율 ≠ 한도계수</td><td><a href="https://www.hf.go.kr/ko/sub02/sub02_01_02.do" target="_blank" rel="noopener">한국주택금융공사 일반전세자금보증 안내</a> · <a href="https://sem2em.com/calc/jeonseloan" target="_blank" rel="noopener">셈셈 전세자금대출 계산기 2026-11-17</a> · <a href="https://loan.knowmoney.kr/wiki/hf-jeonse-loan/" target="_blank" rel="noopener">대출 위키 2026-09-26</a></td><td>2026-12-20</td></tr>
+          <tr><td>1주택 수도권·규제 공통 2억(2025-09-08~) · HUG 1주택 2억 · 보증대상 임차보증금 7억/5억</td><td><a href="https://loan.knowmoney.kr/wiki/jeonse-loan-limit/" target="_blank" rel="noopener">대출 위키 「전세자금대출 한도」</a> · <a href="https://calculator.it.kr/jeonse-loan-limit/" target="_blank" rel="noopener">생활계산기 2026-09-10</a> · <a href="https://sungprofile.cloud/money/guide/jeonse-loan-basics/" target="_blank" rel="noopener">가난한 박과장 2026-12-10</a></td><td>2026-12-20</td></tr>
+          <tr><td>DSR 소득산정 예고안(20% 초과 2년 평균 · 30% 초과 2·3년 평균 중 작은 값 · 2027-01-25 시행 · 1-24 경과조치)</td><td><a href="https://www.hyundailoan.co.kr/insights/64" target="_blank" rel="noopener">현대론파트너스 2026-12-16</a> · <a href="https://bbbora.com/dsr-%ec%86%8c%eb%93%9d-%ec%82%b0%ec%a0%95-2027/" target="_blank" rel="noopener">bbbora 2026-12-15</a> · <a href="https://minsoftapp.com/guide/dsr-income-averaging-2027" target="_blank" rel="noopener">민소프트 2026-12-12</a></td><td>2026-12-20</td></tr>
+          <tr><td>DSR 상한 은행 40%·2금융 50% · 최근 3년 소득 확인 · 상시소득 예외 삭제 · 1-24 경과조치</td><td><a href="https://loan.itsjeong.com/dsr-%ec%86%8c%eb%93%9d-%ec%82%b0%ec%a0%95-2027-%ec%84%b1%ea%b3%bc%ea%b8%89-%eb%8c%80%ec%b6%9c-%ed%95%9c%eb%8f%84/" target="_blank" rel="noopener">친절한 대출이야기 2026-12-18</a> · <a href="https://www.kmib.co.kr/article/20261217500069" target="_blank" rel="noopener">국민일보 2026-12-17</a></td><td>2026-12-20</td></tr>
+          <tr><td>전세대출 DSR 원금 제외·이자만 반영 · 1주택 수도권·규제 산입 · 만기 연장 시 미적용</td><td><a href="https://sungprofile.cloud/money/guide/jeonse-loan-basics/" target="_blank" rel="noopener">가난한 박과장 2026-12-10</a> · <a href="https://loan.knowmoney.kr/wiki/jeonse-loan-limit/" target="_blank" rel="noopener">대출 위키</a></td><td>2026-12-20</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── 면책 ──────────────────────────────── -->
+  <section class="sec" id="notice">
+    <div class="disclaimer">
+      <b>알려 둡니다 — 금융 자문이 아니고, 대출 심사·승인을 보장하지 않아요.</b>
+      <ul>
+        <li>이 도구는 금융위원회·금융감독원·한국주택금융공사·주택도시보증공사의 공식 서비스가 아니에요. <b>금융 자문·대출 심사 승인 보장이 아닌 참고용 계산</b>이고, 실제 보증·대출 가능 여부와 한도는 은행·보증기관(HF·HUG·SGI) 심사로 정해져요.</li>
+        <li>보증비율·비거주 1주택자 제한은 <b>2027-01-01 시행</b>(금융위 2026-08-13 「부동산 시장 안정을 위한 금융 종합대책」·행정지도) 기준이에요. <b>보증기관 내규 공고문 원문은 확인하지 못했고</b>, 세부 적용 기준일(신청·승인·실행)은 은행·보증기관에 확인하세요.</li>
+        <li>DSR 소득산정 수치는 <b>금감원 2026-12-11 은행업감독업무시행세칙 개정 사전예고안</b>(의견수렴 ~2026-12-31, <b>2027-01-25 시행 예정</b>) 기준이에요. 확정 공고 때 시행일·문구가 바뀔 수 있어요.</li>
+        <li>경과조치의 <b>묵시적 갱신 2개월 전 간주</b>와 <b>갱신계약서 증빙</b>, <b>보증기관 12-31 보증 신청·계약</b>은 은행연합회 Q&amp;A·언론 보도(2026-11-30·12-03)를 근거로 한 내용이에요. 최종 판단·승인은 은행과 보증기관 몫이에요.</li>
+        <li>HF 한도는 <b>HF 일반전세자금보증</b> 안내 기준이에요. <b>상환능력별 한도의 연간 인정소득은 HF가 자체 기준으로 산정</b>하므로 입력값은 안내용 예시예요. HUG·SGI·버팀목·특례 등 다른 상품은 한도·비율이 달라요.</li>
+        <li><b>보증비율은 한도 계수가 아니에요.</b> 규제지역 40곳은 모두 수도권(2026-12 기준)이고, 지정 지역은 국토교통부 공고로 확인해야 해요. 예외 주택·여신심사위원회 인정은 보증기관 내규와 은행 심사에 따라 달라요.</li>
+        <li>입력값은 브라우저 안에서만 계산해요. 서버 전송·회원가입·쿠키·분석 도구가 없어요. <b>체크리스트만</b> 이 브라우저의 로컬 저장소(localStorage)에 저장돼요. ‘이 조건 링크 복사’ 링크에는 입력값(금액·소득 포함)이 함께 담겨요.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand"><b>전세문턱 · JEONSE THRESHOLD</b><span>딸깍공방(Pickteller Labs) 무료 도구</span></div>
+    <div class="foot-links">
+      <a href="https://pickteller.com/" target="_blank" rel="noopener">딸깍공방 전체 도구</a>
+      <a href="https://www.fsc.go.kr/" target="_blank" rel="noopener">금융위원회</a>
+      <a href="https://www.fss.or.kr/" target="_blank" rel="noopener">금융감독원</a>
+      <a href="https://www.hf.go.kr/" target="_blank" rel="noopener">한국주택금융공사</a>
+      <a href="https://www.khug.or.kr/" target="_blank" rel="noopener">주택도시보증공사</a>
+      <a href="https://exit.pickteller.com/" target="_blank" rel="noopener">퇴사나침반 — 실업급여 비교</a>
+    </div>
+    <!--PF_FAMILY-->
+    <p class="foot-fine">© 2026 전세문턱(Pickteller Labs). 금융위원회·금융감독원·한국주택금융공사·주택도시보증공사의 공식 서비스가 아닌 <b>참고용 계산 도구</b>입니다. 2027-01-01 시행(금융위 2026-08-13 대책·행정지도) · 경과조치 마감 2026-12-31 · DSR 소득산정 = 금감원 2026-12-11 시행세칙 개정 예고안(2027-01-25 예정) · 금융 자문 아님 · 출처 확인일 2026-12-20 · 입력값은 서버로 전송되지 않습니다.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+__PF_MOTION__
+<script>
+__APP_JS__
+</script>
+</body>
+</html>
