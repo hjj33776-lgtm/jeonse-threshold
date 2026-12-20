@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>전세문턱 — 2027 전세대출 보증비율·비거주 제한·경과조치·DSR 판정기</title>
 <meta name="description" content="2027-01-01 시행 전세대출 규제 판정기. 보유 주택 수·임차 지역·대출 목적 3문항으로 2026 vs 2027 보증비율(1주택 70/80%, 무주택 80/90% 유지), 비거주 1주택자 제한·예외 5가지, HF 상품한도 3가지(1.8억/2억·8/9) 중 최소값, DSR 소득산정(금감원 2026-12-11 시행세칙 개정 예고안)까지 한 화면에 계산. 2026-12-31 경과조치 D-day와 묵시적 갱신 마지막 만기 2027-02-27 판정.">
 <link rel="canonical" href="https://jeonse.pickteller.com/">
@@ -26,6 +27,7 @@
    딸깍공방(Pickteller Labs) 디자인 시스템 · 딥 슬레이트 블루 + 에메랄드 + 코랄 */
 
 :root{
+  color-scheme:light;
   --ink:#11202E;
   --ink-2:#2C4054;
   --body:#465A6E;
@@ -51,7 +53,7 @@
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:78px}
+html{color-scheme:light;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:78px}
 body{
   margin:0;background:var(--canvas);color:var(--body);
   font-family:var(--ui);font-size:16px;font-weight:450;line-height:1.62;letter-spacing:-.004em;
@@ -149,15 +151,16 @@ table{border-collapse:collapse}
 .step-n{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:800;
   color:#04281F;background:linear-gradient(180deg,#C9F7E6,#5FE0B8);box-shadow:0 0 0 1px rgba(23,149,122,.28) inset}
 .step-head h3{font-size:15.6px;font-weight:760;letter-spacing:-.015em}
-.step-head span{margin-left:auto;font-size:11.8px;color:var(--muted);font-weight:600;white-space:nowrap}
+.step-head > span:not(.step-n){margin-left:auto;font-size:11.8px;color:var(--muted);font-weight:600;white-space:nowrap}
 .opt-grid{display:grid;gap:8px;min-width:0}
 .opt-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .opt-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .opt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;width:100%;min-width:0;
   border:1.5px solid var(--line-2);background:#fff;border-radius:14px;padding:11px 12px;color:var(--ink-2);transition:.15s;min-height:44px}
 .opt:hover{border-color:rgba(23,149,122,.55);background:#F4FCF9}
-.opt.is-on{border-color:var(--emerald);background:linear-gradient(180deg,#F1FBF7,#DFF5EE);
-  box-shadow:0 0 0 3px rgba(23,149,122,.14)}
+.opt.is-on,.opt[aria-checked="true"]{border-color:var(--emerald);background:linear-gradient(180deg,#F1FBF7,#DFF5EE);
+  box-shadow:0 0 0 1px var(--emerald) inset,0 0 0 3px rgba(23,149,122,.18)}
+.opt.is-on .opt-t,.opt[aria-checked="true"] .opt-t{color:#04281F}
 .opt-t{font-size:14px;font-weight:760;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .opt-t i{font-style:normal;font-size:11px;font-weight:720;color:var(--emerald-deep);background:var(--emerald-pale);
   border:1px solid rgba(23,149,122,.25);border-radius:6px;padding:1px 6px;white-space:nowrap}
@@ -169,7 +172,7 @@ table{border-collapse:collapse}
 
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:#E7EEEB;border-radius:12px;padding:4px}
 .seg button{border:0;border-radius:9px;padding:9px 8px;font-size:13.6px;font-weight:700;background:transparent;color:var(--ink-2);min-height:40px;transition:.15s}
-.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(17,32,46,.16)}
+.seg button[aria-pressed="true"]{background:#fff;color:#04281F;box-shadow:0 0 0 2px var(--emerald),0 1px 4px rgba(17,32,46,.16)}
 .seg button small{display:block;font-size:10.4px;font-weight:600;color:var(--muted);line-height:1.2}
 .seg button[aria-pressed="true"] small{color:var(--emerald-deep)}
 
@@ -866,7 +869,7 @@ select:focus,input[type=number]:focus,input[type=date]:focus{outline:0;border-co
           <!-- 방패 -->
           <path d="M368 282 l26 8.5 v17.5 c0 14.5-10 25.5-26 30.5 -16-5-26-16-26-30.5 v-17.5 Z" fill="rgba(63,211,164,.12)" stroke="#3FD3A4" stroke-width="1.8"/>
           <path d="M357 314 l8 8 l16-17" fill="none" stroke="#9FF3D8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="368" y="372" fill="#8FB8C7" font-size="9.2" font-weight="600" text-anchor="middle">DSR 예고안 2027.01.25</text>
+          <text x="402" y="372" fill="#8FB8C7" font-size="9.2" font-weight="600" text-anchor="end">DSR 예고안 · 2027.01.25</text>
         </svg>
       </div>
     </div>
