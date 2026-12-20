@@ -165,7 +165,7 @@ def static_checks(html: str, rep: Report):
         "vitals.pickteller.com", "imo.pickteller.com", "exit.pickteller.com", "lighthouse.pickteller.com",
     }
     rep.check(hosts <= allowed, "정적: 링크 호스트가 허용 목록 안", str(sorted(hosts - allowed)))
-    rep.check(html.count("pf-tool") >= 17, "정적: 패밀리 바 17칩(간병등대·전세문턱 포함)")
+    rep.check(html.count("pf-tool") >= 18, "정적: 패밀리 바 18칩(17개 도구 + 허브)")
     rep.check('is-here" aria-current="page" href="./" title="전세문턱' in html, "정적: 패밀리 바 현재 칩 = 전세문턱")
     rep.check("https://lighthouse.pickteller.com/" in html, "정적: 패밀리 바에 간병등대 링크")
     rep.check("https://exit.pickteller.com/" in html, "정적: 패밀리 바에 퇴사나침반 링크")
