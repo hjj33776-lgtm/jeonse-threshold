@@ -458,12 +458,12 @@ select:focus,input[type=number]:focus,input[type=date]:focus{outline:0;border-co
 .pf-tool.is-here{border-color:rgba(63,211,164,.65);background:rgba(63,211,164,.14);box-shadow:inset 0 0 0 1px rgba(63,211,164,.2)}
 .pf-tool.is-here .pf-txt i{color:#B7F3E0}
 @media (min-width:600px){.pf-family{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1000px){.pf-family{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+@media (min-width:1000px){.pf-family{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
   .pf-tool{padding:8px 8px;gap:7px}
   .pf-txt b{font-size:11.8px}.pf-txt i{font-size:8.4px;letter-spacing:.02em}}
-@media (min-width:1240px){.pf-family{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-  .pf-tool{padding:8px 6px;gap:6px}
-  .pf-txt b{font-size:11px}.pf-txt i{font-size:7.6px;letter-spacing:0}}
+@media (min-width:1240px){.pf-family{grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+  .pf-tool{padding:8px 5px;gap:6px}
+  .pf-txt b{font-size:11px}.pf-txt i{font-size:7.4px;letter-spacing:0}}
 @media (max-width:380px){.pf-family{grid-template-columns:1fr 1fr;gap:6px}.pf-tool{padding:8px 7px;gap:6px}
   .pf-mark svg{width:24px;height:24px}.pf-txt b{font-size:11.4px}.pf-txt i{font-size:8.4px}}
 
