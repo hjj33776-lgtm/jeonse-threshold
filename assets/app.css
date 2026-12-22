@@ -603,3 +603,10 @@ select:focus,input[type=number]:focus,input[type=date]:focus{outline:0;border-co
   .print-warn{display:block!important;border:1px solid #D9573B;border-radius:8px;padding:6px 8px;font-size:9.8px;color:#6E2717;background:#FDECE7;-webkit-print-color-adjust:exact;print-color-adjust:exact;margin-top:8px}
   .hero-art{display:none}
 }
+
+
+/* ── 패밀리 바 20칩(19개 도구 + 허브) ── */
+@media (max-width:767px){.pf-family{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:768px){.pf-family{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1000px){.pf-family{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:1240px){.pf-family{grid-template-columns:repeat(5,minmax(0,1fr))}}
