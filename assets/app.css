@@ -605,7 +605,7 @@ select:focus,input[type=number]:focus,input[type=date]:focus{outline:0;border-co
 }
 
 
-/* ── 패밀리 바 20칩(19개 도구 + 허브) ── */
+/* ── 패밀리 바 21칩(20개 도구 + 허브) ── */
 @media (max-width:767px){.pf-family{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:768px){.pf-family{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:1000px){.pf-family{grid-template-columns:repeat(5,minmax(0,1fr))}}
