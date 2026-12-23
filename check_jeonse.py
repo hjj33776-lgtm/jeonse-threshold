@@ -131,6 +131,7 @@ REQUIRED_PHRASES = [
     "20%", "30%", "2년", "3년", "40%", "50%", "원금", "이자", "은행연합회", "HF", "HUG", "SGI",
     "보증비율", "한도 계수", "2억 4,000만", "1억 9,200만", "1억 6,800만", "2억 2,500만",
     "금융 자문", "승인 보장", "2027-01-24", "2026-08-13", "상담만",
+    "2027 경제정책방향", "2026-12-22", "청년 버팀목", "39세", "보증부 월세대출", "1억원 이하", "전세임대",
 ]
 
 
@@ -163,7 +164,7 @@ def static_checks(html: str, rep: Report):
         "seller.pickteller.com", "homeshop.pickteller.com", "care.pickteller.com", "stay.pickteller.com",
         "pension.pickteller.com", "chairstack.pickteller.com", "benefit.pickteller.com", "saju.pickteller.com",
         "vitals.pickteller.com", "imo.pickteller.com", "exit.pickteller.com", "lighthouse.pickteller.com",
-        "customs.pickteller.com", "rental.pickteller.com",
+        "customs.pickteller.com", "rental.pickteller.com", "www.korea.kr",
     }
     rep.check(hosts <= allowed, "정적: 링크 호스트가 허용 목록 안", str(sorted(hosts - allowed)))
     rep.check(html.count("pf-tool") >= 20, "정적: 패밀리 바 20칩(19개 도구 + 허브)")
@@ -175,6 +176,9 @@ def static_checks(html: str, rep: Report):
     rep.check("금융 자문이 아닌 참고용" in html or "금융 자문 아님" in html, "정적: 면책 고지")
     rep.check('name="robots" content="index,follow"' in html, "정적: robots index,follow")
     rep.check('rel="canonical" href="https://jeonse.pickteller.com/"' in html, "정적: canonical")
+    rep.check('id="support"' in html and "범위 밖이에요" in html, "정적: 2027 전월세 지원은 범위 밖 참고 섹션으로 분리")
+    rep.check("일반 버팀목 전세대출" in html and "4억원" in html and "지방 <b>3억원</b>" in html, "정적: 버팀목 보증금 완화 수치")
+    rep.check("현행 유지" in html and "가계부채 관리" in html, "정적: 대출금액 한도 현행 유지 명시")
 
 
 # ── 엔진(JS) 대조 ─────────────────────────────────────────────────────────

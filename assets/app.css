@@ -561,7 +561,7 @@ select:focus,input[type=number]:focus,input[type=date]:focus{outline:0;border-co
   html{scroll-padding-top:0}
   body{background:#fff;font-size:11.4px;color:#222}
   .top,.hero,.pf-mate-wrap,.toast,.skip,.form-panel,.nav,.no-print,.kicker,.sec-head,.disclaimer,.foot,
-  #faq,#sources,.actions,.cl-reset,.qchips,.hint,.ratio-foot,.dsr-note,.lim-note,.exc-note,.result-note b,.dtail,
+  #faq,#sources,#support,.actions,.cl-reset,.qchips,.hint,.ratio-foot,.dsr-note,.lim-note,.exc-note,.result-note b,.dtail,
   .chips,.hero-cta,.statusline,.lede{display:none!important}
   .sec{padding:0;max-width:none;margin:0}
   #scan{padding:0}
