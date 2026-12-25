@@ -39,6 +39,7 @@ TOOLS = [
     ("customs", "직구통관체크", "customs", "CUSTOMS PASS"),
     ("rental", "보편문턱", "rental", "RENTAL THRESHOLD"),
     ("alba", "알바보험돋보기", "alba", "ALBA INSURANCE"),
+    ("relocate", "이전수당", "move", "RELOCATE BENEFIT"),
     ("hub", "딸깍공방", "pickteller.com", "PICKTELLER LAB"),
 ]
 
