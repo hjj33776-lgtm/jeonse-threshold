@@ -605,11 +605,15 @@ select:focus,input[type=number]:focus,input[type=date]:focus{outline:0;border-co
 }
 
 
-/* ── 패밀리 바 22칩(21개 도구 + 허브) ── */
-/* 22칩: 20개 도구는 2·4·5열에 꽉 차고, 마지막 줄은 이전수당(2칸)+허브(2·3칸)가 나눠 채운다 */
-@media (min-width:768px) and (max-width:999px){.pf-family>.pf-tool:nth-last-child(2){grid-column:span 2!important;justify-content:center!important}.pf-family>.pf-tool:last-child{grid-column:span 2!important;justify-content:center!important}}
-@media (min-width:1000px){.pf-family>.pf-tool:nth-last-child(2){grid-column:span 2!important;justify-content:center!important}.pf-family>.pf-tool:last-child{grid-column:span 3!important;justify-content:center!important}}
+
+
 @media (max-width:767px){.pf-family{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:768px){.pf-family{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:1000px){.pf-family{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (min-width:1240px){.pf-family{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* ── 패밀리 바 23칩(22개 도구 + 허브) ── */
+/* 23칩: 22개 도구는 2·5열에 꽉 차고, 4·5열 마지막 줄은 이전수당(2칸)·임플란트 문턱(1칸)·허브(1·2칸)가 나눠 채운다 */
+@media (max-width:767px){.pf-family>.pf-tool:last-child{grid-column:1/-1!important;justify-content:center!important}}
+@media (min-width:768px) and (max-width:999px){.pf-family>.pf-tool:nth-last-child(3){grid-column:span 2!important;justify-content:center!important}.pf-family>.pf-tool:nth-last-child(2){grid-column:span 1!important;justify-content:center!important}.pf-family>.pf-tool:last-child:nth-child(odd){grid-column:span 1!important;justify-content:center!important}}
+@media (min-width:1000px){.pf-family>.pf-tool:nth-last-child(3){grid-column:span 2!important;justify-content:center!important}.pf-family>.pf-tool:nth-last-child(2){grid-column:span 1!important;justify-content:center!important}.pf-family>.pf-tool:last-child:nth-child(odd){grid-column:span 2!important;justify-content:center!important}}

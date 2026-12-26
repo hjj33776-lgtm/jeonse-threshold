@@ -17,7 +17,7 @@ from brand_marks import mark  # noqa: E402
 DOMAIN = "https://jeonse.pickteller.com/"
 HERE = "jeonse"
 
-# 딸깍공방 21칩(20개 도구 + 허브). 순서·표기는 brand_sync.TOOLS 와 같다.
+# 딸깍공방 23칩(22개 도구 + 허브). 순서·표기는 brand_sync.TOOLS 와 같다.
 TOOLS = [
     ("tax", "환급시계", "tax", "TAXCLOCK"),
     ("forms", "서식자판기", "forms", "FORMS"),
@@ -40,6 +40,7 @@ TOOLS = [
     ("rental", "보편문턱", "rental", "RENTAL THRESHOLD"),
     ("alba", "알바보험돋보기", "alba", "ALBA INSURANCE"),
     ("relocate", "이전수당", "move", "RELOCATE BENEFIT"),
+    ("implant", "임플란트 문턱", "implant", "IMPLANT GATE"),
     ("hub", "딸깍공방", "pickteller.com", "PICKTELLER LAB"),
 ]
 
